@@ -1,0 +1,24 @@
+{
+  "status": "ALL_CHECKS_PASSED",
+  "ford_maynard_benchmarks": {
+    "FM_Thm2_6": 0.9214823754679524,
+    "FM_Thm2_7a": 0.36217180668976334
+  },
+  "ford_maynard_0440_refined": 0.017839265863047186,
+  "ford_maynard_0440_deterministic_lb": 0.0053915050708042145,
+  "halberstam_richert_2L": 0.6895171453578781,
+  "linear_eh_switching_free_alpha_min_eps": 1.2675097853141428,
+  "linear_eh_switching_free_alpha_min_lim": 1.2674540590135133,
+  "linear_eh_matched_switching_alpha_min": 1.227025909647933,
+  "certified_witness_count": 15,
+  "pascadi_exact_identities": {
+    "theta_KS": "7/32",
+    "arch_22": "66/107",
+    "nonarch_22": "153/256",
+    "diff_22": "525/27392",
+    "alpha_0": "32/107",
+    "t_thresh_23": "25/224",
+    "mu_1": "25/128",
+    "thm22_pct_reduction": 5.547625227095768
+  }
+}

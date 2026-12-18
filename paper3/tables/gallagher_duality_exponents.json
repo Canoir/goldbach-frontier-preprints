@@ -1,0 +1,258 @@
+{
+  "asymptotic_tiers": {
+    "Perelli_Pintz": {
+      "A_max": "12/5",
+      "A_max_float": 2.4,
+      "beta_0": "7/12",
+      "beta_0_float": 0.5833333333333334,
+      "gamma_0": "1/3",
+      "gamma_0_float": 0.3333333333333333,
+      "localized_theta": "7/36",
+      "localized_theta_float": 0.19444444444444445,
+      "kappa_0": "1/4",
+      "kappa_0_float": 0.25
+    },
+    "Tier_1": {
+      "A_max": "7/3",
+      "A_max_float": 2.3333333333333335,
+      "beta_0": "4/7",
+      "beta_0_float": 0.5714285714285714,
+      "gamma_0": "2/7",
+      "gamma_0_float": 0.2857142857142857,
+      "localized_theta": "8/49",
+      "localized_theta_float": 0.16326530612244897,
+      "kappa_0": "1/5",
+      "kappa_0_float": 0.2
+    },
+    "Tier_2": {
+      "A_max": "30/13",
+      "A_max_float": 2.3076923076923075,
+      "beta_0": "17/30",
+      "beta_0_float": 0.5666666666666667,
+      "gamma_0": "4/15",
+      "gamma_0_float": 0.26666666666666666,
+      "localized_theta": "34/225",
+      "localized_theta_float": 0.1511111111111111,
+      "kappa_0": "2/11",
+      "kappa_0_float": 0.18181818181818182
+    }
+  },
+  "sieve_records": [
+    {
+      "result": "Mikawa (1992)",
+      "theta_1": "7/12",
+      "gamma": "1/4",
+      "phi_aa": "1/8",
+      "theta": "7/48",
+      "theta_float": 0.14583333333333334
+    },
+    {
+      "result": "Jia (1996)",
+      "theta_1": "7/12",
+      "gamma": "1/9",
+      "phi_aa": "1/18",
+      "theta": "7/108",
+      "theta_float": 0.06481481481481481
+    },
+    {
+      "result": "Harman (2007)",
+      "theta_1": "11/20",
+      "gamma": "1/9",
+      "phi_aa": "1/18",
+      "theta": "11/180",
+      "theta_float": 0.06111111111111111
+    },
+    {
+      "result": "Grimmelt (2022)",
+      "theta_1": "21/40",
+      "gamma": "1/9",
+      "phi_aa": "1/18",
+      "theta": "7/120",
+      "theta_float": 0.058333333333333334
+    },
+    {
+      "result": "Corollary 1.6 (conditional on theta_1 = 13/25)",
+      "theta_1": "13/25",
+      "gamma": "1/9",
+      "phi_aa": "1/18",
+      "theta": "13/225",
+      "theta_float": 0.057777777777777775
+    }
+  ],
+  "qgrh_phase_diagram": {
+    "crossovers": {
+      "Montgomery_Huxley": {
+        "sigma": "3/4",
+        "A": "12/5"
+      },
+      "Montgomery_Tier1": {
+        "Theta": "5/7",
+        "A": "7/3"
+      },
+      "Montgomery_Tier2": {
+        "sigma": "7/10",
+        "A": "30/13"
+      },
+      "Tier2_Huxley": {
+        "sigma": "4/5",
+        "A": "15/7"
+      }
+    },
+    "table_2_qgrh": [
+      {
+        "Theta": "1/2",
+        "Theta_float": 0.5,
+        "uncond": {
+          "A_max": "2",
+          "beta_0": "1/2",
+          "gamma_0": "0",
+          "localized": "0"
+        },
+        "tier1": {
+          "A_max": "2",
+          "beta_0": "1/2",
+          "gamma_0": "0",
+          "localized": "0"
+        },
+        "tier2": {
+          "A_max": "2",
+          "beta_0": "1/2",
+          "gamma_0": "0",
+          "localized": "0"
+        }
+      },
+      {
+        "Theta": "3/5",
+        "Theta_float": 0.6,
+        "uncond": {
+          "A_max": "15/7",
+          "beta_0": "8/15",
+          "gamma_0": "2/15",
+          "localized": "16/225"
+        },
+        "tier1": {
+          "A_max": "15/7",
+          "beta_0": "8/15",
+          "gamma_0": "2/15",
+          "localized": "16/225"
+        },
+        "tier2": {
+          "A_max": "15/7",
+          "beta_0": "8/15",
+          "gamma_0": "2/15",
+          "localized": "16/225"
+        }
+      },
+      {
+        "Theta": "2/3",
+        "Theta_float": 0.6666666666666666,
+        "uncond": {
+          "A_max": "9/4",
+          "beta_0": "5/9",
+          "gamma_0": "2/9",
+          "localized": "10/81"
+        },
+        "tier1": {
+          "A_max": "9/4",
+          "beta_0": "5/9",
+          "gamma_0": "2/9",
+          "localized": "10/81"
+        },
+        "tier2": {
+          "A_max": "9/4",
+          "beta_0": "5/9",
+          "gamma_0": "2/9",
+          "localized": "10/81"
+        }
+      },
+      {
+        "Theta": "7/10",
+        "Theta_float": 0.7,
+        "uncond": {
+          "A_max": "30/13",
+          "beta_0": "17/30",
+          "gamma_0": "4/15",
+          "localized": "34/225"
+        },
+        "tier1": {
+          "A_max": "30/13",
+          "beta_0": "17/30",
+          "gamma_0": "4/15",
+          "localized": "34/225"
+        },
+        "tier2": {
+          "A_max": "30/13",
+          "beta_0": "17/30",
+          "gamma_0": "4/15",
+          "localized": "34/225"
+        }
+      },
+      {
+        "Theta": "5/7",
+        "Theta_float": 0.7142857142857143,
+        "uncond": {
+          "A_max": "7/3",
+          "beta_0": "4/7",
+          "gamma_0": "2/7",
+          "localized": "8/49"
+        },
+        "tier1": {
+          "A_max": "7/3",
+          "beta_0": "4/7",
+          "gamma_0": "2/7",
+          "localized": "8/49"
+        },
+        "tier2": {
+          "A_max": "30/13",
+          "beta_0": "17/30",
+          "gamma_0": "4/15",
+          "localized": "34/225"
+        }
+      },
+      {
+        "Theta": "3/4",
+        "Theta_float": 0.75,
+        "uncond": {
+          "A_max": "12/5",
+          "beta_0": "7/12",
+          "gamma_0": "1/3",
+          "localized": "7/36"
+        },
+        "tier1": {
+          "A_max": "7/3",
+          "beta_0": "4/7",
+          "gamma_0": "2/7",
+          "localized": "8/49"
+        },
+        "tier2": {
+          "A_max": "30/13",
+          "beta_0": "17/30",
+          "gamma_0": "4/15",
+          "localized": "34/225"
+        }
+      },
+      {
+        "Theta": "4/5",
+        "Theta_float": 0.8,
+        "uncond": {
+          "A_max": "12/5",
+          "beta_0": "7/12",
+          "gamma_0": "1/3",
+          "localized": "7/36"
+        },
+        "tier1": {
+          "A_max": "7/3",
+          "beta_0": "4/7",
+          "gamma_0": "2/7",
+          "localized": "8/49"
+        },
+        "tier2": {
+          "A_max": "30/13",
+          "beta_0": "17/30",
+          "gamma_0": "4/15",
+          "localized": "34/225"
+        }
+      }
+    ]
+  }
+}

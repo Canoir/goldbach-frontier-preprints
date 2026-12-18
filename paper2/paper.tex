@@ -1,0 +1,886 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,hyperref}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Variational Linear-Sieve Weights for Chen's (1+alpha) Problem Under Elliott-Halberstam, Ford-Maynard Polytope Thresholds for Binary Goldbach, and Non-Archimedean Obstructions to theta = 5/8},
+  pdfauthor={Amir Hossein Vahedi}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\li}{li}
+
+\title[Variational Sieves, Ford--Maynard Polytopes, and Goldbach]{%
+  Variational Linear-Sieve Weights for Chen's $(1+\alpha)$ Problem Under Elliott--Halberstam,
+  Ford--Maynard Polytope Thresholds for Binary Goldbach,
+  and Non-Archimedean Obstructions to $\theta = 5/8$}
+
+\author{Amir Hossein Vahedi}
+\address{Independent Researcher}
+\email{work.vahedi@gmail.com}
+\urladdr{https://orcid.org/0009-0006-4036-7052}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-4036-7052}{\texttt{0009-0006-4036-7052}}.
+GitHub: \href{https://github.com/canoir}{\texttt{github.com/canoir}}.}
+
+\date{\today}
+
+\subjclass[2020]{Primary 11P32; Secondary 11N36, 11N35, 11N13, 11F72}
+\keywords{Binary Goldbach conjecture, Chen's theorem, Elliott--Halberstam conjecture,
+linear sieve, parity barrier, Ford--Maynard polytopes, Ramanujan--Petersson conjecture,
+short intervals}
+
+\begin{document}
+
+\begin{abstract}
+We investigate four closely linked quantitative frontiers surrounding the parity barrier in the binary Goldbach problem $N = p_1 + p_2$ for large even integers $N$.
+First, for the interpolating Proposition $(1+\alpha)$ ($N = p + rq$ with $p,q$ prime, $r \in \{1\}\cup\mathcal{P}$, and $r \le q^{\alpha-1}$, introduced in the unrefereed preprint of Li and Liu), we prove that among all switching-free nonnegative linear sieve weights supported on $[N^\beta, N^{1/2}]$, the two-step weight $w^*(t) = \frac{1}{2}\mathbf{1}_{[\beta, u_\alpha]} + \mathbf{1}_{(u_\alpha, 1/2]}$ ($u_\alpha = (\alpha-1)/\alpha \le 1/4$) is globally optimal.
+Under the pure linear Elliott--Halberstam conjecture alone (with zero Chen switching and no bilinear dispersion hypotheses), optimizing at $\beta = 0.188$ proves Proposition $(1 + 1.2676)$ (and $(1 + 1.2675)$ as the distribution loss $\varepsilon \to 0^+$), improving the conditional bound $(1+1.4)$ of Li and Liu; adding matched-level switching reaches $(1 + 1.2271)$ (limiting threshold $1.2270$).
+We also explain the persistence of the floor $\alpha > 1.22$ via an exact pure-switching parity tie and an exact even-order composite overshoot identity on the parity-inverted Goldbach model $a_n^+$.
+Second, dissecting the quintilinear Kloosterman framework of Lichtman and the exceptional-spectrum large sieve of Pascadi, we prove that for Goldbach shifts ($a = N$) the non-Archimedean Ramanujan--Petersson defect $\theta_{\mathrm{fin}}$ strictly dominates the Archimedean Selberg defect $\theta_\infty$ everywhere in the sieve, so neither Pascadi's elimination of $\theta_\infty$ nor the full Selberg eigenvalue conjecture improves Lichtman's general-Goldbach exponent $153/256$ or upper bound $3.3907\,\mathfrak{S}(N)N/(\log N)^2$; we identify the exact intermediate-shift crossover $\alpha_0 = 32/107$ (yielding unconditional improvements for $|a| \ll x^{32/107 - \delta}$) and show that finite-place Ramanujan--Petersson $\theta_{\mathrm{fin}}(N) = 0$ alone transfers Pascadi's bound $3.20254\,\mathfrak{S}(N)N/(\log N)^2$ to Binary Goldbach.
+Third, evaluating the prime-producing sieve polytope of Ford and Maynard across eleven Type~I landmarks for $\mathcal{A}_N = \{N-p\}$, we prove that Lichtman's Goldbach level $\gamma = 153/256$ yields minimal asymptotic Type~II window $[25/128, 1/3]$ (width $53/384$) sitting on a jump discontinuity, whereas $\gamma \in \{66/107, 5/8\}$ yields the continuous minimal window $[1/5, 1/3]$ (width $2/15$); for anchored-at-$1/2$ existence via Ford--Maynard Theorem~7.3(a), we construct a sign-certified weight proving $C^-(\gamma, 0.440, 0.120) \ge 0.00348 > 0$ deterministically for all $\gamma \ge 1/2$.
+Fourth, applying the Guth--Maynard zero-density estimate $A = 30/13$ (and Selberg's variance under RH), we prove exact short-window parity-breaking asymptotics for the $N^{1/3}$-rough semiprime count $\mathcal{Q}_2(N)$ and rough Liouville sum $\mathcal{L}_{1/3}(N)$ for $H \ge X^{2/15+\varepsilon}$ unconditionally ($H/(\log X)^3 \to \infty$ under RH), contrasted with a four-line unconditional pointwise sieve-majorant obstruction blocking any saving below $2\log 2$ at fixed $N$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Summary of Main Results}
+\label{sec:intro}
+
+For an even integer $N \ge 4$, let $\mathcal{P}$ denote the set of primes, and define the twin-prime constant, singular series, Hardy--Littlewood main term, and ordered Goldbach representation count by
+\begin{equation}
+\label{eq:canonical-norm}
+\begin{gathered}
+C_2 := \prod_{p > 2}\left(1 - \frac{1}{(p-1)^2}\right) \approx 0.6601618158,
+\qquad
+C(N) := C_2 \prod_{\substack{p \mid N \\ p > 2}} \frac{p-1}{p-2},
+\qquad
+\mathfrak{S}(N) := 2 C(N), \\
+\Pi_N(N) := \mathfrak{S}(N)\frac{N}{(\log N)^2} = 2 C(N)\frac{N}{(\log N)^2},
+\qquad
+R_2(N) := \#\{(p_1, p_2) \in \mathcal{P}^2 : p_1 + p_2 = N\}.
+\end{gathered}
+\end{equation}
+The strong (binary) Goldbach conjecture asserts that $R_2(N) \ge 1$ for every even $N \ge 4$, while the Hardy--Littlewood heuristic predicts $R_2(N) \sim \Pi_N(N)$.
+Applying sieve methods to the shifted-prime sequence $\mathcal{A}_N := \{N - p : p < N,\; p \in \mathcal{P}\}$ encounters Selberg's parity barrier \cite{Selberg1991}: any procedure relying solely on nonnegativity and Type~I equidistribution in arithmetic progressions (even up to full Elliott--Halberstam level $D = N^{1-\varepsilon}$ \cite{ElliottHalberstam1970}) cannot separate $R_2(N)$ from zero or improve the upper bound $R_2(N) \le (2 + o(1))\Pi_N(N)$.
+Chen's landmark theorem \cite{Chen1973} bypassed this barrier at the cost of allowing semiprimes, proving Proposition $(1+2)$: every sufficiently large even integer $N$ satisfies $N = p + m$ with $p \in \mathcal{P}$ and $\Omega(m) \le 2$.
+
+Recent developments from 2023 to 2026 have substantially sharpened the surrounding analytic landscape:
+Lichtman \cite{Lichtman2023} (unrefereed preprint, with an appendix by Drappeau) pushed triply-well-factorable prime equidistribution beyond $1/2$ to $\vartheta = 66/107$ for small residues and $\vartheta_1 = 153/256$ for Goldbach-scale residues $|a| \ll x^{1+\varepsilon}$, obtaining $R_2(N) \le (3.3907 + o(1))\Pi_N(N)$;
+Pascadi \cite{Pascadi2025} (unrefereed preprint, building on his published large sieve for exceptional Maass forms \cite{Pascadi2026}) eliminated Selberg's eigenvalue conjecture for small residues to reach $\vartheta = 5/8 - o(1)$ and twin-prime bound $3.20254\,\Pi_2(x)$;
+Ford and Maynard \cite{FordMaynard2024} (unrefereed preprint) formulated an exact geometric polytope theory for prime-producing sieves combining Type~I and Type~II information;
+Guth and Maynard \cite{GuthMaynard2026} improved the zero-density exponent for $\zeta(s)$ to $A = 30/13$, establishing primes in almost all short intervals of length $X^{2/15+\varepsilon}$;
+and Li and Liu \cite{LiLiu2026} (unrefereed preprint) introduced the continuous interpolation Proposition $(1+\alpha)$ ($1 \le \alpha \le 2$), proving $(1+1.9)$ unconditionally and $(1+1.4)$ under the Elliott--Halberstam conjecture, followed by unconditional improvements to $(1+1.745928)$ by Wang, Zhu, and Song \cite{WangZhuSong2026} and $(1+1.699998)$ by Guo, Li, Luo, Shen, and Yan \cite{GuoLiLuoShenYan2026} (both unrefereed preprints).
+
+The purpose of this paper is to establish sharp, self-contained quantitative theorems and exact obstructions across all four of these regimes, keeping every dependence on conjectures or unrefereed preprints completely explicit.
+
+\subsection{Overview of main results}
+
+\begin{enumerate}
+\item \textbf{Variational linear-sieve weights for Proposition $(1+\alpha)$ under Elliott--Halberstam (Section~\ref{sec:prop-alpha}):}
+For $1 \le \alpha \le 2$, Proposition $(1+\alpha)$ asserts that every sufficiently large even $N$ can be written as $N = p + rq$ with $p, q \in \mathcal{P}$, $r \in \{1\}\cup\mathcal{P}$, and $r \le q^{\alpha - 1}$ (asymptotically $r \le N^{u_\alpha}$, where $u_\alpha := (\alpha-1)/\alpha \in [0, 1/2]$).
+In Theorem~\ref{thm:variational-eh}, we prove that for $u_\alpha \le 1/4$, the two-step weight $w^*(t) = \frac{1}{2}\mathbf{1}_{[\beta, u_\alpha]}(t) + \mathbf{1}_{(u_\alpha, 1/2]}(t)$ is the \emph{unique global optimum} among all switching-free nonnegative linear weights on $[N^\beta, N^{1/2}]$.
+Assuming \emph{only} the linear Elliott--Halberstam conjecture for primes in arithmetic progressions (with zero Chen switching and no bilinear dispersion assumption), Theorem~\ref{thm:variational-eh} proves Proposition $(1 + 1.2676)$ at distribution level $\gamma = 1 - 10^{-4}$ (and $(1 + 1.2675)$ for sufficiently small $\varepsilon > 0$, limiting threshold $\alpha_{\min} = 1.26745$), strictly improving Li and Liu's conditional $(1+1.4)$ bound.
+Adding matched-level EH switching yields Corollary~\ref{cor:matched-eh}: Proposition $(1 + 1.2271)$ (limiting threshold $1.2270$).
+Theorem~\ref{thm:overshoot} clarifies why Type~I linear and polynomial weights stall above $\alpha = 1.22$ even though Selberg's parity model $a_n^+$ doubles wanted $(1+\alpha)$ semiprimes for every $\alpha > 1$: we establish the exact pure-switching parity tie $T_1(1,\beta) \equiv 2 I_2(\beta)$ on $\beta \in [1/4, 1/2)$ and the exact even-order composite overshoot identity \eqref{eq:overshoot-identity} on $a_n^+$.
+
+\item \textbf{Non-Archimedean obstruction to Pascadi's $\vartheta = 5/8$ for Goldbach and pure finite-place transfer (Section~\ref{sec:pascadi}):}
+Dissecting Lichtman's quintilinear spectral bound \cite[Theorem~1.8, Lemma~5.1]{Lichtman2023} against Pascadi's exceptional-spectrum improvement \cite{Pascadi2025,Pascadi2026}, Theorem~\ref{thm:pascadi-nontransfer} proves algebraically that at Goldbach scale $|a| = N = x$ ($\alpha = 1$), the non-Archimedean Ramanujan--Petersson defect $\theta_{\mathrm{fin}} = 7/32$ strictly dominates the Archimedean Selberg defect $\theta_\infty = 7/32$ everywhere in the sieve.
+Thus neither Pascadi's elimination of $\theta_\infty$ nor the full Selberg eigenvalue conjecture ($\theta_\infty = 0$) improves Lichtman's unconditional general-Goldbach exponent $\vartheta_1 = 153/256$ or upper bound $R_2(N) \le (3.3907 + o(1))\Pi_N(N)$.
+At the same time, Theorem~\ref{thm:pascadi-nontransfer}(2) establishes the exact intermediate-shift crossover $\alpha_0 = \frac{1}{4 - 3\theta} = \frac{32}{107} \approx 0.29907$, yielding new unconditional triply-well-factorable exponents $\frac{5-\alpha\theta_{\mathrm{fin}}}{8} \in (\frac{66}{107}, \frac{5}{8}]$ for all shifts $|a| \asymp x^\alpha$ with $0 \le \alpha < 32/107$.
+Conversely, Theorem~\ref{thm:finite-place-transfer} proves that assuming \emph{only} the finite-place Ramanujan--Petersson bound $\theta_{\mathrm{fin}}(N) = 0$ at primes dividing $N$ (with no Selberg assumption) transfers Pascadi's $\vartheta = 5/8 - \varepsilon$ and Corollary~1.4 verbatim to Binary Goldbach:
+\[
+R_2(N) \le (3.20254 + o(1))\,\mathfrak{S}(N)\frac{N}{(\log N)^2}.
+\]
+
+\item \textbf{Exact Ford--Maynard polytope thresholds for Binary Goldbach (Section~\ref{sec:ford-maynard}):}
+Applying the prime-producing sieve theory of Ford and Maynard \cite{FordMaynard2024} to $\mathcal{A}_N = \{N - p\}$, Theorem~\ref{thm:fm-asymptotic} determines the exact minimal Type~II interval $[\theta, \theta+\nu]$ for asymptotic prime detection ($C^- = C^+ = 1$) and its $P_\varepsilon$-continuity classification across eleven landmark Type~I levels $\gamma$ (Table~\ref{tab:fm-asymp}).
+In particular, at Lichtman's Goldbach level $\gamma = 153/256$, the global minimal interval is $[25/128, 1/3]$ (width $53/384 \approx 0.13802$), which sits on a Theorem~2.3(b) jump discontinuity; at $\gamma \in \{66/107, 5/8\}$, it drops to $[1/5, 1/3]$ (width $2/15 \approx 0.13333$) and is continuous.
+For prime existence ($C^- > 0$) on symmetric anchored-at-$1/2$ Type~II intervals $[\theta, 1-\theta]$ ($\nu = 1 - 2\theta$), Theorem~\ref{thm:fm-existence} constructs an algebraically sign-certified weight $g_{c_2}$ in Ford--Maynard Theorem~7.3(a), proving an exact $k = 3$ formula for $\theta \in [1/3, 2/5]$ (giving $C^-(\gamma, 2/5, 1/5) \ge 0.813988$) and establishing via a $100\%$ deterministic outer-interval enclosure (with zero Monte Carlo sampling) that
+\[
+C^-(\gamma, 0.440, 0.120) \ge 0.00348 > 0
+\]
+uniformly for all $\gamma \ge 1/2$ (refined quadrature estimate $\approx 0.01775$, zero-crossing $\theta \approx 0.4404$).
+We also prove that Type~I increments up to $\gamma \le 0.72$ cannot fragment the anchored-at-$1/2$ $k = 3$ core, and isolate why known dispersion theorems leave the Type~II width on $\mathcal{A}_N$ at $\nu_{\mathrm{known}} = 0$.
+
+\item \textbf{Short-window parity breaking on $\mathcal{Q}_2(N)$ and pointwise sieve-majorant no-go theorem (Section~\ref{sec:short-window}):}
+Let $\mathcal{Q}_2(N) := \#\{(p, q_1, q_2) \in \mathcal{P}^3 : p + q_1 q_2 = N,\; N^{1/3} \le q_1 \le q_2\}$ and $\mathcal{L}_{1/3}(N) := \sum_{p < N-1,\, p^-(N-p) \ge N^{1/3}} \lambda(N - p) = \mathcal{Q}_2(N) - R_2(N) + O(N^{1/2})$, where $\lambda$ is the Liouville function.
+Theorem~\ref{thm:short-window} proves via summation reversal and the Guth--Maynard \cite{GuthMaynard2026} $A = 30/13$ zero-density estimate (resp.\ Selberg's variance \cite{Selberg1943} under RH) that for every $H \ge X^{2/15+\varepsilon}$ unconditionally (resp.\ $H/(\log X)^3 \to \infty$ under RH) with $H \le X/(\log X)^4$, the short-window averages over even $N \in (X, X+H]$ obey the exact Hardy--Littlewood asymptotics
+\[
+\overline{\mathcal{Q}_2}(X, H) = (\log 2 + o(1))\,\overline{\mathfrak{S}}(X, H)\frac{X}{(\log X)^2},
+\qquad
+\overline{\mathcal{L}_{1/3}}(X, H) = (\log 2 - 1 + o(1))\,\overline{\mathfrak{S}}(X, H)\frac{X}{(\log X)^2} < 0,
+\]
+cutting the parity-barrier upper bound $2\log 2$ exactly in half.
+By contrast, Theorem~\ref{thm:majorant-nogo} proves unconditionally in four lines that at fixed $N$, no nonnegative squarefree divisor-bounded Type~I sieve majorant $\nu(n) = \sum_{d \mid n,\, d \le D} \lambda_d^+ \ge \mathbf{1}_{\mathcal{P}}(n)$ of any level $D \le N^{1-\varepsilon}$ can beat $2(\log 2)\mathfrak{S}(N)N/(\log N)^2$.
+\end{enumerate}
+
+\medskip\noindent\textbf{Epistemic transparency.}
+Results in Sections~\ref{sec:prop-alpha}, \ref{sec:pascadi}, and~\ref{sec:ford-maynard} that invoke the frameworks of \cite{Lichtman2023,FordMaynard2024,Pascadi2025,LiLiu2026} or compare against \cite{GuoLiLuoShenYan2026,WangZhuSong2026} inherit the status of those unrefereed preprints where stated; every conditional hypothesis (Elliott--Halberstam, RH, or finite-place Ramanujan--Petersson) is explicitly indicated in each theorem statement.
+
+\section{Preliminaries: Linear Sieve and Unconditional Parity Models}
+\label{sec:prelim}
+
+Let $\mathcal{A}_N := \{N - p : p < N,\; p \in \mathcal{P}\}$ have total mass $X_N := \pi(N-1) \sim N/\log N$.
+For squarefree $d \ge 1$, the local congruence density of $d \mid (N - p)$ is $g(d) := \mathbf{1}_{(d,N)=1}/\varphi(d)$, a multiplicative function of sieve dimension $\kappa = 1$.
+Writing $P(z) := \prod_{p < z} p$ and $S(\mathcal{A}_N, z) := \#\{a \in \mathcal{A}_N : (a, P(z)) = 1\}$, Mertens' theorem gives the sifting product
+\begin{equation}
+\label{eq:sifting-product}
+V(z) := \prod_{p < z}(1 - g(p)) = \prod_{\substack{2 < p < z \\ p \nmid N}}\left(1 - \frac{1}{p-1}\right)
+= \mathfrak{S}(N)\frac{e^{-\gamma_E}}{\log z}\left(1 + O\left(\frac{1}{\log z}\right)\right),
+\end{equation}
+where $\gamma_E = 0.5772156649\dots$ is the Euler--Mascheroni constant.
+Let $F(s)$ and $f(s)$ denote the classical Jurkat--Richert / Iwaniec linear-sieve functions \cite{JurkatRichert1965,Iwaniec1980,HalberstamRichert1974}, defined as the unique continuous solutions of
+\begin{equation}
+\label{eq:buchstab-ode}
+\begin{cases}
+F(s) = \dfrac{2e^{\gamma_E}}{s} & (1 \le s \le 3), \\[6pt]
+f(s) = 0 & (0 < s \le 2),
+\end{cases}
+\qquad
+\begin{cases}
+(s F(s))' = f(s - 1) & (s > 3), \\[4pt]
+(s f(s))' = F(s - 1) & (s > 2),
+\end{cases}
+\end{equation}
+so that in particular $f(s) = \frac{2e^{\gamma_E}\log(s-1)}{s}$ for $2 \le s \le 4$.
+A nonnegative sequence $(a_n)_{n \le N}$ with mass $X$ and density $g(d)$ has \emph{linear Type~I level of distribution} $\gamma \in (0, 1]$ if for every $\varepsilon > 0$ and $A > 0$,
+\begin{equation}
+\label{eq:type-i-level}
+\sum_{d \le N^{\gamma - \varepsilon}} \mu^2(d)\left|\sum_{\substack{n \le N \\ d \mid n}} a_n - g(d) X\right| \ll_{\varepsilon, A} \frac{X}{(\log N)^A}.
+\end{equation}
+The Elliott--Halberstam conjecture \cite{ElliottHalberstam1970} asserts \eqref{eq:type-i-level} for $\mathcal{A}_N$ at $\gamma = 1$.
+
+To make all parity obstructions in Sections~\ref{sec:prop-alpha} and~\ref{sec:short-window} completely self-contained, we record the exact univariate parity-polarized Goldbach models (following Selberg \cite{Selberg1991}).
+Let $\lambda(n) := (-1)^{\Omega(n)}$ be the Liouville function, where $\Omega(n)$ counts prime factors with multiplicity.
+For any even $N \ge 4$, define the completely multiplicative function $h_N$ on primes by
+\[
+h_N(p) := \begin{cases}
+0 & \text{if } p \mid N, \\
+\dfrac{p}{p-1} & \text{if } p \nmid N,
+\end{cases}
+\]
+and set, for $1 \le n \le N$,
+\begin{equation}
+\label{eq:parity-models}
+a_n^+ := \frac{\mathfrak{S}(N)}{\log N}\, h_N(n)\,(1 + \lambda(n)),
+\qquad
+a_n^- := \frac{\mathfrak{S}(N)}{\log N}\, h_N(n)\,(1 - \lambda(n)).
+\end{equation}
+
+\begin{proposition}[Unconditional Goldbach parity-inverted models]
+\label{prop:parity-models}
+For every fixed $\varepsilon > 0$ and $A > 0$, and uniformly over all even integers $N \ge 4$, both sequences $(a_n^+)$ and $(a_n^-)$ satisfy:
+\begin{enumerate}
+\item $a_n^\pm \ge 0$ for all $1 \le n \le N$;
+\item for every squarefree $d \le N^{1-\varepsilon}$, writing $R^\pm(N; d) := \sum_{n \le N,\, d \mid n} a_n^\pm - \frac{\mathbf{1}_{(d,N)=1}}{\varphi(d)}\frac{N}{\log N}$, one has $R^\pm(N; d) = 0$ whenever $(d, N) > 1$ and
+\begin{equation}
+\label{eq:parity-eh}
+\sum_{d \le N^{1-\varepsilon}} \mu^2(d)\, \tau(d)^B\, |R^\pm(N; d)| \ll_{\varepsilon, A, B} \frac{N}{(\log N)^A}
+\end{equation}
+for every fixed $B \ge 0$;
+\item on primes, $\sum_{p \le N} a_p^+ = 0$ identically, while $\sum_{N^\varepsilon < p \le N} a_p^- = (2 + o(1))\,\Pi_N(N)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) is immediate since $h_N(n) \ge 0$ and $1 \pm \lambda(n) \in \{0, 2\}$.
+For part~(2), if $(d, N) > 1$ then $h_N(dm) = h_N(d)h_N(m) = 0$ for all $m$, so $R^\pm(N; d) = 0$.
+Now suppose $d \le N^{1-\varepsilon}$ is squarefree with $(d, N) = 1$, and put $X := N/d \ge N^\varepsilon$.
+Complete multiplicativity of $h_N$ and $\lambda$ gives $h_N(d) = d/\varphi(d)$ and
+\[
+\sum_{\substack{n \le N \\ d \mid n}} h_N(n)(1 \pm \lambda(n))
+= \frac{d}{\varphi(d)}\sum_{m \le X} h_N(m) \pm \frac{d\,\lambda(d)}{\varphi(d)}\sum_{m \le X} h_N(m)\lambda(m).
+\]
+For $\operatorname{Re}(s) > 1$, the Dirichlet series factorizes as $\sum_{m \ge 1} h_N(m) m^{-s} = \zeta(s) G_N(s)$, where
+\[
+G_N(s) := \prod_{p \mid N} (1 - p^{-s}) \prod_{p \nmid N}\frac{1 - p^{-s}}{1 - \frac{p}{p-1}p^{-s}}
+= \prod_{p \mid N}(1 - p^{-s}) \prod_{p \nmid N}\left(1 + \frac{p^{-s}}{p - 1 - p^{1-s}}\right).
+\]
+Evaluating at $s = 1$ (recalling $2 \mid N$) yields
+\[
+G_N(1) = \frac{1}{2}\prod_{\substack{p \mid N \\ p > 2}}\left(1 - \frac{1}{p}\right)
+\prod_{\substack{p \nmid N \\ p > 2}}\frac{(p-1)^2}{p(p-2)}
+= \frac{1}{2} C_2^{-1}\prod_{\substack{p \mid N \\ p > 2}}\frac{p-2}{p-1} = \mathfrak{S}(N)^{-1}.
+\]
+Writing $h_N = 1 * g_N$ where $G_N(s) = \sum_{k \ge 1} g_N(k) k^{-s}$, the Euler factors of $G_N(s)$ have no poles for $\operatorname{Re}(s) > \frac{\log(3/2)}{\log 3} \approx 0.369 < \frac{1}{2}$.
+At $\sigma = \frac{3}{4}$, each prime $p \mid N$ contributes $(1 + p^{-3/4})$ to $\sum_{k \ge 1} |g_N(k)| k^{-3/4}$ while each $p \nmid N$ contributes $1 + O(p^{-7/4})$, so
+\[
+\sum_{k \ge 1} |g_N(k)| k^{-3/4} \ll \prod_{p \mid N}(1 + p^{-3/4}) \ll \exp\!\left(O\!\left(\frac{(\log N)^{1/4}}{\log\log N}\right)\right) = N^{o(1)}
+\]
+uniformly in $N$.
+Hence, by Dirichlet's hyperbola tail bound,
+\[
+\sum_{m \le X} h_N(m) = \sum_{k \le X} g_N(k)\left\lfloor \frac{X}{k} \right\rfloor
+= X G_N(1) + O\!\left(\sum_{k > X} \frac{X |g_N(k)|}{k} + \sum_{k \le X} |g_N(k)|\right)
+= \mathfrak{S}(N)^{-1} X + O\!\left(X^{3/4} N^{o(1)}\right).
+\]
+Multiplying by $\frac{\mathfrak{S}(N)}{\log N}\frac{d}{\varphi(d)}$ produces the exact main term $\frac{1}{\varphi(d)}\frac{N}{\log N}$ with error $O(\mathfrak{S}(N)\frac{d}{\varphi(d)} (N/d)^{3/4} N^{o(1)})$; since $d/\varphi(d) \ll \log\log N$, its $\tau(d)^B$-weighted sum over $d \le N^{1-\varepsilon}$ is bounded by
+\[
+\ll_B N^{3/4+o(1)} \sum_{d \le N^{1-\varepsilon}} \tau(d)^B d^{-3/4} \ll_{\varepsilon,B} N^{1-\varepsilon/4+o(1)} \ll_{\varepsilon, A, B} N(\log N)^{-A}.
+\]
+For the Liouville-twisted sum, $\sum_{m \ge 1} h_N(m)\lambda(m) m^{-s} = \frac{\zeta(2s)}{\zeta(s)}\widetilde{G}_N(s)$, where $\widetilde{G}_N(s) = \prod_{p \mid N}(1 + p^{-s})\prod_{p \nmid N}\bigl(1 - \frac{p^{-s}}{p - 1 + p^{1-s}}\bigr) = \sum_{k \ge 1} \tilde{g}_N(k) k^{-s}$ satisfies $\sum_{k \ge 1} |\tilde{g}_N(k)| k^{-3/4} \ll \prod_{p \mid N}(1 + p^{-3/4}) \ll N^{o(1)}$ (so $h_N \lambda = \lambda * \tilde{g}_N$).
+Splitting $k \le X^{1/2}$ (where the Prime Number Theorem yields $\sum_{r \le X/k} \lambda(r) \ll_{A'} (X/k)(\log 2X)^{-A'}$) and $k > X^{1/2}$ (where $\sum_{k > X^{1/2}} |\tilde{g}_N(k)| \frac{X}{k} \le X^{7/8}\sum |\tilde{g}_N(k)| k^{-3/4} \ll X^{7/8} N^{o(1)}$) yields
+\[
+\left|\sum_{m \le X} h_N(m)\lambda(m)\right| \ll_{\varepsilon, A'} \frac{X}{(\log N)^{A'}}
+\]
+for every $A' > 0$.
+Summing over squarefree $d \le N^{1-\varepsilon}$ using $\sum_{d \le N} \mu^2(d)\tau(d)^B / \varphi(d) \ll_B (\log N)^{2^B}$ and $\mathfrak{S}(N) \ll \log\log N$ establishes \eqref{eq:parity-eh} for arbitrarily large $A$ upon choosing $A' = A + 2^B + 1$.
+Finally, for every prime $p \le N$ we have $\lambda(p) = -1$, so $a_p^+ = 0$, whereas $a_p^- = \frac{2\mathfrak{S}(N)}{\log N}\mathbf{1}_{p \nmid N}\frac{p}{p-1}$; summing over $N^\varepsilon < p \le N$ by the Prime Number Theorem gives $(2 + o(1))\Pi_N(N)$.
+\end{proof}
+
+\section{Variational Linear-Sieve Weights for Proposition $(1+\alpha)$ Under Elliott--Halberstam}
+\label{sec:prop-alpha}
+
+Following the unrefereed preprint of Li and Liu \cite{LiLiu2026}, for $1 \le \alpha \le 2$ we say that \emph{Proposition $(1+\alpha)$} holds if every sufficiently large even integer $N$ admits a representation
+\begin{equation}
+\label{eq:prop-alpha}
+N = p + r q, \qquad p, q \in \mathcal{P}, \quad r \in \{1\} \cup \mathcal{P}, \quad r \le q^{\alpha - 1}.
+\end{equation}
+For $rq = N - p \asymp N$, the inequality $r \le q^{\alpha - 1}$ is asymptotically equivalent to $r \le N^{u_\alpha}$, where
+\[
+u_\alpha := \frac{\alpha - 1}{\alpha} \in \left[0, \frac{1}{2}\right]
+\qquad \Longleftrightarrow \qquad
+\alpha = \frac{1}{1 - u_\alpha}.
+\]
+Thus $\alpha = 2$ ($u_\alpha = 1/2$) is Chen's theorem \cite{Chen1973}, while $\alpha = 1$ ($u_\alpha = 0$) is Binary Goldbach.
+
+\subsection{Two-step linear weights and global variational optimality}
+
+Let $\mathcal{A}_N = \{N - p : p < N\}$ satisfy linear Type~I equidistribution \eqref{eq:type-i-level} to level $\gamma \in [\frac{1}{2}, 1)$.
+Fix parameters $0 < \beta < y \le \frac{1}{2}$ satisfying $\beta + 3y \ge 1$, together with $w_1 \in [\frac{1}{2}, 1]$.
+On squarefree integers $n \in S(\mathcal{A}_N, N^\beta)$ (squarefull $n$ with all prime factors $\ge N^\beta$ contribute $O(N^{1-\beta}) = o(N/\log^2 N)$), define the two-step Chen--Richert linear weight
+\begin{equation}
+\label{eq:two-step-weight}
+W_{\beta, y, w_1}(n) := 1 - \frac{1}{2}\sum_{\substack{N^\beta \le p \le N^{\min(u_\alpha, y)} \\ p \mid n}} 1
+- w_1 \sum_{\substack{N^{\max(u_\alpha, \beta)} < p < N^y \\ p \mid n}} 1.
+\end{equation}
+Evaluating $W_{\beta, y, w_1}(n)$ on every prime-factorization type of squarefree $n \in S(\mathcal{A}_N, N^\beta)$:
+\begin{itemize}
+\item $\Omega(n) = 1$ (prime, wanted): $W = 1$.
+\item $\Omega(n) = 2$, $p_1 \le N^{u_\alpha}$ (wanted semiprime): $W \in \{0, \frac{1}{2}, 1\} \le 1$.
+\item $\Omega(n) = 2$, $p_1 > N^{u_\alpha}$ (forbidden semiprime): $W = 1 - w_1 \ge 0$ if $p_1 < N^y$, and $W = 1$ if $N^y \le p_1 \le N^{1/2}$.
+\item $\Omega(n) = 3$ ($p_1 < p_2 < p_3$, forbidden): if $p_2 < N^y$, at least two primes lie below $N^y$ with weight $\ge 1/2$, so $W \le 0$; if $p_1 < N^y \le p_2 < p_3$, then $W = \frac{1}{2}$ when $p_1 \le N^{u_\alpha}$ and $W = 1 - w_1$ when $p_1 > N^{u_\alpha}$; if $y < 1/3$ and $p_1 \ge N^y$, then $W = 1$.
+\item $\Omega(n) \ge 4$ (forbidden): since $\beta + 3y \ge 1$, at most two prime factors can be $\ge N^y$, so at least two lie in $[N^\beta, N^y)$, giving $W \le 1 - 2(\frac{1}{2}) = 0$.
+\end{itemize}
+Applying the linear sieve lower bound to $S(\mathcal{A}_N, N^\beta)$ and upper bound to each $S(\mathcal{A}_{N, p}, N^\beta)$ at level $\gamma$, and subtracting the surviving positive forbidden classes via Chen's switching principle at prime-sieve level $\gamma_{\mathrm{sw}}$ (using $F(s) = 2e^{\gamma_E}/s$ on $1 \le s \le 3$, which contributes the upper-bound factor $2/\gamma_{\mathrm{sw}}$), the number of representations \eqref{eq:prop-alpha} is bounded below by $(L(\gamma, \gamma_{\mathrm{sw}}; u_\alpha, \beta, y, w_1) - o(1))\,\Pi_N(N)$, where
+\begin{equation}
+\label{eq:chen-functional}
+\begin{aligned}
+L(\gamma, \gamma_{\mathrm{sw}}; u_\alpha, \beta, y, w_1)
+&:= \frac{e^{-\gamma_E}}{\beta} f\!\left(\frac{\gamma}{\beta}\right)
+- \frac{e^{-\gamma_E}}{\beta}\left[\frac{1}{2}\int_\beta^{u_*} + w_1 \int_{u_*}^y\right] F\!\left(\frac{\gamma - t}{\beta}\right)\frac{dt}{t} \\
+&\quad - \frac{2}{\gamma_{\mathrm{sw}}}\Bigl[(1 - w_1) I_{2a} + I_{2b} + \tfrac{1}{2} I_{3a,\mathrm{lo}} + (1 - w_1) I_{3a,\mathrm{hi}} + I_{3b}\Bigr].
+\end{aligned}
+\end{equation}
+Here $u_* := \min(\max(u_\alpha, \beta), y)$ and the five elementary switching integrals are
+\begin{gather*}
+I_{2a} := \int_{u_*}^y \frac{dt}{t(1-t)}, \qquad
+I_{2b} := \int_{\max(u_\alpha, y)}^{1/2}\frac{dt}{t(1-t)}, \\
+I_{3a,\mathrm{lo}} := \int_\beta^{\min(u_*, 1-2y)} \frac{\log\bigl((1 - p_1 - y)/y\bigr)}{p_1(1-p_1)}\,dp_1, \qquad
+I_{3a,\mathrm{hi}} := \int_{\min(u_*, 1-2y)}^{\min(y, 1-2y)} \frac{\log\bigl((1 - p_1 - y)/y\bigr)}{p_1(1-p_1)}\,dp_1, \\
+I_{3b} := \mathbf{1}_{y < 1/3}\int_y^{1/3}\frac{\log\bigl((1 - 2p_1)/p_1\bigr)}{p_1(1-p_1)}\,dp_1
+\end{gather*}
+(with the convention $\int_a^b := 0$ whenever $b \le a$, so that $I_{3a,\mathrm{lo}} = I_{3a,\mathrm{hi}} = 0$ whenever $1 - 2y \le \beta$, in particular at $y = 1/2$).
+As a numerical benchmark, at the classical Chen parameters $(\gamma = \gamma_{\mathrm{sw}} = 1/2$, $u_\alpha = 1/2$, $\beta = 0.1$, $y = 1/3$, $w_1 = 1/2)$, evaluating \eqref{eq:chen-functional} by piecewise-smooth Simpson quadrature (split at the $C^1$ break $t = \gamma - 3\beta$) yields $L = 0.344758$, i.e.\ $2L = 0.689517$ in $C(N)$ units, matching Halberstam--Richert \cite[Theorem~11.1]{HalberstamRichert1974} ($0.6895$) to all four printed digits.
+
+\begin{theorem}[Global variational optimality and switching-free linear-EH bound $(1 + 1.2675)$]
+\label{thm:variational-eh}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Global optimality of the two-step weight.)}
+Fix $u_\alpha \in (0, 1/4]$ (i.e., $1 < \alpha \le 4/3$) and $\beta \in (0, u_\alpha)$.
+Let $W(n) = 1 - \sum_{N^\beta \le p \le N^{1/2},\, p \mid n} w(\log_N p)$ be \emph{any} switching-free nonnegative linear weight ($w : [\beta, 1/2] \to \mathbb{R}_{\ge 0}$) satisfying $W(n) \le 0$ for every forbidden squarefree integer $n \in S(\mathcal{A}_N, N^\beta)$ (every semiprime with $p_1 > N^{u_\alpha}$ and every integer with $\Omega(n) \ge 3$).
+Then the two-step weight
+\[
+w^*(t) := \frac{1}{2}\mathbf{1}_{[\beta, u_\alpha]}(t) + \mathbf{1}_{(u_\alpha, 1/2]}(t)
+\]
+(corresponding to $y = 1/2$, $w_1 = 1$ in \eqref{eq:two-step-weight}, where all switching integrals vanish identically) uniquely minimizes the linear-sieve upper-bound penalty $T_2(w) := \frac{e^{-\gamma_E}}{\beta}\int_\beta^{1/2} w(t) F\!\left(\frac{\gamma - t}{\beta}\right)\frac{dt}{t}$, and is therefore globally optimal among all switching-free linear weights on $[N^\beta, N^{1/2}]$.
+
+\item \emph{(Sharp linear-EH Proposition $(1+1.2675)$.)}
+Assume \emph{only} the standard linear Elliott--Halberstam conjecture \eqref{eq:type-i-level} at $\gamma = 1$ for primes in arithmetic progressions (requiring neither bilinear generalized Elliott--Halberstam nor equidistribution of switched bilinear sequences).
+Then for every $\alpha > 1.26745$ (and explicitly with concrete witness $\gamma = 1 - 10^{-4}$, $\beta = 0.188$, $y = 1/2$, $w_1 = 1$, $u_\alpha = 0.2111$, yielding $L = +0.000348 > 0$ and $\alpha = 1/(1 - 0.2111) < 1.2676$), Proposition $(1 + \alpha)$ holds for all sufficiently large even integers $N$.
+In particular, pure linear Elliott--Halberstam implies Proposition $(1 + 1.2675)$ (improving the conditional $(1+1.4)$ bound of \cite{LiLiu2026} without Chen switching).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~(1).}
+For any $t \in (u_\alpha, 1/2]$, a forbidden squarefree semiprime $n = p_1 p_2$ with $\log_N p_1 \to t$ and $\log_N p_2 \to 1 - t \ge 1/2$ has $p_2$ outside the weight support $[N^\beta, N^{1/2}]$ (except at the endpoint $t = 1/2$, where $1 - t = t$ gives a squarefull exception); hence $W(p_1 p_2) = 1 - w(t) \le 0$ forces $w(t) \ge 1$ for all $t \in (u_\alpha, 1/2)$.
+For any $t \in [\beta, u_\alpha)$, because $2t < 2u_\alpha \le 1/2$, we have $1 - 2t > 1/2$, so there exist forbidden squarefree triples $n = p_1 p_2 p_3$ with $\log_N p_1, \log_N p_2$ arbitrarily close to $t$ and $p_3 > N^{1/2}$ (unweighted); hence $W(p_1 p_2 p_3) = 1 - 2w(t) \le 0$ forces $w(t) \ge 1/2$ on $[\beta, u_\alpha)$ (for piecewise continuous $w$, and Lebesgue a.e.\ in general).
+Since $F((\gamma - t)/\beta)/t > 0$ everywhere on $[\beta, 1/2]$, $T_2(w)$ is strictly increasing in $w$ (in $L^1$), so $w^*(t) \le w(t)$ pointwise implies $T_2(w^*) \le T_2(w)$ with equality only if $w = w^*$ a.e.
+Conversely, for $w = w^*$ we have $y = 1/2$ and $w_1 = 1$, so $\beta + 3y = \beta + 3/2 > 1$ and the case check following \eqref{eq:two-step-weight} confirms $W_{\beta, 1/2, 1}(n) \le 0$ on every forbidden squarefree $n \in S(\mathcal{A}_N, N^\beta)$ with $I_{2a} = I_{2b} = I_{3a,\mathrm{lo}} = I_{3a,\mathrm{hi}} = I_{3b} = 0$.
+
+\emph{Part~(2).}
+With $y = 1/2$ and $w_1 = 1$, no switching occurs; the only sieve error terms come from the lower bound on $S(\mathcal{A}_N, N^\beta)$ and the upper-bound linear sieve on $\sum_{N^\beta \le p_0 \le N^{1/2}} w^*(\log_N p_0)\, S(\mathcal{A}_{N, p_0}, N^\beta)$ with sieve level $D(p_0) = N^{1-\varepsilon}/p_0$.
+Writing $\Delta_N(q) := \pi(N; q, N) - \pi(N)/\varphi(q)$ (supported on $(q, N) = 1$), the combined remainder from the second term is bounded by
+\[
+\sum_{N^\beta \le p_0 \le N^{1/2}} \sum_{\substack{d \le N^{1-\varepsilon}/p_0 \\ (d, p_0 N) = 1}} |\lambda_d^+|\, |\Delta_N(p_0 d)|
+\le \sum_{q \le N^{1-\varepsilon}} \mu^2(q)\,\tau(q)\,|\Delta_N(q)|.
+\]
+By Cauchy--Schwarz, the trivial bound $|\Delta_N(q)| \ll N/q$, and \eqref{eq:type-i-level} at $\gamma = 1$ with exponent $2A + 4$,
+\[
+\sum_{q \le N^{1-\varepsilon}} \mu^2(q)\,\tau(q)\,|\Delta_N(q)|
+\le \left(\sum_{q \le N} \frac{\tau(q)^2 N}{q}\right)^{1/2}
+\left(\sum_{q \le N^{1-\varepsilon}} \mu^2(q)\,|\Delta_N(q)|\right)^{1/2}
+\ll_{\varepsilon, A} \frac{N}{(\log N)^A}.
+\]
+Thus standard linear Elliott--Halberstam alone justifies \eqref{eq:chen-functional} at $\gamma = 1 - \varepsilon$ with zero switching.
+At $\gamma = 1 - 10^{-4}$, $\beta = 0.188$, $y = 1/2$, $w_1 = 1$, and $u_\alpha = 0.2111$, high-precision quadrature of \eqref{eq:buchstab-ode}--\eqref{eq:chen-functional} gives $T_1 = 2.984276$ and $T_2 = 2.983928$, hence $L = +0.000348 > 0$.
+Since $1/(1 - 0.2111) = 1.267587 < 1.2676$, this proves Proposition $(1 + 1.2676)$; letting $\varepsilon \to 0^+$ shifts the exact root at $\beta = 0.188$ from $u_{\min} = 0.211051$ ($\alpha_{\min} = 1.26751$) to $u_{\min} = 0.211017$ ($\alpha_{\min} = 1.26745$), establishing Proposition $(1 + 1.2675)$.
+\end{proof}
+
+\begin{corollary}[Matched-level Elliott--Halberstam switching bound $(1 + 1.2270)$]
+\label{cor:matched-eh}
+Assume Elliott--Halberstam \eqref{eq:type-i-level} at $\gamma = 1$ both for $\mathcal{A}_N$ and for the switched bilinear sequences $\{N - p_1 p_2 : N^{u_\alpha} < p_1 \le p_2\}$ and $\{N - p_1 p_2 p_3 : N^\beta \le p_1 < N^y \le p_2 < p_3\}$ (so that $\gamma_{\mathrm{sw}} = 1 - \varepsilon$ in \eqref{eq:chen-functional}).
+Then optimizing \eqref{eq:chen-functional} yields the limiting threshold $\alpha_{\min} = 1.2270$, with strictly certified witness $(\gamma = \gamma_{\mathrm{sw}} = 1 - 10^{-4},\; u_\alpha = 0.1851,\; \beta = 0.150,\; y = 0.418,\; w_1 = 1/2)$ giving $T_1 = 3.7430$, $T_2 = 1.9274$, $\mathrm{SW} = 1.8151$, and $L = +0.000522 > 0$ ($\alpha = 1/(1 - 0.1851) = 1.22714$).
+\end{corollary}
+
+Table~\ref{tab:prop-alpha} maps the complete Proposition $(1+\alpha)$ frontier of \eqref{eq:chen-functional} across seven landmark Type~I levels $\gamma$, with every parenthetical witness independently certified to give $L > 0$.
+At $\gamma = 1/2$ (Bombieri--Vinogradov) and $\gamma = 1 - \varepsilon$ (EH), Type~I equidistribution is genuinely uniform across divisors, so the thresholds $1.9082$, $1.2675$ (pure linear EH), and $1.2270$ (matched EH) are completely rigorous.
+For intermediate levels $\gamma \in \{153/256, 66/107, 5/8, 2/3, 3/4\}$, Table~\ref{tab:prop-alpha} treats $\gamma$ as an idealized uniform Type~I level (whereas unconditionally \cite{Lichtman2023,Pascadi2025} deliver variable anatomical well-factorable levels bounded above by $153/256$ or $5/8$), explaining why the unrefereed unconditional record $1.699998$ of Guo et al.~\cite{GuoLiLuoShenYan2026} lies slightly above the idealized uniform $\gamma = 153/256$ matched-switching benchmark $1.6860$.
+
+\begin{table}[t]
+\centering
+\caption{Optimal thresholds $\alpha_{\min}(\gamma)$ and certified ($L > 0$) witnesses for Proposition $(1+\alpha)$ from \eqref{eq:chen-functional} across landmark Type~I levels $\gamma$. Mode~A fixes $w_1 = 1/2$ with BV switching ($\gamma_{\mathrm{sw}} = 1/2$); Mode~A' optimizes $w_1 \in [1/2, 1]$ with $\gamma_{\mathrm{sw}} = 1/2$; Mode~B uses matched switching ($\gamma_{\mathrm{sw}} = \gamma$); Pure~Sw.\ omits $T_2$ entirely. Literature benchmarks are from unrefereed preprints \cite{LiLiu2026,WangZhuSong2026,GuoLiLuoShenYan2026}.}
+\label{tab:prop-alpha}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Type~I level $\gamma$ & Mode~A ($\gamma_{\mathrm{sw}} = \frac{1}{2}$) & Mode~A' ($w_1 \in [\frac{1}{2}, 1]$) & Mode~B ($\gamma_{\mathrm{sw}} = \gamma$) & Pure Sw. ($\gamma_{\mathrm{sw}} = \gamma$) \\
+\midrule
+$1/2$ (BV) & $1.9082$ {\scriptsize($u{=}.4760,\beta{=}.095,y{=}.312$)} & $1.9082$ & $1.9082$ & impossible \\
+$153/256^*$ & $1.7489$ {\scriptsize($u{=}.4283,\beta{=}.108,y{=}.360$)} & $1.7489$ & $1.6860$ {\scriptsize($u{=}.4069,\beta{=}.108,y{=}.342$)} & $1.8332$ {\scriptsize($\beta{=}.250$)} \\
+$66/107^*$ & $1.7301$ {\scriptsize($u{=}.4221,\beta{=}.110,y{=}.364$)} & $1.7301$ & $1.6561$ {\scriptsize($u{=}.3962,\beta{=}.110,y{=}.346$)} & $1.7896$ {\scriptsize($\beta{=}.250$)} \\
+$5/8^*$ & $1.7230$ {\scriptsize($u{=}.4197,\beta{=}.111,y{=}.366$)} & $1.7230$ & $1.6442$ {\scriptsize($u{=}.3919,\beta{=}.112,y{=}.346$)} & $1.7724$ {\scriptsize($\beta{=}.250$)} \\
+$2/3^*$ & $1.6931$ {\scriptsize($u{=}.4094,\beta{=}.118,y{=}.374$)} & $1.6931$ & $1.5589$ {\scriptsize($u{=}.3586,\beta{=}.109,y{=}.416$)} & $1.6952$ {\scriptsize($\beta{=}.250$)} \\
+$3/4^*$ & $1.5973$ {\scriptsize($u{=}.3740,\beta{=}.119,y{=}.500$)} & $1.5631$ {\scriptsize($w_1{=}1,u{=}.3603,\beta{=}.119$)} & $1.4122$ {\scriptsize($u{=}.2919,\beta{=}.121,y{=}.422$)} & $1.5793$ {\scriptsize($\beta{=}.250$)} \\
+$1 - \varepsilon$ (EH) & $1.4804$ {\scriptsize($u{=}.3245,\beta{=}.157,y{=}.500$)} & $\mathbf{1.2675}$ {\scriptsize(zero sw., $u{=}.2111,\beta{=}.188$)} & $\mathbf{1.2270}$ {\scriptsize($u{=}.1851,\beta{=}.150,y{=}.418$)} & $1.3862$ {\scriptsize($\beta{=}.250$)} \\
+\bottomrule
+\end{tabular}%
+}
+\smallskip
+\begin{minipage}{\textwidth}
+\scriptsize\emph{Note:} Starred rows ($^*$) treat $\gamma$ as an idealized uniform Type~I level; compare unconditional benchmarks $1.9$ \cite{LiLiu2026}, $1.745928$ \cite{WangZhuSong2026}, and $1.699998$ \cite{GuoLiLuoShenYan2026}, and the prior EH bound $1.4$ \cite{LiLiu2026}.
+\end{minipage}
+\end{table}
+
+\subsection{Why Type~I sieves stall above $\alpha = 1.22$: parity tie and even-order overshoot}
+
+A natural question is why Theorem~\ref{thm:variational-eh} and Corollary~\ref{cor:matched-eh} stall strictly above $\alpha = 1.22$ under full Elliott--Halberstam, even though Proposition $(1+\alpha)$ for any $\alpha > 1$ admits semiprimes and therefore is \emph{not} killed by Selberg's parity model $a_n^+$.
+The following theorem identifies the exact mechanism.
+
+\begin{theorem}[Parity dichotomy, exact pure-switching tie, and even-order overshoot floor]
+\label{thm:overshoot}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Absence of a multiplicative parity obstruction for $\alpha > 1$.)}
+On the unconditional parity model $a_n^+$ of Proposition~\ref{prop:parity-models}, every wanted semiprime $n = rq$ with $r \le N^{u_\alpha}$ carries doubled weight $2$, yielding
+\[
+\sum_{\substack{rq < N \\ r \le N^{u_\alpha}}} a_{rq}^+ \sim 2\,\Pi_N(N)\,\log\log N \longrightarrow +\infty
+\]
+for every $\alpha > 1$.
+Moreover, attempting to annihilate both $\Omega(n) = 1$ and $\Omega(n) = 2$ via the $3$-periodic model $a_n^{(3)} := 3\cdot\mathbf{1}_{\Omega(n) \equiv 0 \pmod 3} = 1 + \zeta_3^{\Omega(n)} + \zeta_3^{2\Omega(n)}$ ($\zeta_3 = e^{2\pi i/3}$) fails Type~I equidistribution \eqref{eq:type-i-level} even at $\gamma = 1/2$, with total remainder $\asymp X/\sqrt{\log X}$.
+
+\item \emph{(Exact algebraic parity tie for pure switching under EH.)}
+For every $\beta \in [\frac{1}{4}, \frac{1}{2})$ at $\gamma = 1$,
+\begin{equation}
+\label{eq:switching-tie}
+T_1(1, \beta) := \frac{e^{-\gamma_E}}{\beta} f\!\left(\frac{1}{\beta}\right)
+= 2 \log\!\left(\frac{1-\beta}{\beta}\right) \equiv 2 \int_\beta^{1/2} \frac{dt}{t(1-t)} =: 2 I_2(\beta).
+\end{equation}
+Hence at $\gamma = 1 - \varepsilon$ ($\varepsilon > 0$), $T_1(1-\varepsilon, \beta) - 2 I_2(\beta) < 0$ strictly for all $\beta \in [\frac{1}{3}, \frac{1}{2})$, blocking $\alpha \to 1^+$ identically; pure switching at $\beta = 1/3$ requires $u_\alpha > 1/3$ ($\alpha > 3/2$), improving only to $\alpha = 1.3862$ at $\beta = 1/4$.
+
+\item \emph{(Exact even-order overshoot identity on $a_n^+$ under linear EH.)}
+Under full linear Elliott--Halberstam ($\gamma = 1 - \varepsilon$), the linear-sieve bounds $f(1/\beta)$ on $\mathcal{A}_N$ and $F((1-t)/\beta)$ on $\mathcal{A}_{N, p}$ are simultaneously attained with exact equality on the parity model $a_n^+$ of Proposition~\ref{prop:parity-models}.
+Consequently, for \emph{every} switching-free linear sieve weight $W(n)$ on $S(\mathcal{A}_N, N^\beta)$ satisfying $W(n) \le 0$ on all forbidden $n$, its linear-EH lower bound in $\Pi_N(N)$ units equals identically
+\begin{equation}
+\label{eq:overshoot-identity}
+L_{\mathrm{EH}}(W)
+= 2 \int_\beta^{u_\alpha} W(t, 1-t)\frac{dt}{t(1-t)}
+- 2 \sum_{\substack{k \ge 4 \\ k \text{ even}}} \idotsint_{\substack{\beta \le t_1 \le \cdots \le t_k \\ t_1 + \cdots + t_k = 1}} |W(t_1, \dots, t_k)|\,\frac{dt_1 \cdots dt_{k-1}}{t_1 \cdots t_k}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~(1).}
+Since $\lambda(rq) = +1$ on semiprimes, $a_{rq}^+ = \frac{2\mathfrak{S}(N)}{\log N}\frac{rq}{(r-1)(q-1)}$ for $(rq, N) = 1$; summing over $r \le N^{u_\alpha}$ and $q < N/r$ by the Prime Number Theorem and Mertens' theorem gives $2\Pi_N(N)\int_0^{u_\alpha} \frac{dt}{t(1-t)}$ truncated at $r \ge 2$, which diverges as $2\Pi_N(N)\log\log N$ for every $u_\alpha > 0$.
+For $a_n^{(3)}$, the Dirichlet series $\sum_{m \ge 1} \zeta_3^{\Omega(m)} m^{-s}$ behaves near $s = 1$ like $c_0 (s - 1)^{-\zeta_3}$ with $\operatorname{Re}(\zeta_3) = -1/2$.
+By the Selberg--Delange method \cite[Chapter~II.5]{Tenenbaum2015}, $\sum_{m \le Y} \zeta_3^{\Omega(m)} \sim c_1 Y (\log Y)^{\zeta_3 - 1}$ with $|\log Y|^{\operatorname{Re}(\zeta_3) - 1} = (\log Y)^{-3/2}$, so summing over $d \le X^{1/2}$ produces total Type~I remainder $\asymp \sum_{d \le X^{1/2}} \frac{X}{d(\log(X/d))^{3/2}} \asymp X (\log X)^{-1/2} \gg X (\log X)^{-A}$.
+
+\emph{Part~(2).}
+For $\beta \in [\frac{1}{4}, \frac{1}{2})$, we have $s = 1/\beta \in (2, 4]$, where \eqref{eq:buchstab-ode} gives $e^{-\gamma_E} f(s) = \frac{2\log(s-1)}{s}$, so $T_1(1, \beta) = 2\log((1-\beta)/\beta)$.
+Direct integration yields $2 I_2(\beta) = 2[\log(t/(1-t))]_\beta^{1/2} = 2\log((1-\beta)/\beta)$, establishing \eqref{eq:switching-tie}.
+At $\beta = 1/3$, $I_3 = 0$ and the pure-switching bound is $T_1(1, 1/3) - 2\int_{u_\alpha}^{1/2}\frac{dt}{t(1-t)} = 2\log 2 - 2\log\frac{1-u_\alpha}{u_\alpha}$, which is positive if and only if $u_\alpha > 1/3$ ($\alpha > 3/2$).
+
+\emph{Part~(3).}
+For any $n \in S(\mathcal{A}_N, N^\beta)$, $a_n^+$ vanishes identically on odd $\Omega(n)$ and doubles even $\Omega(n)$, achieving the linear-sieve lower bound $e^{-\gamma_E}\beta^{-1} f(1/\beta)\,\Pi_N(N)$ on $S(\mathcal{A}_N, N^\beta)$ (compare \cite[Chapter~16]{FriedlanderIwaniec2010}).
+For each prime $p \in [N^\beta, N^{1/2}]$ with $p \nmid N$, setting $n = pm$ flips parity $\lambda(pm) = -\lambda(m)$, transforming $a_{pm}^+$ into $\frac{p}{p-1}\frac{\mathfrak{S}(N)}{\log N} h_N(m)(1 - \lambda(m))$, whose $N^\beta$-rough sum equals the linear-sieve upper bound $\frac{p}{p-1}\frac{e^{-\gamma_E}}{\beta} F((1 - \log_N p)/\beta)\,\Pi_N(N)$ identically!
+Therefore the linear-EH lower bound for any linear weight $W(n) = 1 - \sum w(p)$ equals $\sum_{n \in S(\mathcal{A}_N, N^\beta)} W(n) a_n^+ / \Pi_N(N) + o(1)$.
+On $a_n^+$, all odd-$\Omega$ terms vanish, $\Omega = 2$ with $p_1 > N^{u_\alpha}$ is forced $\le 0$ (in fact $0$ for $w^*$), and every even $\Omega = k \ge 4$ contributes $2 W(t_1, \dots, t_k) = -2|W(t_1, \dots, t_k)| \le 0$, giving \eqref{eq:overshoot-identity}.
+\end{proof}
+
+\begin{remark}[Polynomial weights and Bombieri's $\Lambda_2$]
+Identity \eqref{eq:overshoot-identity} explains quantitatively why forcing $W \le 0$ on odd $\Omega = 3, 5, \dots$ creates strictly negative overshoot on even $\Omega = 4, 6, \dots$ once $\beta < 1/4$, which grows super-logarithmically as $\beta \to 0$ and overwhelms the $\log(u_\alpha/\beta)$ semiprime gain.
+Testing the quadratic polynomial weight $P_K(c_{\mathrm{lo}}) = (1 - c_{\mathrm{lo}}/2)(1 - c_{\mathrm{lo}}/K)$ at $\beta = 1/(K+1)$ under pure linear EH achieves at best $\alpha = 1.2771$ ($K = 4$, degrading to $1.6725$ at $K = 12$), and even the cubic weight $(1 - c_{\mathrm{lo}}/2)(1 - c_{\mathrm{lo}}/4)^2 - c_{\mathrm{hi}}$ (which annihilates $c_{\mathrm{lo}} = 4$ identically) yields $\alpha = 1.2854$ at $\beta = 0.20$---still beaten by Theorem~\ref{thm:variational-eh}'s optimal two-step linear weight $1.2675$.
+Similarly, combining Bombieri's asymptotic sieve \cite{Bombieri1976} for $\Lambda_2$ with full EH switching on $p_1 > N^{u_\alpha}$ gives $1 - 2(1 - 2u_\alpha) > 0 \iff u_\alpha > 1/4$ ($\alpha > 4/3$).
+\end{remark}
+
+\section{Non-Archimedean Obstructions to Transferring Pascadi's $\vartheta = 5/8$ to Binary Goldbach}
+\label{sec:pascadi}
+
+In the unrefereed preprint \cite{Lichtman2023} (with an appendix by Drappeau), Lichtman proved that primes have triply-well-factorable level of distribution $\vartheta = 66/107 \approx 0.61682$ for fixed/small residue classes $|a| \ll x^\varepsilon$, and $\vartheta_1 = 153/256 \approx 0.59766$ uniformly for Goldbach-scale residues $|a| \ll x^{1+\varepsilon}$, obtaining $R_2(N) \le (3.3907 + o(1))\,\Pi_N(N)$.
+Subsequently, Pascadi \cite{Pascadi2025} (unrefereed preprint, building on \cite{Pascadi2026} and \cite{Watt1995}) removed the dependence on Selberg's eigenvalue conjecture for fixed $a$, lifting the unconditional triply-well-factorable exponent to $\vartheta = 5/8 - o(1)$ and improving the twin-prime constant from $3.2290$ to $3.20254$ (\cite[Corollary~1.4]{Pascadi2025}), while noting in \cite[\S1]{Pascadi2025} that extending to large shifts $|a| \asymp x$ faces non-Archimedean obstacles.
+We now make this spectral separation completely quantitative.
+
+\subsection{Dissection of the Archimedean and non-Archimedean spectral bounds}
+
+The core spectral engine of \cite[Theorem~1.8, eq.~(1.9)]{Lichtman2023} (refining the Kloosterman spectral large sieve of Deshouillers and Iwaniec \cite{DeshouillersIwaniec1982} and Assing, Blomer, and Li \cite{AssingBlomerLi2021}) bounds quintilinear sums of Kloosterman fractions $e(an\overline{rd}/(sc))$ by $\mathcal{J}^2 = \mathcal{J}(a, C, D, N, R, S)^2$, which separates cleanly into three structurally distinct pieces:
+\begin{equation}
+\label{eq:lichtman-spectral}
+\begin{aligned}
+\mathcal{J}^2 &= q_0 \sum_{\substack{n'' \mid a^\infty \\ n'' \le 2N}} (a n'')^{\theta_{\mathrm{fin}}}
+\left(C S \left(\frac{N}{n''} + RS\right)(C + DR) + a N R S\right) \|\widetilde{\mathbf{b}}(n'')\|_2^2 \\
+&\quad + \left(C S (CD\sqrt{R})^{2\theta_\infty}(N + RS)^{1-\theta_\infty}(C + DR)^{1-2\theta_\infty} + D^2 N R\right) \|\mathbf{b}\|_2^2.
+\end{aligned}
+\end{equation}
+Here we explicitly disentangle the two Kim--Sarnak parameters \cite{KimSarnak2003} (in Lichtman's normalization where Ramanujan--Petersson / Selberg is $0$ and the trivial bound is $1/2$, so Kim--Sarnak gives $\theta_{\mathrm{KS}} = 7/32 = 2 \cdot 7/64$):
+\begin{itemize}
+\item $\theta_\infty := \sup_q \max(0, \sqrt{1 - 4\lambda_1(\Gamma_0(q))}) \le 7/32$ (Archimedean Selberg eigenvalue defect), entering \cite[Lemma~5.1, (5.3)]{Lichtman2023} as $(NR/S)^{2\theta_\infty} N R^2 S^5 Q < x^{2-14\varepsilon}$;
+\item $\theta_{\mathrm{fin}} \le 7/32$ (non-Archimedean Ramanujan--Petersson defect at finite primes $p \mid a$), arising from the approximate Hecke factorization $\rho_{j, 1/s}(an) \approx \rho_{j, 1/s}(a)\rho_{j, 1/s}(n)$ with $|\rho_{j, 1/s}(a)| \ll_\varepsilon a^{\theta_{\mathrm{fin}}+\varepsilon}$ via Assing--Blomer--Li \cite[Lemma~3.1]{AssingBlomerLi2021} (see \cite[\S9]{Lichtman2023}), and entering \cite[Lemma~5.1, (5.2)]{Lichtman2023} as $a^{\theta_{\mathrm{fin}}} N R^2 S^5 Q < x^{2-14\varepsilon}$.
+\end{itemize}
+For a residue $|a| \asymp x^\alpha$ ($\alpha \in [0, 1]$; twin primes correspond to $\alpha = 0$ and Binary Goldbach to $\alpha = 1$), \cite[Lemma~5.1, (7.2)--(7.3)]{Lichtman2023} produce the triply-well-factorable exponent
+\begin{equation}
+\label{eq:vartheta-alpha}
+\vartheta(\alpha; \theta_\infty, \theta_{\mathrm{fin}}) = \min\!\left(\frac{5 - 4\theta_\infty}{8 - 6\theta_\infty},\; \frac{5 - \alpha\theta_{\mathrm{fin}}}{8}\right),
+\end{equation}
+together with the anatomical linear-sieve exponents
+\begin{equation}
+\label{eq:anatomical-t}
+\vartheta_\alpha(t) = \begin{cases}
+\min\!\left(\dfrac{1 - (\frac{3}{2} - 2\theta_\infty)t}{1 + \theta_\infty},\; 1 - \dfrac{\alpha\theta_{\mathrm{fin}} + 3t}{2}\right) & t > \mu_\alpha, \\[8pt]
+\dfrac{1+t}{2} & t \le \mu_\alpha,
+\end{cases}
+\qquad
+\mu_\alpha = \min\!\left(\frac{1-\theta_\infty}{4-3\theta_\infty},\; \frac{1-\alpha\theta_{\mathrm{fin}}}{4}\right),
+\end{equation}
+and
+\begin{equation}
+\label{eq:anatomical-w}
+w_\alpha(t_1, t_2, t_3) = \psi\!\left(\min\!\left\{\frac{(5 - 4\theta_\infty) - (3 - 4\theta_\infty)t_3}{8 - 6\theta_\infty},\; \frac{5 - \alpha\theta_{\mathrm{fin}} - 3t_3}{8},\; 1 - 2t_2\right\},\; \frac{1+t_1}{2}\right).
+\end{equation}
+In \cite{Pascadi2025}, combining \cite[Theorem~3]{Pascadi2026} with Watt's multiplicative analogue \cite[Theorem~2]{Watt1995} saves an extra factor $(Q^2/x)^{\theta_\infty}$ in the \emph{Archimedean} exceptional sum, replacing $Q < x^{(5-4\theta_\infty)/(8-6\theta_\infty)}$ by $Q < x^{(5-5\theta_\infty)/(8-8\theta_\infty)} = x^{5/8}$.
+In \eqref{eq:vartheta-alpha}--\eqref{eq:anatomical-w}, this is mathematically equivalent to setting $\theta_\infty = 0$ while leaving $\theta_{\mathrm{fin}}$ untouched.
+
+\begin{theorem}[Non-Archimedean dominance at $a = N$ and exact intermediate-shift crossover]
+\label{thm:pascadi-nontransfer}
+Assume the spectral sieve framework \eqref{eq:lichtman-spectral}--\eqref{eq:anatomical-w} of \cite{Lichtman2023} and the Archimedean elimination $\theta_\infty \mapsto 0$ of \cite{Pascadi2025}, with Kim--Sarnak exponent $\theta := 7/32$.
+\begin{enumerate}
+\item \emph{(Complete non-Archimedean dominance for Goldbach $\alpha = 1$.)}
+At $\alpha = 1$ ($a = N = x$) with $\theta_{\mathrm{fin}} = \theta_\infty = \theta = 7/32$, the non-Archimedean branch strictly dominates the Archimedean branch at \emph{every} point of \eqref{eq:vartheta-alpha}--\eqref{eq:anatomical-w} and \cite[Lemma~5.1]{Lichtman2023}.
+Consequently, neither Pascadi's unconditional elimination of $\theta_\infty$ \cite{Pascadi2025} nor even the full Selberg eigenvalue conjecture ($\theta_\infty = 0$) yields any improvement to Lichtman's general-Goldbach triply-well-factorable exponent $\vartheta_1 = 153/256$ or upper bound $R_2(N) \le (3.3907 + o(1))\,\Pi_N(N)$.
+
+\item \emph{(Exact intermediate-shift crossover $\alpha_0 = 32/107$.)}
+For shifts $|a| \asymp x^\alpha$ with $0 \le \alpha < \alpha_0 := \frac{1}{4 - 3\theta} = \frac{32}{107} \approx 0.29907$, combining \cite{Pascadi2025} with \cite{AssingBlomerLi2021,Lichtman2023} strictly improves the unconditional triply-well-factorable prime exponent from $\frac{66}{107}$ to
+\[
+\vartheta(\alpha; 0, \theta_{\mathrm{fin}}) = \frac{5 - \alpha\theta_{\mathrm{fin}}}{8} = \frac{5}{8} - \frac{7\alpha}{256} \in \left(\frac{66}{107},\; \frac{5}{8}\right].
+\]
+For $\frac{32}{107} \le \alpha \le 1$, the non-Archimedean branch is already the active bottleneck and freezes the exponent at $\frac{5}{8} - \frac{7\alpha}{256}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~(1).}
+We verify each algebraic inequality directly at $\alpha = 1$, $\theta = 7/32$:
+\begin{itemize}
+\item In \eqref{eq:vartheta-alpha}:
+\[
+\frac{5 - 4\theta}{8 - 6\theta} - \frac{5 - \theta}{8} = \frac{66}{107} - \frac{153}{256} = \frac{525}{27392} \approx 0.01917 > 0.
+\]
+\item In \eqref{eq:anatomical-t}: for every $t > \mu_1 = \frac{1 - \theta}{4} = \frac{25}{128}$,
+\[
+\frac{1 - (\frac{3}{2} - 2\theta)t}{1 + \theta} - \left(1 - \frac{\theta + 3t}{2}\right)
+= \frac{\theta(7t + \theta - 1)}{2(1 + \theta)} > 0,
+\]
+since $7t > \frac{7}{4}(1 - \theta) > 1 - \theta$ (indeed, the numerator is already positive for all $t > \frac{1-\theta}{7} = \frac{25}{224} < \frac{25}{128}$).
+\item In \eqref{eq:anatomical-w}: for every $t_3 \ge 0$,
+\[
+\frac{(5 - 4\theta) - (3 - 4\theta)t_3}{8 - 6\theta} - \frac{5 - \theta - 3t_3}{8}
+= \frac{\theta\bigl(3(1 - \theta) + 7t_3\bigr)}{4(8 - 6\theta)} > 0.
+\]
+\item Directly in \cite[Lemma~5.1]{Lichtman2023}: condition~(5.1) states $N^2 R^2 S < x$, which forces $(NR/S)^2 = (N^2 R^2 S)/S^3 < x/S^3 \le x = a$.
+Hence $(NR/S)^{2\theta_\infty} < x^\theta = a^{\theta_{\mathrm{fin}}}$, so constraint~(5.2) strictly implies constraint~(5.3) throughout the parameter region.
+\end{itemize}
+Replacing $\theta_\infty = 7/32$ by $\theta_\infty = 0$ therefore leaves every minimum in \eqref{eq:vartheta-alpha}--\eqref{eq:anatomical-w} strictly unchanged at $\alpha = 1$.
+
+\emph{Part~(2).}
+Equating the two branches in \eqref{eq:vartheta-alpha} yields
+\[
+\frac{5 - \alpha\theta}{8} = \frac{5 - 4\theta}{8 - 6\theta}
+\iff (5 - 4\theta)\cdot 8 - (5 - \alpha\theta)(8 - 6\theta) = 2\theta\bigl((4 - 3\theta)\alpha - 1\bigr) = 0
+\iff \alpha = \frac{1}{4 - 3\theta} = \frac{32}{107}.
+\]
+For $\alpha < 32/107$, the Archimedean branch $\frac{66}{107}$ was strictly smaller than $\frac{5-\alpha\theta}{8}$, so setting $\theta_\infty = 0$ via \cite{Pascadi2025} immediately lifts the exponent to $\frac{5-\alpha\theta_{\mathrm{fin}}}{8}$.
+\end{proof}
+
+\begin{theorem}[Pure finite-place Ramanujan--Petersson transfer to Binary Goldbach]
+\label{thm:finite-place-transfer}
+Assume the unrefereed spectral sieve framework of \cite{Lichtman2023,Pascadi2025}.
+Let $N$ be a large even integer satisfying the non-Archimedean Ramanujan--Petersson bound $\theta_{\mathrm{fin}}(N) = 0$ at primes dividing $N$ (i.e., $|\lambda_f(p)| \le 2$ for every Hecke--Maass newform $f$ of level $q \le N^{O(1)}$ and every prime $p \mid N$), with \emph{no} assumption of Selberg's Archimedean eigenvalue conjecture.
+Then $\mathcal{A}_N = \{N - p\}$ admits triply-well-factorable level of distribution $\vartheta = 5/8 - \varepsilon$, linear-sieve upper-bound level $3/5 - \varepsilon$, and
+\begin{equation}
+\label{eq:pascadi-goldbach}
+R_2(N) \le (3.20254 + o(1))\,\mathfrak{S}(N)\frac{N}{(\log N)^2}
+= (6.40508 + o(1))\,C(N)\frac{N}{(\log N)^2},
+\end{equation}
+a $5.55\%$ reduction relative to Lichtman's unconditional bound $3.39064\,\Pi_N(N)$.
+\end{theorem}
+
+\begin{proof}
+It remains only to check the third (holomorphic/Weil) term $a N R S$ in \eqref{eq:lichtman-spectral} at $a = N = x$.
+In the critical dispersion regime $C \sim Q$, $D \sim x/Q$, we have $C D R \asymp x R = a R$, so $a N R S \asymp C D R \cdot N S$ matches the main product $C S (N/n'' + RS)(C + DR)$ in \eqref{eq:lichtman-spectral} with zero power loss up to $a \ll x^{1+\varepsilon}$.
+Setting $\theta_{\mathrm{fin}} = 0$ by hypothesis while eliminating $\theta_\infty$ unconditionally via \cite{Pascadi2025} reduces \eqref{eq:vartheta-alpha}--\eqref{eq:anatomical-w} identically to \cite[eqs.~(5.7)--(5.8)]{Pascadi2025}:
+\[
+\vartheta(t) = \min\!\left(\frac{1+t}{2},\; 1 - \frac{3t}{2}\right),
+\qquad
+w(t_1, t_2, t_3) = \psi\!\left(\min\!\left\{\frac{5 - 3t_3}{8},\; 1 - 2t_2\right\},\; \frac{1+t_1}{2}\right).
+\]
+Since $\mathcal{A}_N = \{N - p\}$ and the twin-prime sequence $\{p + 2\}$ have identical sieve dimension $\kappa = 1$, identical local sieve density $1/(p-1)$ away from $p \mid N$, and identical Mertens normalization \eqref{eq:sifting-product} ($\Pi_N(N)$ in place of $\Pi_2(x)$), feeding these exact exponents into the sieve optimization of \cite[Corollary~1.4, \S5.2]{Pascadi2025} (including the identical integrals $G_1, \dots, G_8$ and $I_9, \dots, I_{21}$) yields \eqref{eq:pascadi-goldbach}.
+\end{proof}
+
+\section{Exact Ford--Maynard Polytope Thresholds for Binary Goldbach}
+\label{sec:ford-maynard}
+
+In the unrefereed preprint \cite{FordMaynard2024} (unifying the parity-sensitive asymptotic sieve of Friedlander and Iwaniec \cite{FriedlanderIwaniec1998} and Harman's sieve \cite{Harman2007}), Ford and Maynard determine optimal asymptotic bounds $C^-(\gamma, \theta, \nu)$ and $C^+(\gamma, \theta, \nu)$ for $\sum_p a_p / \sum_p b_p$, where $(a_n)_{x/2 < n \le x}$ is a nonnegative sequence with comparison sequence $(b_n)$ and $w_n := a_n - b_n$ satisfying Type~I equidistribution up to $x^\gamma$ and bilinear Type~II cancellation on $[x^\theta, x^{\theta+\nu}]$.
+For Binary Goldbach on the dyadic block $(N/2, N]$ ($x = N$), we take $a_n := \frac{\log N}{\mathfrak{S}(N)}\mathbf{1}_{\mathcal{P}}(N - n)$ and $b_n := h_N(n)$ from Section~\ref{sec:prelim}, so $\frac{\mathfrak{S}(N)}{\log N}\sum_{N/2 < p \le N} a_p$ counts Goldbach pairs with $p \in (N/2, N]$.
+
+By \cite[Proposition~4.11(a)]{FordMaynard2024}, bilinear symmetry $mn \in (x/2, x]$ reflects the Type~II interval to $I_{\theta,\nu} := [\theta, \theta+\nu] \cup [1-\theta-\nu, 1-\theta]$.
+The fundamental region \cite[Definition~4.3]{FordMaynard2024} is
+\[
+\mathcal{R}(\gamma, \theta, \nu) := \left\{\mathbf{x} = (x_1, \dots, x_k) : k \ge 1,\; x_i \in (0, 1-\gamma),\; \sum_{i=1}^k x_i = 1,\; \text{no proper subsum in } [\theta, \theta+\nu]\right\}.
+\]
+Whenever $\theta < 1 - \gamma \le \theta + \nu \le \frac{1}{2}$, any $\mathbf{x} \in \mathcal{R}(\gamma, \theta, \nu)$ has $k \ge 2$ and hence no individual component $x_i$ can lie in $[\theta, 1-\gamma) \subseteq [\theta, \theta+\nu]$, forcing $x_i < \theta$ and yielding the exact \emph{boost reduction} $\mathcal{R}(\gamma, \theta, \nu) = \mathcal{R}(1 - \theta, \theta, \nu)$.
+We accordingly define $\gamma_{\mathrm{eff}} := 1 - \theta$ if $\theta < 1 - \gamma \le \theta + \nu$ and $\gamma_{\mathrm{eff}} := \gamma$ otherwise, so $P = (\gamma_{\mathrm{eff}}, \theta, \nu)$ lies in the canonical domain $\mathcal{Q}$ of \cite[(2.1)]{FordMaynard2024}.
+By \cite[Theorems~2.2--2.4]{FordMaynard2024}, writing $M := \lfloor 1/(1 - \gamma_{\mathrm{eff}}) \rfloor$:
+\begin{itemize}
+\item $C^-(P) = C^+(P) = 1 \iff \mathcal{R}(P) = \emptyset \iff$ both \textbf{(A1)} $\forall n \in \mathbb{Z}_{\ge M+1}$, $\exists a \in \{1, \dots, n-1\}$ with $a/n \in [\theta, \theta+\nu]$, and \textbf{(A2)} $\exists h \in \mathbb{N}$ with $h(1 - \gamma_{\mathrm{eff}}) \in I_{\theta,\nu}$.
+\item For a boundary asymptotic triple $P$ with $\gamma > 1/2$ and perturbed triple $P_\varepsilon := (\gamma - \varepsilon, \theta + \varepsilon, \nu - 2\varepsilon)$, continuity $C^\pm(P_\varepsilon) = 1 + O_P(\varepsilon)$ holds if and only if $\theta = 0$ or the right-open strengthening holds:
+\begin{equation}
+\label{eq:fm-continuity}
+\exists h \in \mathbb{N} : h(1 - \gamma_{\mathrm{eff}}) \in [\theta, \theta + \nu) \cup [1 - \theta - \nu, 1 - \theta).
+\end{equation}
+\item At $\gamma = 1/2$, \cite[Theorem~2.4]{FordMaynard2024} proves a hard discontinuity $C^-(P_\varepsilon) = 0$ for all $0 < \varepsilon \le 1/10$ (without divisor-boundedness).
+\end{itemize}
+
+\subsection{Exact minimal asymptotic windows across eleven Type~I landmarks}
+
+\begin{theorem}[Minimal asymptotic Type~II windows for Binary Goldbach landmarks]
+\label{thm:fm-asymptotic}
+Assume \cite[Theorems~2.2--2.4]{FordMaynard2024}.
+For each landmark Type~I level $\gamma$ in Table~\ref{tab:fm-asymp}, minimizing $\nu = \phi - \theta$ over all intervals $[\theta, \phi] \subseteq [0, 1/2]$ (including the boost regime $\theta < 1 - \gamma \le \phi$) yields the exact global minimal asymptotic window, its anchored-at-$1/2$ counterpart $[\theta, 1/2]$, and its exact $P_\varepsilon$-continuity classification listed in Table~\ref{tab:fm-asymp}.
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Exact minimal asymptotic Type~II windows ($C^- = C^+ = 1$) and $P_\varepsilon$-continuity classification across eleven Goldbach Type~I landmarks via \cite[Theorems~2.2--2.4]{FordMaynard2024}.}
+\label{tab:fm-asymp}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Type~I landmark & $\gamma$ & $M$ & Global min.\ $[\theta, \theta+\nu]$ & Min.\ $\nu$ & $h$ & $P_\varepsilon$-continuity (anchored $[\theta, 1/2]$) \\
+\midrule
+Bombieri--Vinogradov & $1/2$ & $2$ & $[1/3, 1/2]$ & $1/6 \approx 0.1667$ & $1$ & Discont.\ (Thm.\ 2.4) \quad ($[1/3, 1/2]$) \\
+BFI (fixed $a$) \cite{BFI1986} & $4/7$ & $2$ & $[1/3, 1/2]$ & $1/6 \approx 0.1667$ & $1$ & Cont.\ ($3/7 \in (\frac{1}{3}, \frac{1}{2})$) \quad ($[1/3, 1/2]$) \\
+Maynard (lin.) \cite{Maynard2020} & $7/12$ & $2$ & $[1/6, 1/3]^\dagger$ & $1/6 \approx 0.1667$ & $2$ & Discont.\ at $[\frac{1}{6},\frac{1}{3}]$; cont.\ at $[\frac{1}{3},\frac{1}{2}]$ \\
+Lichtman Goldbach \cite{Lichtman2023} & $\mathbf{153/256}$ & $2$ & $\mathbf{[25/128, 1/3]}$ & $\mathbf{53/384 \approx 0.1380}$ & $2$ & \textbf{Discont.} (Thm.\ 2.3(b)); cont.\ $[25/128{-}\delta, 1/3]$ \\
+Maynard / Pascadi-lin & $3/5$ & $2$ & $[1/5, 1/3]$ & $2/15 \approx 0.1333$ & $2$ & Discont.\ ($2(1-\gamma)=4/5=1-\theta$) \\
+Lichtman fixed-$a$ \cite{Lichtman2023} & $\mathbf{66/107}$ & $2$ & $\mathbf{[1/5, 1/3]}$ & $\mathbf{2/15 \approx 0.1333}$ & $2$ & \textbf{Cont.} ($82/107 \in [2/3, 4/5)$) \\
+Pascadi \cite{Pascadi2025} & $\mathbf{5/8}$ & $2$ & $\mathbf{[1/5, 1/3]}$ & $\mathbf{2/15 \approx 0.1333}$ & $2$ & \textbf{Cont.} ($3/4 \in [2/3, 4/5)$) \\
+Zero-$P_3$ threshold & $2/3$ & $3$ & $[1/5, 1/3]$ & $2/15 \approx 0.1333$ & $2$ & Cont.\ (unboosted $h{=}2$: $2/3 \in [2/3, 4/5)$) \\
+Beyond $7/10$ & $3/4$ & $4$ & $[2/5, 1/2]$ & $1/10 = 0.1000$ & $2$ & Cont.\ ($1/2 \in [1/2, 3/5)$) \quad ($[2/5, 1/2]$) \\
+Strong EH & $9/10$ & $10$ & $[5/11, 1/2]$ & $1/22 \approx 0.0455$ & $5$ & Cont.\ ($1/2 \in [1/2, 6/11)$) \quad ($[5/11, 1/2]$) \\
+EH ($\gamma = 1 - \varepsilon$) & $1 - \varepsilon$ & $\lfloor 1/\varepsilon \rfloor$ & $[\frac{m}{2m+1}, \frac{1}{2}]$ & $\sim \varepsilon/2$ & $m$ & Cont.\ ($m = \lfloor (M+1)/2 \rfloor$) \\
+\bottomrule
+\end{tabular}%
+}
+\smallskip
+\begin{minipage}{\textwidth}
+\scriptsize$^\dagger$At $\gamma = 7/12$, $[1/6, 1/3]$, $[1/4, 5/12]$, and $[1/3, 1/2]$ all tie at width $1/6$.
+\end{minipage}
+\end{table}
+
+\begin{proof}
+We establish the decisive transitions explicitly.
+For $\gamma \in (7/12, 2/3)$, we have $M = 2$, so \textbf{(A1)} requires hitting $\{a/n : 1 \le a \le n-1\}$ for all $n \ge 3$.
+Any $[\theta, \phi] \subseteq [0, 1/2]$ containing $1/3$ ($n = 3$) with $\phi < 1/2$ must contain $1/4$ ($n = 4$) and either $1/5$ or $2/5$ ($n = 5$).
+Covering $2/5$ forces $\theta \le 1/4$ and $\phi \ge 2/5$, giving $\nu \ge 3/20 = 0.15$.
+Covering $1/5$ yields $[1/5, 1/3]$ of width $2/15 \approx 0.13333$, which automatically covers $n = 6$ ($2/6 = 1/3$), $n = 7$ ($2/7 \in [1/5, 1/3]$), and every $n \ge 8$ (since $1/n \le 1/8 < 2/15$).
+Checking \textbf{(A2)} on $I_{1/5, 2/15} = [1/5, 1/3] \cup [2/3, 4/5]$ gives $2(1-\gamma) \in [2/3, 4/5] \iff \gamma \in [3/5, 2/3]$.
+At Lichtman's Goldbach level $\gamma = 153/256 < 3/5$, we have $2(1-\gamma) = 103/128 > 4/5$, so \textbf{(A2)} forces lowering the left endpoint to $\theta \le 1 - 2(1-\gamma) = 25/128$, producing minimal width $1/3 - 25/128 = 53/384$.
+At $P = (153/256, 25/128, 53/384)$, the unique integer satisfying \textbf{(A2)} is $h = 2$, which hits the \emph{closed right endpoint} $1 - \theta = 103/128$ and therefore violates \eqref{eq:fm-continuity}, producing a Theorem~2.3(b) jump discontinuity; lowering $\theta$ to $25/128 - \delta$ places $103/128$ strictly inside $[2/3, 103/128 + \delta)$ and restores continuity.
+By contrast, at $\gamma = 66/107$ and $\gamma = 5/8$, $2(1-\gamma) \in \{82/107, 3/4\} \subset [2/3, 4/5)$ strictly, so $[1/5, 1/3]$ is continuous.
+At $\gamma = 2/3$, $[1/5, 1/3]$ lies in $\mathcal{Q}$ unboosted ($\gamma = 1 - \theta - \nu = 2/3$) with $2(1-\gamma) = 2/3 \in [2/3, 4/5)$, so \eqref{eq:fm-continuity} holds directly (note that $P_\varepsilon$ disables the boost $\gamma_{\mathrm{eff}} = 4/5$).
+Finally, in the boost regime $\theta < 1 - \gamma \le \phi$ for $\gamma \in (7/12, 2/3)$, any choice has $\theta < 1 - \gamma \le 5/12$, and testing all candidate Farey endpoints shows $\nu \ge 3/20 > 2/15$ (e.g.\ at $\gamma = 5/8$, $\theta = 1/4$ gives $M_{\mathrm{eff}} = 4$, forcing $2/5 \in [1/4, \phi] \implies \nu \ge 3/20$).
+For $\gamma = 1 - \varepsilon$ ($M = \lfloor 1/\varepsilon \rfloor$), the smallest odd integer $2m + 1 \ge M + 1$ forces any anchored-at-$1/2$ interval to contain $m/(2m+1) = 1/2 - 1/(2(2m+1))$, giving half-width $\nu_{1/2} = \frac{1}{2(2m+1)} \sim \varepsilon/2$.
+\end{proof}
+
+\subsection{Deterministically certified existence bounds via Theorem~7.3(a)}
+
+To establish rigorous positive lower bounds ($C^- > 0$) without heuristic Buchstab truncations, we apply \cite[Theorem~7.3(a)]{FordMaynard2024} directly.
+For $P = (\gamma, \theta, \nu) \in \mathcal{Q}$ with $\mathcal{R}(P) \neq \emptyset$, let $\mathcal{H}(P) := \{\mathbf{x} \in \mathcal{C}(\mathcal{R}(P)) : \dim \mathbf{x} \ge 2,\; x_i \ge \nu\;\forall i\}$, $\mathcal{Z}(P)$ be the set of subvectors of $\mathcal{C}(\mathcal{R}(P))$, $\psi(\mathbf{x}) := \sup\{|\boldsymbol{\xi}| : \xi_j < \nu\;\forall j,\; (\mathbf{x}, \boldsymbol{\xi}) \in \mathcal{Z}(P)\}$, and $\mathcal{G}_1(P) := \{\mathbf{x} \in \mathcal{Z}(P) : x_i \ge \nu\;\forall i,\; |\mathbf{x}| + \psi(\mathbf{x}) \le \gamma\}$.
+For any symmetric piecewise-$C^1$ function $g$ supported on $\mathcal{G}_1(P)$ with $g(\varnothing) = 1$ and $(\mathbf{1} \star g)(\mathbf{x}) := \sum_{\mathbf{y} \subseteq \mathbf{x}} g(\mathbf{y}) \le 0$ for all $\mathbf{x} \in \mathcal{H}(P)$, \cite[Theorem~7.3(a)]{FordMaynard2024} guarantees
+\begin{equation}
+\label{eq:fm-thm73}
+C^-(P) \ge 1 + \sum_{k=2}^{\lfloor 1/\nu \rfloor} \idotsint_{\substack{\mathbf{x} \in \mathcal{H}(P) \cap \mathbb{R}^k \\ x_1 \le \cdots \le x_k}} \frac{(\mathbf{1} \star g)(\mathbf{x})}{x_1 \cdots x_k}\, d\mathbf{x}.
+\end{equation}
+
+\begin{theorem}[Deterministically certified anchored-at-$1/2$ existence thresholds]
+\label{thm:fm-existence}
+Assume \cite[Theorem~7.3(a)]{FordMaynard2024}.
+Consider symmetric Type~II intervals $[\theta, 1-\theta]$ of full width $\nu := 1 - 2\theta$ (half-width $\nu_{1/2} = \frac{1}{2} - \theta$) with $\theta \in [\frac{1}{3}, \frac{1}{2})$ and any Type~I level $\gamma \ge \frac{1}{2}$.
+Set $K := \lfloor 1/\nu \rfloor$.
+\begin{enumerate}
+\item Every $\mathbf{y} \in \mathcal{Z}(P)$ with all $y_i \ge \nu$ and $|\mathbf{y}| < \theta$ satisfies $|\mathbf{y}| + \psi(\mathbf{y}) \le \theta < \frac{1}{2} \le \gamma$, hence $\mathbf{y} \in \mathcal{G}_1(P)$.
+\item For every $\theta \in [\frac{1}{3}, \frac{2}{5}]$ and every $\gamma \ge \frac{1}{2}$, $\mathcal{H}(P) \cap \mathbb{R}^k = \emptyset$ for all $k \ge 4$ (and for $k = 3$ with $x_3 > 1 - \theta$). Choosing $g(\varnothing) = 1$, $g(x) = -\mathbf{1}_{x < \theta}$ yields
+\begin{equation}
+\label{eq:fm-k3-exact}
+C^-(\gamma, \theta, 1 - 2\theta) \ge 1 - 2 \iiint_{\substack{1 - 2\theta \le x_1 \le x_2 \le x_3 < \theta \\ x_1 + x_2 + x_3 = 1}} \frac{dx_1\,dx_2}{x_1 x_2 x_3}.
+\end{equation}
+In particular, $C^-(\gamma, 3/8, 1/4) \ge 0.928819$ and $C^-(\gamma, 2/5, 1/5) \ge 0.813988$.
+\item For $\theta \in (\frac{2}{5}, \frac{1}{2})$, define $g_{c_2}$ on $\mathcal{G}_1(P)$ by $g_{c_2}(\varnothing) = 1$, $g_{c_2}(x) = -\mathbf{1}_{x < \theta}$, $g_{c_2}(x_1, x_2) = c_2 \mathbf{1}_{x_1 + x_2 < \theta}$ with $c_2 := 2/K$, and $g_{c_2}(\mathbf{y}) = 0$ for $\dim \mathbf{y} \ge 3$.
+Then $(\mathbf{1} \star g_{c_2})(\mathbf{x}) \le 0$ identically for every $\mathbf{x} \in \mathcal{H}_{\mathrm{sup}}(\theta) := \{\mathbf{x} : x_i \ge \nu,\; \sum x_i = 1,\; \text{no proper subsum in } [\theta, 1-\theta]\} \supseteq \mathcal{H}(P)$.
+Deterministic outer-interval enclosure of \eqref{eq:fm-thm73} over $\mathcal{H}_{\mathrm{sup}}(0.440)$ certifies
+\begin{equation}
+\label{eq:fm-0440}
+C^-(\gamma, 0.440, 0.120) \ge 0.00348 > 0
+\end{equation}
+uniformly for all $\gamma \ge \frac{1}{2}$ (with refined quadrature value $\approx 0.01775$ and zero-crossing at $\theta \approx 0.4404$, half-width $\nu_{1/2} \approx 0.0596$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~(1).}
+If $\mathbf{y} \in \mathcal{Z}(P)$ has $|\mathbf{y}| < \theta$ and $(\mathbf{y}, \boldsymbol{\xi}) \in \mathcal{Z}(P)$ with every $\xi_j < \nu = (1-\theta) - \theta$, then adding the components $\xi_j$ sequentially to $|\mathbf{y}|$ can never step over the forbidden interval $[\theta, 1-\theta]$ of length $\nu$ without landing inside it.
+Hence $|\mathbf{y}| + |\boldsymbol{\xi}| < \theta$, so $|\mathbf{y}| + \psi(\mathbf{y}) \le \theta < \frac{1}{2} \le \gamma$ and $\mathbf{y} \in \mathcal{G}_1(P)$.
+
+\emph{Part~(2).}
+Let $\mathbf{x} = (x_1 \le \cdots \le x_k) \in \mathcal{H}_{\mathrm{sup}}(\theta)$ with $\theta \le 2/5$.
+For $k \ge 5$, $k\nu = k(1 - 2\theta) \ge 5(1/5) = 1$ (empty up to measure zero).
+For $k = 4$, $x_1 + x_2 \le 1/2 < 1 - \theta$ while $x_1 + x_2 \ge 2\nu = 2 - 4\theta \ge \theta$ (as $5\theta \le 2$), forcing the proper subsum $x_1 + x_2 \in [\theta, 1-\theta]$; thus $k = 4$ is empty.
+Similarly, for $k = 3$ with $x_3 > 1 - \theta$, $x_1 + x_2 = 1 - x_3 < \theta$ contradicts $x_1 + x_2 \ge 2\nu \ge \theta$.
+On $k = 2$, $x_1 < \theta < 1 - \theta < x_2$ gives $(\mathbf{1} \star g)(\mathbf{x}) = 1 - 1 = 0$; on $k = 3$ with $x_3 < \theta$, $(\mathbf{1} \star g)(\mathbf{x}) = 1 - 3 = -2$, establishing \eqref{eq:fm-k3-exact}.
+
+\emph{Part~(3).}
+For any $\mathbf{x} \in \mathcal{H}_{\mathrm{sup}}(\theta)$ of dimension $k \le K$, let $m \in \{1, \dots, k\}$ be the number of components $< \theta$ (at most one component exceeds $1 - \theta$, so $m \ge 1$).
+At most $\binom{m}{2}$ pairs have sum $< \theta$, so
+\[
+(\mathbf{1} \star g_{c_2})(\mathbf{x}) \le 1 - m + \frac{2}{K}\binom{m}{2} = -(m - 1)\left(1 - \frac{m}{K}\right) \le 0
+\qquad (1 \le m \le K).
+\]
+By Part~(1), $g_{c_2}$ is supported in $\mathcal{G}_1(P)$, so \eqref{eq:fm-thm73} applies.
+At $\theta = 0.440$ ($\nu = 0.120$, $K = 8$, $c_2 = 1/4$), we bound $|I_k|$ deterministically from above for each $3 \le k \le 8$:
+\begin{itemize}
+\item For $k = 3$, integrating $x_2$ analytically yields $I_{3a} = \int_\nu^{1/3} f_{3a}(x_1)\,dx_1$ and $I_{3b} = \int_\nu^{\theta/2} f_{3b}(x_1)\,dx_1$ with $f_{3a}(x_1) = \frac{2}{x_1(1-x_1)}\log\bigl(\frac{1-x_1}{\max(x_1, 1-x_1-\theta)} - 1\bigr)$ and $f_{3b}(x_1) = \frac{1-c_2}{x_1(1-x_1)}\log\bigl(\frac{(\theta-x_1)(1-2x_1)}{x_1(1-\theta)}\bigr)$.
+Splitting at $x_1 = (1-\theta)/2$, each factor is monotonic on every subinterval; a $4000$-panel monotone endpoint upper sum certifies $I_{3a} \le 0.506248$ and $I_{3b} \le 0.372687$.
+\item For $k \in \{4, 5, 6\}$, covering the ordered simplex $\{\nu \le x_1 \le \cdots \le x_k,\; \sum x_i = 1\}$ by axis-aligned boxes $B = \prod_{j=1}^{k-1}[a_j, b_j]$, discarding only boxes for which some nonempty proper subset sum $[L_S, U_S]$ lies strictly inside $[\theta, 1-\theta]$, and bounding $|(\mathbf{1}\star g_{c_2})(\mathbf{x})|/(x_1 \cdots x_k) \le \max(0, m_{\max}(B) - 1 - c_2 p_{\min}(B)) / \prod_{j=1}^k a_j$ on every surviving box (with adaptive dyadic refinement) certifies $|I_4| \le 0.113852$, $|I_5| \le 0.003522$, and $|I_6| \le 0.000172$.
+\item For $k \in \{7, 8\}$, strict concavity of $\log(x_1 \cdots x_k)$ on the simplex $\{x_i \ge \nu,\; \sum x_i = 1\}$ forces $x_1 \cdots x_k \ge \nu^{k-1}(1 - (k-1)\nu)$ at the extreme vertices; multiplying by the ordered simplex volume $\frac{(1 - k\nu)^{k-1}}{k!(k-1)!}$ and $|(\mathbf{1}\star g_{c_2})| \le k - 1$ yields analytically $|I_7| + |I_8| \le 0.000033$.
+\end{itemize}
+Summing these six certified upper bounds gives $C^-(\gamma, 0.440, 0.120) \ge 1 - (0.506248 + 0.372687 + 0.113852 + 0.003522 + 0.000172 + 0.000033) = 0.003486 > 0$, proving \eqref{eq:fm-0440}.
+\end{proof}
+
+Table~\ref{tab:fm-exist} records both the deterministic outer-interval lower bounds and the refined quadrature values across $\theta \in [1/3, 0.441]$.
+
+\begin{table}[t]
+\centering
+\caption{Theorem~\ref{thm:fm-existence} lower bounds on $C^-(\gamma, \theta, 1 - 2\theta)$ valid uniformly for all $\gamma \ge 1/2$, showing both $100\%$ deterministic outer-interval certifications (Det.\ LB) and refined quadrature evaluations.}
+\label{tab:fm-exist}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cccccccccc@{}}
+\toprule
+$\theta$ & $\nu_{1/2}$ & $\nu$ & $K$ & $c_2$ & $I_{3a}$ & $I_{3b}$ & $I_4$ (quad.) & Refined $C^- \ge$ & \textbf{Det.\ LB} \\
+\midrule
+$1/3$ & $0.1667$ & $0.3333$ & $3$ & --- & $0$ & $0$ & $0$ & $1.00000$ & $\mathbf{1.00000}$ \\
+$3/8$ & $0.1250$ & $0.2500$ & $4$ & --- & $-0.07118$ & $0$ & $0$ & $0.92882$ & $\mathbf{0.92881}$ \\
+$2/5$ & $0.1000$ & $0.2000$ & $5$ & --- & $-0.18601$ & $0$ & $0$ & $0.81399$ & $\mathbf{0.81398}$ \\
+$0.420$ & $0.0800$ & $0.1600$ & $6$ & $1/3$ & $-0.32242$ & $-0.07406$ & $-0.00900$ & $0.59454$ & $\mathbf{0.59167}$ \\
+$0.435$ & $0.0650$ & $0.1300$ & $7$ & $2/7$ & $-0.45516$ & $-0.26280$ & $-0.05661$ & $0.22520$ & $\mathbf{0.21391}$ \\
+$\mathbf{0.440}$ & $\mathbf{0.0600}$ & $\mathbf{0.1200}$ & $8$ & $1/4$ & $-0.50608$ & $-0.37257$ & $-0.10273$ & $+0.01775$ & $\mathbf{+0.00348}$ \\
+$0.4404$ & $0.0596$ & $0.1192$ & $8$ & $1/4$ & $-0.51031$ & $-0.38114$ & $-0.10722$ & $+0.00039$ & --- \\
+$0.4410$ & $0.0590$ & $0.1180$ & $8$ & $1/4$ & $-0.51670$ & $-0.39424$ & $-0.11482$ & $-0.02687$ & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{remark}[Fragmentation vacuity for $\gamma \le 0.72$ and total Type~II gap on $\mathcal{A}_N$]
+\label{rem:fm-gap}
+Raising $\gamma$ from $1/2$ to $153/256$ or $5/8$ does \emph{not} shrink the anchored-at-$1/2$ $k = 3$ core of Theorem~\ref{thm:fm-existence}:
+for any $x_1 \le x_2 \le x_3 < \theta$ with $x_1 + x_2 + x_3 = 1$ and $x_3 \ge 1 - \gamma$, splitting $x_3 = a + (x_3 - a)$ with $x_3 - a < 1 - \gamma$ while avoiding $[\theta, 1-\theta]$ requires $x_3 - (1 - \gamma) < a < \theta - x_1$, which is feasible whenever $x_2 > \gamma - \theta$.
+Since $x_1 + x_2 = 1 - x_3 > 1 - \theta$ implies $x_2 > (1 - \theta)/2$, at $\theta = 0.44$ we have $x_2 > 0.28$, so the fragmentation obstruction $x_2 \le \gamma - \theta$ is vacuous for all $\gamma \le 0.44 + 0.28 = 0.72$.
+Moreover, all known dispersion estimates \cite{BFI1986,Maynard2020,Lichtman2023,Pascadi2025} factor the \emph{modulus} $q$ or the prime variable $p$ via Vaughan's identity, supplying Type~I information on $d \mid (N - p)$ rather than Type~II bilinear cancellation $\sum_{a \sim N^\theta} \sum_{b \sim N^{1-\theta}} \alpha_a \beta_b (\mathbf{1}_{\mathcal{P}}(N - ab) - \frac{\mathfrak{S}(N)}{\log N} h_N(ab))$ for general oscillating weights $\alpha_a, \beta_b$ (for instance $\alpha_a = \lambda(a)$, $\beta_b = \lambda(b)$).
+Thus the unconditionally known Type~II width on $\mathcal{A}_N$ remains $\nu_{\mathrm{known}} = 0$, facing a total gap of $\nu_0(\gamma) > 0$ \cite[Theorem~2.1]{FordMaynard2024} (and $\nu_{1/2} = 0.060$ in Theorem~\ref{thm:fm-existence}) for existence, and $\nu = 53/384$ (at $153/256$) or $2/15$ (at $5/8$) for the asymptotic.
+\end{remark}
+
+\section{Short-Window Parity Breaking on $\mathcal{Q}_2(N)$ and Pointwise Sieve-Majorant Obstruction}
+\label{sec:short-window}
+
+On $\mathcal{A}_N = \{N - p : p < N - 1\}$, sifting at $z = N^{1/3}$ yields the exact decomposition
+\begin{gather*}
+S(\mathcal{A}_N, N^{1/3}) = R_2(N) + \mathcal{Q}_2(N) + O(N^{1/2}), \\
+\mathcal{L}_{1/3}(N) := \sum_{\substack{p < N - 1 \\ p^-(N-p) \ge N^{1/3}}} \lambda(N - p) = \mathcal{Q}_2(N) - R_2(N) + O(N^{1/2}),
+\end{gather*}
+where $\mathcal{Q}_2(N) := \#\{(p, q_1, q_2) \in \mathcal{P}^3 : p + q_1 q_2 = N,\; N^{1/3} \le q_1 \le q_2\}$.
+Under Elliott--Halberstam, $S(\mathcal{A}_N, N^{1/3}) \ge (2\log 2 - o(1))\Pi_N(N)$ ties the parity upper bound $\mathcal{Q}_2(N) \le (2\log 2 + o(1))\Pi_N(N)$ identically, whereas Hardy--Littlewood predicts $\mathcal{Q}_2(N) \sim (\log 2)\Pi_N(N)$ and $\mathcal{L}_{1/3}(N) \sim (\log 2 - 1)\Pi_N(N) < 0$.
+
+For $1 \le H \le X/2$, define the short-window averages over even integers $N \in (X, X + H]$ by
+\begin{gather*}
+\overline{\mathcal{Q}_2}(X, H) := \frac{2}{H}\sum_{\substack{X < N \le X + H \\ 2 \mid N}} \mathcal{Q}_2(N),
+\qquad
+\overline{\mathcal{L}_{1/3}}(X, H) := \frac{2}{H}\sum_{\substack{X < N \le X + H \\ 2 \mid N}} \mathcal{L}_{1/3}(N), \\
+\overline{\mathfrak{S}}(X, H) := \frac{2}{H}\sum_{\substack{X < N \le X + H \\ 2 \mid N}} \mathfrak{S}(N).
+\end{gather*}
+
+\begin{theorem}[Short-window averaged parity breaking on $\mathcal{Q}_2(N)$ and $\mathcal{L}_{1/3}(N)$]
+\label{thm:short-window}
+Let $X \to \infty$ and $H = H(X) \le X/(\log X)^4$.
+Assume either:
+\begin{enumerate}
+\item[(a)] \emph{(Unconditional, via Guth--Maynard \cite{GuthMaynard2026}):} $H \ge X^{2/15 + \varepsilon}$ for any fixed $\varepsilon > 0$ (or $H \ge X^{1/6 + \varepsilon}$ via Huxley \cite{Huxley1972}); or
+\item[(b)] \emph{(Conditional on RH, via Selberg \cite{Selberg1943}):} $H / (\log X)^3 \to \infty$.
+\end{enumerate}
+Then $\overline{\mathfrak{S}}(X, H) = 2 + O(H^{-1}\log X)$, and the short-window averages satisfy
+\begin{align}
+\overline{\mathcal{Q}_2}(X, H) &= (2\log 2 + o(1))\frac{X}{(\log X)^2} = (\log 2 + o(1))\,\overline{\mathfrak{S}}(X, H)\frac{X}{(\log X)^2}, \label{eq:q2-avg} \\
+\overline{\mathcal{L}_{1/3}}(X, H) &= \bigl(2(\log 2 - 1) + o(1)\bigr)\frac{X}{(\log X)^2} = (\log 2 - 1 + o(1))\,\overline{\mathfrak{S}}(X, H)\frac{X}{(\log X)^2} < 0. \label{eq:l13-avg}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+\emph{Step~1: Singular-series average.}
+Expanding $\mathfrak{S}(N) = 2 C_2 \sum_{d \mid N,\, 2 \nmid d} \mu^2(d) g_0(d)$ with $g_0(d) := \prod_{p \mid d}\frac{1}{p-2}$ and swapping the finite sum over odd squarefree $d \le X + H$ (using $\#\{\text{even } N \in (X, X+H] : d \mid N\} = \frac{H}{2d} + O(1)$), we obtain
+\begin{align*}
+\overline{\mathfrak{S}}(X, H)
+&= 2 C_2 \sum_{\substack{d \le X + H \\ 2 \nmid d}} \frac{\mu^2(d) g_0(d)}{d} + O\!\left(\frac{1}{H}\sum_{\substack{d \le X + H \\ 2 \nmid d}} \mu^2(d) g_0(d)\right) \\
+&= 2 C_2 \prod_{p > 2}\left(1 + \frac{1}{p(p-2)}\right) + O\!\left(\frac{\log X}{H}\right) = 2 + O\!\left(\frac{\log X}{H}\right),
+\end{align*}
+since $\prod_{p > 2}(1 + \frac{1}{p(p-2)}) = C_2^{-1}$, $\sum_{d > X+H} \mu^2(d) g_0(d)/d \ll X^{-1}$, and $\sum_{d \le X+H,\, 2\nmid d} \mu^2(d) g_0(d) \ll \log X$.
+
+\emph{Step~2: Freezing the cutoff and summation reversal.}
+Let $\mathcal{Q}_2^* := \{m = q_1 q_2 < X + H : q_1, q_2 \in \mathcal{P},\; X^{1/3} \le q_1 \le q_2\}$.
+Every $m \in \mathcal{Q}_2^*$ is odd, so for every odd prime $p$, $N = p + m$ is automatically even.
+Replacing $N^{1/3} \in (X^{1/3}, (X+H)^{1/3}]$ by the fixed cutoff $X^{1/3}$ affects only primes $q_1 \in [X^{1/3}, (X+H)^{1/3}]$, of which there are $\ll 1 + H X^{-2/3}$.
+For each such $q_1$ there are $\ll X^{2/3}/\log X$ primes $q_2 \le (X+H)/q_1$, and for each resulting $m$ there are $\ll H/\log(2H)$ primes $p \in (X - m, X + H - m]$ by the Brun--Titchmarsh theorem.
+Hence the boundary error is
+\[
+\ll \left(1 + H X^{-2/3}\right)\frac{X^{2/3}}{\log X}\cdot\frac{H}{\log(2H)}
+\ll \frac{H X^{2/3} + H^2}{(\log X)\log(2H)} = o\!\left(\frac{H X}{(\log X)^2}\right),
+\]
+holding even under RH (where $\log(2H)$ may be as small as $\asymp \log\log X$) because $H \le X/(\log X)^4$.
+Discarding $m > X - X/(\log X)^{10}$ (which contributes $\ll H X/(\log X)^{10}$ by Brun--Titchmarsh) and setting $E_\pi(y, H) := \pi(y+H) - \pi(y) - (\li(y+H) - \li(y))$ yields
+\begin{equation}
+\label{eq:q2-split}
+\sum_{\substack{X < N \le X+H \\ 2 \mid N}} \mathcal{Q}_2(N)
+= \sum_{\substack{m \in \mathcal{Q}_2^* \\ X - m \ge X/(\log X)^{10}}} \bigl(\li(X + H - m) - \li(X - m)\bigr)
++ \sum_{\substack{m \in \mathcal{Q}_2^* \\ X - m \ge X/(\log X)^{10}}} E_\pi(X - m, H) + o\!\left(\frac{H X}{(\log X)^2}\right).
+\end{equation}
+
+\emph{Step~3: Main term.}
+On $X - m \ge X/(\log X)^{10}$, $\li(X+H-m) - \li(X-m) = (1 + o(1)) H/\log X$, so by the Prime Number Theorem and partial summation,
+\begin{align*}
+\sum_{\substack{m \in \mathcal{Q}_2^* \\ X - m \ge X/(\log X)^{10}}} \frac{H}{\log(X - m)}
+&= (1 + o(1))\frac{H}{\log X}\sum_{X^{1/3} \le q_1 \le X^{1/2}} \frac{X/q_1}{\log(X/q_1)} \\
+&= (1 + o(1))\frac{H X}{(\log X)^2}\int_{1/3}^{1/2} \frac{dt}{t(1-t)}
+= (\log 2 + o(1))\frac{H X}{(\log X)^2}.
+\end{align*}
+
+\emph{Step~4: $L^2$ short-interval PNT bound on the error term.}
+Partition $y = X - m \in [X/(\log X)^{10}, X]$ into $O(\log\log X)$ dyadic blocks $(Y, 2Y]$.
+On each block, Cauchy--Schwarz against $|\mathcal{Q}_2^*| \ll X/\log X$ gives
+\[
+\left|\sum_{X - m \in (Y, 2Y]} E_\pi(X - m, H)\right|
+\le \left(\frac{X}{\log X}\right)^{1/2}\left(\sum_{Y < y \le 2Y} |E_\pi(y, H)|^2\right)^{1/2}.
+\]
+In case~(a), Guth and Maynard's zero-density bound $N(\sigma, T) \ll T^{(30/13)(1-\sigma) + o(1)}$ \cite{GuthMaynard2026} combined with the Vinogradov--Korobov zero-free region yields $\int_Y^{2Y} |\psi(y+H) - \psi(y) - H|^2\,dy \ll_C H^2 Y (\log Y)^{-C}$ for every $C > 0$ whenever $H \ge Y^{1 - 2/(30/13) + \varepsilon} = Y^{2/15 + \varepsilon}$ (automatically satisfied since $Y \le X$).
+Converting $\psi$ to $\pi$ and continuous $y$ to integer $y$ preserves $\sum_{Y < y \le 2Y} |E_\pi(y, H)|^2 \ll_C H^2 Y (\log Y)^{-C}$; choosing $C = 5$ bounds the error in \eqref{eq:q2-split} by $O(H X (\log X)^{-3}\log\log X) = o(H X/(\log X)^2)$.
+In case~(b), we may assume $H \le X^{1/4}$ (as larger $H$ are covered by case~(a)).
+By Selberg's variance estimate under RH \cite{Selberg1943}, $\int_Y^{2Y} |\psi(y+H) - \psi(y) - H|^2\,dy \ll H Y (\log Y)^2$; partial summation to $\pi$ and discretization introduce $L^2$ errors $O(H^2 Y^{1/2}\log Y + H^4/(Y\log^4 Y) + Y) \ll H Y$ for $H \le X^{1/4}$ and $Y \ge X/(\log X)^{10}$, giving $\sum_{Y < y \le 2Y} |E_\pi(y, H)|^2 \ll H Y$.
+Summing geometrically over dyadic blocks $Y = X 2^{-j}$ ($1 \le 2^j \le (\log X)^{10}$) yields $\sum_{X/(\log X)^{10} \le y \le X} |E_\pi(y, H)|^2 \ll H X$, and a single Cauchy--Schwarz application over $m \in \mathcal{Q}_2^*$ bounds the total error in \eqref{eq:q2-split} by $\ll (X/\log X)^{1/2}(H X)^{1/2} = H^{1/2} X (\log X)^{-1/2} = o(H X/(\log X)^2)$ precisely when $H/(\log X)^3 \to \infty$.
+Multiplying \eqref{eq:q2-split} by $2/H$ proves \eqref{eq:q2-avg}.
+
+\emph{Step~5: Deduction of \eqref{eq:l13-avg}.}
+Replacing $\mathcal{Q}_2^*$ by $\{p < X : p \in \mathcal{P},\; p > 2\}$ in Steps~2--4 yields $\overline{R_2}(X, H) = (2 + o(1))X/(\log X)^2$ under identical hypotheses on $H$; subtracting from \eqref{eq:q2-avg} gives \eqref{eq:l13-avg}.
+\end{proof}
+
+\begin{remark}[Why Matom\"aki--Ter\"av\"ainen \cite{MatomakiTeravainen2023} does not drop $H$ to $(\log X)^{O(1)}$]
+While Matom\"aki and Ter\"av\"ainen \cite{MatomakiTeravainen2023} (building on \cite{MatomakiRadziwill2016}) prove that almost all intervals $(y, y + (\log X)^{2.1}]$ contain semiprimes, their Type~II Dirichlet-polynomial factorization exploits \emph{unbalanced} semiprimes with a small prime factor $q_1 \ll H^{1-\varepsilon}$.
+By contrast, $\mathcal{Q}_2(N)$ strictly forces \emph{balanced} semiprimes $q_1 \in [X^{1/3}, X^{1/2}]$, for which the $L^4$ mean-value bound on Dirichlet polynomials stalls at $H \ge X^{1/3}$---weaker than Theorem~\ref{thm:short-window}(a)'s $H \ge X^{2/15+\varepsilon}$.
+\end{remark}
+
+We close by proving that at a \emph{fixed} even integer $N$ ($H = 1$), no nonnegative Type~I sieve majorant $\nu \ge \mathbf{1}_{\mathcal{P}}$ applied to $\mathcal{B}_{\mathcal{Q}_2} := \{N - q_1 q_2 : N^{1/3} \le q_1 \le q_2,\; q_1 q_2 < N\}$ can break the $2\log 2$ parity bound on $\mathcal{Q}_2(N)$.
+
+\begin{theorem}[Unconditional pointwise sieve-majorant obstruction on $\mathcal{Q}_2(N)$]
+\label{thm:majorant-nogo}
+Let $\nu(n) = \sum_{d \mid n,\, d \le D} \lambda_d^+$ be \emph{any} nonnegative Type~I upper-bound sieve weight with $\lambda_d^+$ supported on squarefree $d \le D$ and divisor-bounded ($|\lambda_d^+| \le \tau(d)^B$ for some fixed $B \ge 0$), satisfying $\nu(n) \ge 0$ for all $1 \le n \le N$ and $\nu(p) \ge 1$ for all primes $p \in (N^\varepsilon, N]$, with arbitrary level $D \le N^{1-\varepsilon}$.
+Then, setting $X_{\mathcal{Q}_2} := \#\{q_1 q_2 < N : q_1, q_2 \in \mathcal{P},\; N^{1/3} \le q_1 \le q_2\} \sim (\log 2)\frac{N}{\log N}$, the sieve main term satisfies unconditionally
+\begin{equation}
+\label{eq:majorant-nogo}
+X_{\mathcal{Q}_2} \sum_{\substack{d \le D \\ (d, N) = 1}} \frac{\lambda_d^+}{\varphi(d)}
+\ge (2 - o(1))(\log 2)\,\mathfrak{S}(N)\frac{N}{(\log N)^2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Consider the rescaled odd-parity sequence $\tilde{a}_n^- := (\log 2)\, a_n^-$, where $a_n^-$ is the unconditional sequence of Proposition~\ref{prop:parity-models}.
+By Proposition~\ref{prop:parity-models}(1)--(3) and \eqref{eq:parity-eh} (with $A = 3$), we have $\tilde{a}_n^- \ge 0$ for all $n$, $\sum_{n \le N,\, d \mid n} \tilde{a}_n^- = \frac{\mathbf{1}_{(d,N)=1}}{\varphi(d)}(\log 2)\frac{N}{\log N} + (\log 2) R^-(N; d)$ with $\sum_{d \le D} \mu^2(d)|\lambda_d^+||R^-(N; d)| \ll_{\varepsilon, B} N(\log N)^{-3}$, and $\sum_{N^\varepsilon < p \le N} \tilde{a}_p^- = (2 - o(1))(\log 2)\,\Pi_N(N)$.
+Therefore,
+\begin{align*}
+X_{\mathcal{Q}_2} \sum_{\substack{d \le D \\ (d, N) = 1}} \frac{\lambda_d^+}{\varphi(d)}
+&= (1 + o(1)) \sum_{n \le N} \nu(n)\, \tilde{a}_n^- + O\!\left(\frac{N}{(\log N)^3}\right) \\
+&\ge (1 + o(1)) \sum_{N^\varepsilon < p \le N} \nu(p)\, \tilde{a}_p^- - o\!\left(\frac{N}{(\log N)^2}\right)
+\ge (2 - o(1))(\log 2)\,\Pi_N(N). \qedhere
+\end{align*}
+\end{proof}
+
+\section*{Declarations}
+
+\paragraph{Code and Data Availability.}
+Complete Python verification scripts reproducing the Buchstab--Dickman quadrature and certified witnesses of Table~\ref{tab:prop-alpha}, the rational polytope calculations of Table~\ref{tab:fm-asymp}, and the deterministic outer-interval enclosures of Theorem~\ref{thm:fm-existence} and Table~\ref{tab:fm-exist} are archived in the accompanying \texttt{reproducibility\_bundle.zip} and on the author's GitHub profile (\href{https://github.com/canoir}{\texttt{github.com/canoir}}).
+
+\paragraph{Funding.}
+This work was conducted as self-funded independent research with no external grant support.
+
+\paragraph{Competing Interests.}
+The author declares no competing financial or non-financial interests.
+
+\paragraph{AI-Assisted Research and Software Disclosure.}
+AI mathematical and coding assistants were utilized to help survey recent preprints, cross-check algebraic inequalities, implement independent Python verification and outer-interval certification scripts, and format the AMS-LaTeX manuscript.
+The author directed the research program, verified all mathematical arguments and computational outputs, and takes full scientific responsibility for every claim in this manuscript.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

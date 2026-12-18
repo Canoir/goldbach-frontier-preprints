@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+*.out
+paper1/char3_congruence_and_monomials
+paper1/fq_goldbach_and_cosets
+*.aux
+*.bbl
+*.blg
+*.log
+*.toc
+*.synctex.gz
+.DS_Store

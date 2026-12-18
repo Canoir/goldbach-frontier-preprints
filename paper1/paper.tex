@@ -1,0 +1,1038 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Universal Mod-p Norm-Discriminant Congruences, 3-adic Rigidity, and Conditional Squarefree Densities in Fq[Tp]-Cosets},
+  pdfauthor={Amir Hossein Vahedi}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\rad}{\mathrm{rad}}
+\newcommand{\GenSF}{\mathrm{Gen\text{-}SF}}
+\newcommand{\RMS}{\operatorname{RMS}}
+
+\begin{document}
+
+\title[Mod-$p$ Congruences and Squarefree Densities in Cosets]{Universal Mod-$p$ Norm-Discriminant Congruences, $3$-adic Rigidity, and Conditional Squarefree Densities in $\F_q[T^p]$-Cosets}
+
+\author{Amir Hossein Vahedi}
+\address{Independent Researcher; ORCID: \href{https://orcid.org/0009-0006-4036-7052}{\texttt{0009-0006-4036-7052}}; GitHub: \href{https://github.com/canoir}{\texttt{https://github.com/canoir}}}
+\email{work.vahedi@gmail.com}
+\date{\today}
+
+\subjclass[2020]{Primary 11T55; Secondary 11T06, 11L40, 14F20, 11P32}
+\keywords{Polynomial rings over finite fields, Cartier--Manin operator, discriminants, M\"obius function, $3$-adic Frobenius slopes, Orlik--Solomon cohomology, squarefree derivatives}
+
+\begin{abstract}
+We study arithmetic, cohomological, and statistical properties of the M\"obius function and polynomial discriminants along derivative-constant cosets $\mathcal{C}_{f_0} = \{f_0 + g^p : g \in \F_q[T],\, \deg g < \lceil n/p \rceil\}$ in $\F_q[T]$, where $q = p^r$ is a prime power. First, using an elementary polynomial formulation of Anderson's Cartier commutation and trace identity valid in all characteristics, together with an $r$-fold single-prime Cartier factorization and a telescoping column-rank collapse, we prove a universal norm-resultant vanishing theorem: for every prime $p$, every $q = p^r$, every $d \ge 1$, every monic $Q \in \im(d/dY) \subset \F_q[Y]$ of degree $M < p d$, and arbitrary $b_1,\dots,b_M \in \overline{\F}_p$,
+\[
+  \sum_{\deg G < d} \prod_{j=0}^{r-1}\prod_{i=1}^M \bigl(b_i^{p^j} + G(y_i)^{p^j}\bigr) = 0 \quad \text{in } \overline{\F}_p.
+\]
+Consequently, for every odd prime $p$, every $q = p^r$, and every monic $f_0 \in \F_q[T]$ of degree $n \ge 2$, $\sum_{\deg g < \lceil n/p \rceil} N_{\F_q/\F_p}(\disc(f_0 + g^p)) \equiv 0 \pmod{p}$. At $p = 3$, since $\chi_2(x) \equiv N_{\F_{3^r}/\F_3}(x) \pmod{3}$ for all $r \ge 1$, Pellet's formula yields the universal congruence $S(f_0) := \sum_{\deg g < \lceil n/3 \rceil} \mu(f_0 + g^3) \equiv 0 \pmod{3}$ across every extension $\F_{3^r}[T]$ and every degree $n \ge 2$. We establish sharp boundaries for this phenomenon, including a characteristic-$3$ factorization proving $q^{\lceil(d+2)/4\rceil} \mid S(f_0)$ on all square-derivative cosets and exact vanishing of the top-variable monomial $u_0^2\cdots u_{d-2}^2 u_{d-1}^4$ even at the failure threshold $M = 3d$.
+
+Second, we contrast $3$-adic rigidity with $\ell$-adic ($\ell \neq p$) geometry. We prove that the generic hyperplane arrangement cut out by $\disc(f_0 + g^p) = 0$ is unconditionally in linear general position via the Frobenius--Vandermonde determinant, with middle Orlik--Solomon Betti number $\dim H_c^d(U_{\overline{\F}_q}, \mathcal{L}_{\chi_2}) = \binom{M-1}{d}$ growing as $(p^p/(p-1)^{p-1})^d$, so even hypothetical random-angle Frobenius cancellation fails exponentially over $\F_3[T]$ and $\F_5[T]$. In contrast, over $\F_3[T]$ the Frobenius characteristic polynomial satisfies $P_{f_0}(T) \equiv R(T)^3 \pmod{3}$ for all $n \ge 2$, every homogeneous diagonal block of the Hasse--Witt operator $\Psi_D$ vanishes by conjugacy to $\bigwedge^{d-1} C_{d+k}$, and Katz's mod-$p$ zeta congruence forces $P_{f_0}(T) \equiv 1 \pmod{3}$ (zero unit-root slopes) for all $2 \le n \le 16$.
+
+Third, we prove unconditionally for every odd prime power $q = p^r$ that the conditional density of squarefree monic polynomials of degree $n$ given that $f'$ is squarefree equals $\prod_P (1 - |P|^{-1}(|P|+1)^{-1}) + O_q((n\log n)^{-1})$, handling the delicate characteristic-$3$ large-prime range via quadratic elimination over $\F_q(T^3)$. All results are completely unconditional and are corroborated by exhaustive computations over $\F_3[T]$ ($n \le 16$), $\F_9[T]$ ($n \le 8$), and $\F_5[T]$ ($n \le 9$).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+In recent years, remarkable progress has been achieved on additive problems for polynomials over finite fields $\F_q[T]$, notably the Twin Primes, Chowla, and Binary Goldbach conjectures. Following Pollack's exceptional-set bounds for the polynomial Goldbach problem \cite{Pollack2011}, Sawin and Shusterman \cite{SawinShusterman2022} established unconditional M\"obius cancellation in arithmetic progressions (with level of distribution approaching $1$) and proved the Chowla, Twin Primes, and Binary Goldbach conjectures over $\F_q[T]$ for all sufficiently large fixed odd $q$ (with explicit characteristic-dependent lower bounds on $q$), later extended to square-root cancellation for general factorization functions over squarefree progressions by Sawin \cite{Sawin2024}; see also the recent preprints \cite{GouWangXu2026} (preprint, exploring $L$-function ratio heuristics) and \cite{Lichtman2026} (unrefereed preprint, proposing a shorter large-$q$ argument). All results proved in the present paper are entirely unconditional and do not depend on any unrefereed preprint.
+
+A central open problem remaining in function-field arithmetic is the \emph{small-$q$ regime}---most concretely $\F_3[T]$ and $\F_5[T]$---where large-$q$ $\ell$-adic trace-function bounds break down. A natural geometric lens for studying the M\"obius function $\mu$ on $\F_q[T]$ in odd characteristic $p$ is provided by Pellet's formula \cite{Pellet1878,Swan1962}: for every monic polynomial $f \in \F_q[T]$ of degree $n \ge 1$,
+\begin{equation}
+  \label{eq:pellet}
+  \mu(f) = (-1)^n \chi_2\bigl(\disc(f)\bigr),
+\end{equation}
+where $\chi_2 : \F_q \to \{0, \pm 1\}$ is the quadratic character ($\chi_2(0) = 0$) and $\disc(f) = (-1)^{n(n-1)/2} \Res_T(f, f')$. Because the formal derivative $f'$ is invariant under adding $p$-th powers, the space $\mathcal{M}_n(\F_q)$ of monic polynomials of degree $n$ partitions naturally into affine \emph{derivative-constant cosets}
+\begin{equation}
+  \label{eq:coset}
+  \mathcal{C}_{f_0} := \bigl\{ f_0(T) + g(T)^p : g \in \F_q[T],\; \deg g < d(n) \bigr\},
+  \qquad d(n) := \left\lceil \frac{n}{p} \right\rceil.
+\end{equation}
+Along each coset $\mathcal{C}_{f_0}$, the derivative $f' = f_0'$ is fixed, and $\disc(f_0 + g^p)$ becomes a product of affine-linear forms in the coefficients of $g^p$. Writing
+\begin{equation}
+  \label{eq:coset-sum}
+  S(f_0) := \sum_{\substack{g \in \F_q[T] \\ \deg g < d(n)}} \mu(f_0 + g^p),
+\end{equation}
+the character sum $S(f_0)$ is controlled simultaneously by $\ell$-adic ($\ell \neq p$) cohomology of a rank-$1$ Kummer sheaf on the complement of a hyperplane arrangement in $\A^d$, by $p$-adic Cartier--Manin operators on polynomial spaces, and by local divisibility statistics linking $f$ and $f'$.
+
+This paper establishes six unconditional results illuminating these three facets of $\F_q[T^p]$-cosets.
+
+\subsection{Universal mod-$p$ norm-discriminant congruences and sharp boundaries}
+
+Let $p$ be a prime and $q = p^r$ ($r \ge 1$). A polynomial $Q(Y) = \sum_{m=0}^M q_m Y^m \in \F_q[Y]$ lies in the image $\im(d/dY)$ of formal differentiation if and only if $q_{p t + p - 1} = 0$ for all integers $t \ge 0$. Our first main theorem proves that this single vanishing condition on coefficients of index $\equiv p - 1 \pmod{p}$, combined with the degree bound $M < p d$, forces a universal characteristic-$p$ norm-resultant identity across all primes $p$ and all finite extensions $\F_{p^r}$.
+
+\begin{theorem}[Universal Cartier--Manin norm-resultant vanishing]
+  \label{thm:norm-res}
+  Let $p$ be any prime, $q = p^r$ ($r \ge 1$), and $d \ge 1$. Let $Q(Y) = \sum_{m=0}^M q_m Y^m \in \F_q[Y]$ be a monic polynomial of degree $M < p d$ lying in $\im(d/dY)$, with roots $y_1, \dots, y_M \in \overline{\F}_p$ counted with multiplicity. Then for arbitrary scalars $b_1, \dots, b_M \in \overline{\F}_p$,
+  \[
+    \sum_{\substack{G \in \F_q[Y] \\ \deg G < d}}
+    \prod_{j=0}^{r-1} \prod_{i=1}^M \bigl(b_i^{p^j} + G(y_i)^{p^j}\bigr)
+    = 0
+    \qquad \text{in } \overline{\F}_p.
+  \]
+  In particular, whenever $\prod_{i=1}^M (b_i + G(y_i)) \in \F_q$ for all $G \in \F_q[Y]_{< d}$, its field norm satisfies
+  \[
+    \sum_{\substack{G \in \F_q[Y] \\ \deg G < d}}
+    N_{\F_q/\F_p}\!\left(\prod_{i=1}^M \bigl(b_i + G(y_i)\bigr)\right)
+    = 0
+    \qquad \text{in } \F_p.
+  \]
+\end{theorem}
+
+Theorem~\ref{thm:norm-res} applies immediately to discriminants and resultants on derivative-constant cosets $\mathcal{C}_{f_0}$, and in characteristic $3$ produces an exact universal congruence for the M\"obius coset sum $S(f_0)$ over every extension $\F_{3^r}[T]$.
+
+\begin{corollary}[Universal norm-discriminant and characteristic-$3$ M\"obius congruences]
+  \label{cor:disc-mobius}
+  Let $p$ be an odd prime, $q = p^r$ ($r \ge 1$), $n \ge 2$, and $d := \lceil n/p \rceil$. For every monic polynomial $f_0 \in \F_q[T]$ of degree $n$:
+  \begin{enumerate}
+    \item \textup{(General prime-$p$ norm-discriminant congruence.)}
+    \[
+      \sum_{\substack{g \in \F_q[T] \\ \deg g < d}}
+      N_{\F_q/\F_p}\!\bigl(\disc(f_0 + g^p)\bigr) \equiv 0 \pmod{p}.
+    \]
+    More generally, for every polynomial $H(T) \in \im(d/dT) \subset \F_q[T]$ of degree $M < p d$ (with constant degree $\deg(f_0 + g^p) = n$, or equivalently with $\Res_T(H, f_0 + g^p)$ for monic $H$ without assuming constant degree),
+    \[
+      \sum_{\substack{g \in \F_q[T] \\ \deg g < d}}
+      N_{\F_q/\F_p}\!\bigl(\Res_T(f_0 + g^p, H)\bigr) \equiv 0 \pmod{p}.
+    \]
+    \item \textup{(Universal characteristic-$3$ M\"obius congruence.)} When $p = 3$, for every $r \ge 1$, every $n \ge 2$, and every coset $\mathcal{C}_{f_0} \subset \F_{3^r}[T]$,
+    \[
+      S(f_0) = \sum_{\substack{g \in \F_{3^r}[T] \\ \deg g < \lceil n/3 \rceil}} \mu(f_0 + g^3) \equiv 0 \pmod{3}.
+    \]
+  \end{enumerate}
+\end{corollary}
+
+Write $f_0' = c \tilde{f}_0'$ with $c \in \F_q^\times$ and $\tilde{f}_0'$ monic whenever $f_0' \neq 0$. We partition the cosets $\mathcal{C}_{f_0}$ into three classes: \emph{Class~0} ($f_0' = 0$, occurring only when $p \mid n$), \emph{Class~1} ($\tilde{f}_0' = h^2$ is a square in $\F_q[T]$), and \emph{Class~2} ($\tilde{f}_0'$ is not a square). Our next theorem establishes the exact sharpness of Theorem~\ref{thm:norm-res} and Corollary~\ref{cor:disc-mobius}, explains why Class-1 cosets in characteristic~$3$ enjoy exponentially higher $q$-power divisibility, and explains why a distinguished monomial continues to vanish even at the failure boundary $M = 3d$.
+
+\begin{theorem}[Sharp failure boundaries, Class-1 high-power divisibility, and $M = 3d$ monomial vanishing]
+  \label{thm:boundaries}
+  Let $q = p^r$ ($r \ge 1$) and $d = \lceil n/p \rceil$.
+  \begin{enumerate}
+    \item \textup{(Failure of the M\"obius congruence for $p \ge 5$.)} For every odd prime $p \ge 5$, $\chi_2(x) \equiv N_{\F_q/\F_p}(x)^{(p-1)/2} \pmod{p}$ replaces $Q(Y)$ in Theorem~\ref{thm:norm-res} by $Q(Y)^e$ with $e = (p-1)/2 \ge 2$, violating both hypotheses of Theorem~\ref{thm:norm-res}: $\deg(Q^e) = e M \ge p d$ once $M \ge 2p d/(p-1)$, and $Q^e$ need not lie in $\im(d/dY)$ even at smaller degrees.
+    \item \textup{(Exact $\F_9$ mod-$9$ threshold.)} Over $\F_9[T]$ ($q = 9, p = 3$), $9 \mid S(f_0)$ holds for every coset of degree $n \in \{2, 3, 4\}$ (with $S(f_0) \in \{\pm 9\}$ for every generic coset at $n = 4$), whereas at $n = 5$ ($d = 2$, $M_{\max} = 4$) the degree of $\disc(f_0 + g^3)^4$ reaches $4 M_{\max} = 16 = 8 d$ and $9 \mid S(f_0)$ fails on Class-2 cosets.
+    \item \textup{(Class-1 characteristic-$3$ factorization and high-power divisibility.)} Let $q = 3^r$ and let $\mathcal{C}_{f_0} \subset \F_q[T]$ be any Class-1 coset of degree $n \ge 2$, so $\tilde{f}_0' = h^2$. Then $h^2 \in \im(d/dT)$ holds if and only if $h$ takes one of the exact characteristic-$3$ forms
+    \[
+      h(T) = c\,\tilde{g}(T)^3 \bigl(A(T^3) \mp c^{-1} T\, B(T^3)\bigr)^2,
+      \quad
+      h(T) = T^2 \tilde{h}_2(T)^3,
+      \quad \text{or} \quad
+      h(T) = \tilde{h}_0(T)^3,
+    \]
+    for some $c \in \F_q^\times$, $\tilde{g}, \tilde{h}_0, \tilde{h}_2 \in \F_q[T]$, and $A, B \in \F_q[Y]$. Consequently, the squarefree radical $h_{\rad}$ of $h$ satisfies $\deg(h_{\rad}) \le \frac{1}{2}\deg h \le \frac{3d-2}{4}$, and therefore
+    \[
+      q^{\lceil (d+2)/4 \rceil} \;\Big|\; S(f_0)
+    \]
+    for every Class-1 coset in $\F_{3^r}[T]$.
+    \item \textup{(Surviving top-variable monomial vanishing at $M = 3d$.)} Let $p = 3$, $d \ge 2$, and let $Q \in \im(d/dY) \subset \F_3[Y]$ be monic of degree $M = 3d$. For every $B \in \F_3[Y]$ and $G(Y) = \sum_{j=0}^{d-1} u_j Y^j$, even though $\sum_{u \in \F_3^d} \Res_Y(B + G, Q)$ is generically non-zero at $M = 3d$, the individual monomial coefficient
+    \[
+      \bigl[u_0^2 \cdots u_{d-2}^2 u_{d-1}^4\bigr] \Res_Y(B + G, Q) = 0
+      \qquad \text{in } \F_3
+    \]
+    vanishes identically.
+  \end{enumerate}
+\end{theorem}
+
+\subsection{Cohomological consequences: $3$-adic rigidity versus $\ell$-adic Betti explosion}
+
+For a coset $\mathcal{C}_{f_0} \cong \A^d_{\F_q}$ with squarefree derivative $f_0'$ of degree $M \ge d$, let $H_1, \dots, H_M \subset \A^d$ be the affine hyperplanes defined by the vanishing of the factors $f_0(\alpha_i) + \sum_{j=0}^{d-1} u_j \alpha_i^{p j}$ of $\disc(f_0 + g^p)$, where $\alpha_1, \dots, \alpha_M \in \overline{\F}_p$ are the distinct roots of $f_0'$. Call $\mathcal{C}_{f_0}$ \emph{generic} if $f_0'$ is squarefree and no $d + 1$ of the hyperplanes $H_1, \dots, H_M$ have a common point in $\A^d(\overline{\F}_p)$. Set $U := \A^d \setminus \bigcup_{i=1}^M H_i$, and let $\mathcal{L}_{\chi_2}$ denote the rank-$1$ $\ell$-adic Kummer sheaf ($\ell \neq p$) associated with $\chi_2(\disc(f_0 + g^p))$.
+
+\begin{theorem}[Frobenius--Vandermonde general position, Orlik--Solomon Betti number, and small-$q$ eigenvalue conspiracy]
+  \label{thm:betti-conspiracy}
+  Let $p$ be an odd prime, $q = p^r$, $n \ge 2$, and $d = d(n) = \lceil n/p \rceil$.
+  \begin{enumerate}
+    \item \textup{(Unconditional linear general position.)} Whenever $f_0' \in \F_q[T]$ is squarefree of degree $M \ge d$, every $d$-element subset of the linear parts $\{(\alpha_i^{p j})_{j=0}^{d-1}\}_{i=1}^M$ is linearly independent over $\overline{\F}_p$.
+    \item \textup{(Exact middle cohomology and weight structure.)} For every generic coset $\mathcal{C}_{f_0}$ with $\deg f_0' = M \ge d$ and every prime $\ell \neq p$,
+    \[
+      H_c^i\bigl(U_{\overline{\F}_q}, \mathcal{L}_{\chi_2}\bigr) = 0 \quad (i \neq d),
+      \qquad
+      \dim H_c^d\bigl(U_{\overline{\F}_q}, \mathcal{L}_{\chi_2}\bigr) = \binom{M - 1}{d}
+    \]
+    for both odd and even $M$. Moreover, $H_c^d(U_{\overline{\F}_q}, \mathcal{L}_{\chi_2})$ is pure of weight $d$ when $M$ is odd, and mixed of weights $d$ (dimension $\binom{M-2}{d}$) and $d - 1$ (dimension $\binom{M-2}{d-1}$) when $M$ is even.
+    \item \textup{(Exponential Betti explosion and random-angle failure threshold.)} Set $M_{\max}(n) := n - 1$ if $p \nmid n$ and $M_{\max}(n) := n - 2$ if $p \mid n$, and let $B(n) := \binom{M_{\max}(n) - 1}{d(n)}$. As $n \to \infty$,
+    \[
+      B(n)^{1/d(n)} \longrightarrow \frac{p^p}{(p - 1)^{p - 1}}.
+    \]
+    Consequently, the Deligne bound $B(n)\, q^{d(n)/2}$ beats the trivial bound $q^{d(n)}$ if and only if
+    \[
+      q > \left(\frac{p^p}{(p - 1)^{p - 1}}\right)^2
+      \qquad (\text{for } p = 3:\; q \ge 81),
+    \]
+    and even hypothetical random-angle square-root cancellation $\sqrt{B(n)}\, q^{d(n)/2}$ among the Frobenius eigenvalues beats the trivial bound $q^{d(n)}$ if and only if
+    \[
+      q > \frac{p^p}{(p - 1)^{p - 1}}
+      \qquad (\text{for } p = 3:\; q \ge 9;\quad \text{for } p = 5:\; q \ge 25).
+    \]
+    In particular, for $\F_3[T]$ ($q = p = 3$), $\sqrt{B(n)}\, 3^{d(n)/2} \asymp (20.25)^{n/6} \approx 1.6510^n$ exceeds the entire coset size $3^{d(n)} \asymp 3^{n/3} \approx 1.4422^n$ exponentially.
+  \end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:betti-conspiracy} shows that over $\F_3[T]$, the derivative condition $f_0' \in \im(d/dT)$ is invisible to $\ell$-adic Betti numbers ($\dim H_c^d \approx 1.8899^n \gg 3^d$) and forces the Frobenius eigenvalues on $H_c^d$ into a super-square-root algebraic conspiracy. By contrast, in $3$-adic cohomology the derivative condition causes dramatic collapse. For a generic coset $\mathcal{C}_{f_0}$ over $\F_3[T]$, set
+\begin{equation}
+  \label{eq:charpoly}
+  P_{f_0}(T) := \det\!\Bigl(1 - T\,\Frob_3 \;\Big|\; H_c^d\bigl(U_{\overline{\F}_3}, \mathcal{L}_{\chi_2}\bigr)\Bigr)
+  = \prod_{j=1}^{\binom{M-1}{d}} (1 - \alpha_j T) \in \Z[T],
+\end{equation}
+let $D(u_0, \dots, u_{d-1}) := \disc(f_0 + g^3) \in \F_3[u_0, \dots, u_{d-1}]$ (of total degree $M \le 3d - 2$), and define the $\F_3$-linear Hasse--Witt / Cartier operator $\Psi_D := \Lambda_3^{(u)} \circ M_D$ acting on the invariant subspace $\F_3[u]_{\le L} = \bigoplus_{k=0}^L U_k$ of polynomials of total degree at most $L := \max(0, \lceil (M - 2d)/2 \rceil)$, where $U_k$ denotes the space of homogeneous polynomials of degree $k$ in $u_0, \dots, u_{d-1}$. For any polynomial $R \in \overline{\F}_3[Y]$ and integer $L \ge 1$, let $C_L(R)$ denote the $(L - 1) \times (L - 1)$ Cartier matrix
+\begin{equation}
+  \label{eq:cartier-mat}
+  C_L(R) := \Bigl([Y^{3 i - c}]\, R(Y)\Bigr)_{1 \le i, c \le L - 1}.
+\end{equation}
+
+\begin{theorem}[$3$-adic cube law, exterior-power block conjugacy, and zero unit-root slopes]
+  \label{thm:3adic}
+  Let $n \ge 2$, $d = \lceil n/3 \rceil$, and let $\mathcal{C}_{f_0}$ be any generic coset in $\F_3[T]$ with $M = \deg f_0' \le 3d - 2$.
+  \begin{enumerate}
+    \item \textup{(Mod-$3$ cube law for all $n \ge 2$.)} There exists $R(T) \in \F_3[T]$ with $R(0) = 1$ such that
+    \[
+      P_{f_0}(T) \equiv R(T)^3 \pmod{3}.
+    \]
+    Equivalently, every unit-root Frobenius eigenvalue ($v_3(\alpha_j) = 0$) in $\overline{\F}_3^\times$ occurs with multiplicity divisible by $3$.
+    \item \textup{(Exact exterior-power conjugacy and vanishing of all diagonal blocks of $\Psi_D$.)} For every $k \ge 0$, writing $D(u) = \varepsilon_0 \prod_{i=1}^M (b_i + G(y_i))$ with $\varepsilon_0 \in \F_3^\times$, the homogeneous degree-$k$ diagonal block of $\Psi_D$ satisfies
+    \[
+      \Psi_D\big|_{U_k \to U_k}
+      = \varepsilon_0 \sum_{\substack{S \subset \{1, \dots, M\} \\ |S| = M - 2(d + k)}}
+      \left(\prod_{i \in S} b_i\right)
+      \Psi_{\Res_Y(G, Q_S)}\big|_{U_k \to U_k},
+    \]
+    where $Q_S(Y) := \prod_{i \notin S} (Y - y_i)$ has degree $2(d + k)$ and each matrix $\Psi_{\Res_Y(G, Q_S)}|_{U_k \to U_k}$ (of dimension $\binom{d - 1 + k}{d - 1}$) is similar over $\overline{\F}_3$ to $\bigwedge^{d-1} C_{d+k}(Q_S)$. Since $\rk(C_{d+k}(Q_S)) \le d - 2$ for every $k \ge 0$ and every $S$, every diagonal block $\Psi_D|_{U_k \to U_k}$ vanishes identically.
+    \item \textup{(Nilpotency and zero unit-root slopes for $2 \le n \le 16$.)} For every $2 \le n \le 16$, the operator $\Psi_D$ is nilpotent ($\det(1 - T\,\Psi_D) = 1$ in $\F_3[T]$). By Katz's mod-$p$ zeta congruence \cite{Katz1973},
+    \[
+      P_{f_0}(T) \equiv \det(1 - T\,\Psi_D) = 1 \pmod{3}
+      \qquad (2 \le n \le 16),
+    \]
+    so every Frobenius eigenvalue $\alpha_j$ of $H_c^d(U_{\overline{\F}_3}, \mathcal{L}_{\chi_2})$ satisfies $v_3(\alpha_j) > 0$.
+  \end{enumerate}
+\end{theorem}
+
+\subsection{Conditional squarefree-derivative density over odd $\F_q[T]$}
+
+When computing the root-mean-square magnitude of $S(f_0)$ across generic squarefree-derivative cosets ($\GenSF$), one observes a persistent systematic uplift above the unconditional random-sign benchmark $\sqrt{(1 - 1/q) q^d}$ (for instance, $+6.8\%$ in $\F_3[T]$ at $n = 16$ and $+2.8\%$ in $\F_5[T]$ at $n = 9$). Expanding $\mathbb{E}_{\GenSF}[S(f_0)^2]/q^d$ reveals that its diagonal term is precisely the conditional density of squarefree polynomials given that their formal derivative is squarefree.
+
+Let $q = p^r$ be any odd prime power ($p \ge 3$), let $\mathcal{I}(\F_q)$ be the set of monic irreducibles in $\F_q[T]$ (with norm $|P| := q^{\deg P}$), and define the maximal-derivative monic ensemble
+\begin{equation}
+  \label{eq:Mn-star}
+  \mathcal{M}_n^*(\F_q) :=
+  \begin{cases}
+    \mathcal{M}_n(\F_q), & p \nmid n, \\
+    \{f \in \mathcal{M}_n(\F_q) : [T^{n-1}] f \neq 0\}, & p \mid n,
+  \end{cases}
+\end{equation}
+so that $\deg f' = M_{\max}(n)$ holds on all of $\mathcal{M}_n^*(\F_q)$. Adopt the convention $\mu^2(\tilde{f}') := 0$ whenever $f' = 0$.
+
+\begin{theorem}[{Conditional squarefree-derivative density over odd $\F_q[T]$}]
+  \label{thm:cond-sf}
+  Let $q = p^r$ be any odd prime power ($p \ge 3$). As $n \to \infty$, for both $\mathcal{E}_n = \mathcal{M}_n^*(\F_q)$ and $\mathcal{E}_n = \mathcal{M}_n(\F_q)$:
+  \begin{enumerate}
+    \item \textup{(Squarefree-derivative density.)}
+    \[
+      \frac{\#\{f \in \mathcal{E}_n : \mu^2(\tilde{f}') = 1\}}{|\mathcal{E}_n|}
+      = \left(1 - \frac{1}{q}\right) + O_q\!\left(\frac{1}{n\log n}\right).
+    \]
+    \item \textup{(Conditional squarefree density.)}
+    \[
+      \rho_n(\mathcal{E}_n)
+      := \frac{\#\{f \in \mathcal{E}_n : \mu^2(f) = 1 \text{ and } \mu^2(\tilde{f}') = 1\}}
+              {\#\{f \in \mathcal{E}_n : \mu^2(\tilde{f}') = 1\}}
+      = \prod_{P \in \mathcal{I}(\F_q)} \left(1 - \frac{1}{|P|(|P| + 1)}\right)
+        + O_q\!\left(\frac{1}{n\log n}\right).
+    \]
+  \end{enumerate}
+\end{theorem}
+
+The main technical subtlety in Theorem~\ref{thm:cond-sf} lies in the characteristic-$3$ very-large-prime range $(n-1)/3 < \deg P \le (n-1)/2$, where naive counting of lifts $f' = P^2 G$ fails because $\lceil n/3 \rceil = n/3$ matches the divisor saving $m \approx n/3$. We resolve this unconditionally via an exact quadratic $P_2$-elimination over $\F_q(T^3)$, yielding an exponential power saving $O_q(q^{n - n/9})$.
+
+\subsection*{Organization of the paper}
+Section~\ref{sec:cartier} develops the self-contained Cartier commutation and trace lemmas and proves Theorem~\ref{thm:norm-res}, Corollary~\ref{cor:disc-mobius}, and Parts~(1)--(3) of Theorem~\ref{thm:boundaries}. Section~\ref{sec:cohomology} proves Theorem~\ref{thm:betti-conspiracy}, Theorem~\ref{thm:3adic}, and Part~(4) of Theorem~\ref{thm:boundaries}, and analyzes the exact obstruction separating $3$-adic rigidity from Archimedean phase cancellation. Section~\ref{sec:density} proves Theorem~\ref{thm:cond-sf} and separates the diagonal density boost from finite-degree off-diagonal pair correlations. Section~\ref{sec:comp} presents exhaustive computational verifications across $\F_3[T]$ ($n \le 16$), $\F_9[T]$ ($n \le 8$), and $\F_5[T]$ ($n \le 9$).
+
+\section{Cartier Commutation and Universal Norm-Resultant Vanishing}
+\label{sec:cartier}
+
+\subsection{Self-contained Anderson--Cartier commutation and formal trace identity}
+
+Let $p$ be any prime, $q = p^r$ ($r \ge 1$), and $R$ be any commutative $\F_q$-algebra. Define the $R$-linear \emph{$q$-Cartier projection} $\Lambda_q^{(x)} : R[x] \to R[x]$ by
+\[
+  \Lambda_q^{(x)}\!\left(\sum_{m \ge 0} a_m x^m\right) := \sum_{k \ge 0} a_{q k + q - 1}\, x^k.
+\]
+Two elementary properties follow immediately from the definition:
+\begin{enumerate}
+  \item \emph{($q$-power linearity.)} For any $A(x) = \sum c_m x^m \in R[x]$ and $B(x) \in R[x]$,
+  \[
+    A(x)\,\Lambda_q^{(x)}\bigl(B(x)\bigr) = \Lambda_q^{(x)}\!\bigl(A(x^q)\, B(x)\bigr).
+  \]
+  In particular, writing $A^{(p)}(x) := \sum c_m^p x^m$, we have $A^{(p)}(x^p) = A(x)^p$ in $R[x]$, so $A^{(p)}(x)\,\Lambda_p^{(x)}(B(x)) = \Lambda_p^{(x)}(A(x)^p B(x))$; and if $A \in \F_q[x]$, then $A(x)^q = A(x^q)$ pulls out of $\Lambda_q^{(x)}$.
+  \item \emph{(Iteration.)} Since $p(p k + p - 1) + (p - 1) = p^2 k + p^2 - 1$, iterating $\Lambda_p^{(x)}$ $r$ times yields $(\Lambda_p^{(x)})^r = \Lambda_{p^r}^{(x)} = \Lambda_q^{(x)}$.
+\end{enumerate}
+
+For $m \ge 1$ variables, set $\Lambda_q^{(Y)} := \Lambda_q^{(Y_1)} \circ \dots \circ \Lambda_q^{(Y_m)}$ on $R[Y_1, \dots, Y_m]$ and $\Lambda_q^{(e)} := \Lambda_q^{(e_1)} \circ \dots \circ \Lambda_q^{(e_m)}$ on $R[e_1, \dots, e_m]$, where $e_1, \dots, e_m \in \F_q[Y_1, \dots, Y_m]$ are the elementary symmetric polynomials in $Y_1, \dots, Y_m$ and $\Delta(Y_1, \dots, Y_m) := \prod_{1 \le a < b \le m} (Y_b - Y_a)$ is the Vandermonde determinant. The next two lemmas provide a completely self-contained polynomial proof of the commutation and trace mechanism of Anderson \cite{Anderson2000}, valid over an arbitrary commutative $\F_q$-algebra $R$ in all characteristics (including $p = 2$).
+
+\begin{lemma}[Anderson--Cartier commutation identity]
+  \label{lem:anderson-comm}
+  For every prime power $q = p^r$, every $m \ge 1$, every commutative $\F_q$-algebra $R$, and every polynomial $H(e_1, \dots, e_m) \in R[e_1, \dots, e_m]$,
+  \[
+    \Lambda_q^{(Y)}\!\Bigl(\Delta(Y_1, \dots, Y_m)\, H(e_1, \dots, e_m)\Bigr)
+    = \Delta(Y_1, \dots, Y_m) \cdot \bigl(\Lambda_q^{(e)} H\bigr)(e_1, \dots, e_m).
+  \]
+\end{lemma}
+
+\begin{proof}
+By $R$-linearity and the $q$-power linearity of both $\Lambda_q^{(Y)}$ and $\Lambda_q^{(e)}$ over $\F_q[e_1^q, \dots, e_m^q]$ (since every $A \in \F_q[e_1, \dots, e_m]$ satisfies $A(e_1^q, \dots, e_m^q) = A(e_1, \dots, e_m)^q = \widetilde{A}(Y_1^q, \dots, Y_m^q)$), it suffices to verify the identity on the Frobenius basis $H_a(e) = e_1^{a_1} \cdots e_m^{a_m}$ with $0 \le a_1, \dots, a_m \le q - 1$.
+
+On the right-hand side, $\Lambda_q^{(e)}(H_a) = 1$ if $a_1 = \dots = a_m = q - 1$, and $0$ otherwise.
+
+On the left-hand side, call a polynomial $F \in R[Y_1, \dots, Y_m]$ \emph{strictly alternating} if $\tau F = -F$ for every transposition $\tau$ of variables and the coefficient of every monomial $Y_1^{d_1}\cdots Y_m^{d_m}$ with two equal exponents $d_i = d_j$ ($i \neq j$) vanishes. In any commutative ring $R$ (including characteristic~$2$), a polynomial is strictly alternating if and only if it is divisible by $\Delta(Y_1, \dots, Y_m)$ in $R[Y_1, \dots, Y_m]$. Since $\Delta \cdot H_a$ is strictly alternating, and $\Lambda_q^{(Y)}$ commutes with variable permutations while preserving equal-exponent indices ($q k_i + q - 1 = q k_j + q - 1 \iff k_i = k_j$), $\Lambda_q^{(Y)}(\Delta \cdot H_a)$ is again strictly alternating and hence divisible by $\Delta$ in $R[Y_1, \dots, Y_m]$.
+
+Therefore, if $\Lambda_q^{(Y)}(\Delta \cdot H_a) \neq 0$, its total degree must be at least $\deg(\Delta) = \binom{m}{2}$. Because $\Lambda_q^{(Y)}$ maps $Y_1^{q k_1 + q - 1}\cdots Y_m^{q k_m + q - 1} \mapsto Y_1^{k_1}\cdots Y_m^{k_m}$, any non-zero output monomial of total degree $\sum_{i=1}^m k_i \ge \binom{m}{2}$ must come from an input monomial of total degree at least
+\[
+  q\sum_{i=1}^m k_i + (q - 1) m \ge q\binom{m}{2} + (q - 1) m.
+\]
+On the other hand, the total degree of $\Delta \cdot H_a$ is
+\[
+  \deg(\Delta) + \sum_{j=1}^m j\, a_j
+  \le \binom{m}{2} + (q - 1)\binom{m + 1}{2}
+  = q\binom{m}{2} + (q - 1) m,
+\]
+with equality if and only if $a_1 = \dots = a_m = q - 1$. Thus $\Lambda_q^{(Y)}(\Delta \cdot H_a) = 0$ for every $a \neq (q - 1, \dots, q - 1)$, while for $a = (q - 1, \dots, q - 1)$ we have $\Lambda_q^{(Y)}(\Delta \cdot (e_1\cdots e_m)^{q-1}) = c\,\Delta$ for some scalar $c \in \F_q$.
+
+To determine $c$, examine the coefficient of $Y_1^{q-1} Y_2^{2q-1} \cdots Y_m^{m q - 1}$ in $\Delta \cdot (e_1\cdots e_m)^{q-1}$. Since $\deg_{Y_m}(\Delta) = m - 1$ and $\deg_{Y_m}(e_j) = 1$ for every $j \in \{1, \dots, m\}$, the maximum degree in $Y_m$ is $(m - 1) + m(q - 1) = m q - 1$, achieved uniquely by taking $+Y_m$ from every factor $(Y_m - Y_b)$ ($b < m$) in $\Delta$ and from every $e_j$. Stripping $Y_m^{m q - 1}$ leaves $\Delta(Y_1, \dots, Y_{m-1}) \cdot (e_1'\cdots e_{m-1}')^{q-1}$ in the remaining $m - 1$ variables. Downward induction from $Y_m$ to $Y_1$ shows that $Y_1^{q-1} Y_2^{2q-1} \cdots Y_m^{m q - 1}$ occurs with exact coefficient $+1$. Applying $\Lambda_q^{(Y)}$ sends this term to $+1\cdot Y_1^0 Y_2^1 \cdots Y_m^{m-1}$, matching the leading term of $\Delta$ under the lexicographic order $Y_m > \dots > Y_1$. Hence $c = +1$.
+\end{proof}
+
+\begin{lemma}[Formal Cartier--Manin trace identity]
+  \label{lem:cartier-trace}
+  Let $q = p^r$, let $R$ be any commutative $\F_q$-algebra, and let $\mathcal{P}(Y) \in R[Y]$ be a polynomial of degree $\mathcal{N} \ge 0$. Define the $R$-linear operator $\widetilde{T}_{\mathcal{P}} : R[Y] \to R[Y]$ by $\widetilde{T}_{\mathcal{P}}(h) := \Lambda_q^{(Y)}(\mathcal{P} \cdot h)$, and set $V_L := R[Y]_{< L}$ for any integer $L \ge \mathcal{N}/(q - 1)$. Then $V_L$ is $\widetilde{T}_{\mathcal{P}}$-invariant, and in $R[z]$ we have
+  \[
+    \det\!\bigl(I - z\,\widetilde{T}_{\mathcal{P}}\big|_{V_L}\bigr)
+    = \sum_{m=0}^{L} \left(\sum_{\substack{G \in \F_q[Y] \\ G \text{ monic},\; \deg G = m}} \Res_Y(G, \mathcal{P})\right) z^m.
+  \]
+\end{lemma}
+
+\begin{proof}
+For $\deg h \le L - 1$, we have $\deg(\mathcal{P} h) \le \mathcal{N} + L - 1$, so
+\[
+  \deg \widetilde{T}_{\mathcal{P}}(h)
+  \le \left\lfloor \frac{\mathcal{N} + L - 1 - (q - 1)}{q} \right\rfloor
+  = \left\lfloor \frac{\mathcal{N} + L - q}{q} \right\rfloor
+  \le L - 1
+\]
+whenever $L \ge \mathcal{N}/(q - 1)$, showing $\widetilde{T}_{\mathcal{P}}(V_L) \subset V_L$.
+
+Fix $m \in \{1, \dots, L\}$ (the $m = 0$ coefficient is $1$ on both sides). Under the $R$-module isomorphism $\bigwedge^m V_L \xrightarrow{\sim} \Delta(Y_1, \dots, Y_m) \cdot W_{m, L}$ sending $Y^{j_1} \wedge \dots \wedge Y^{j_m} \mapsto \det(Y_a^{j_b})$, the space $W_{m, L} \subset R[e_1, \dots, e_m]$ consists of all symmetric polynomials of individual $Y_a$-degree at most $L - m$, which is precisely the space of polynomials in $R[e_1, \dots, e_m]$ of total degree at most $L - m$ (since $\deg_{Y_m}(e_1^{k_1}\cdots e_m^{k_m}) = k_1 + \dots + k_m$). Under this isomorphism, $\bigwedge^m \widetilde{T}_{\mathcal{P}}$ acts on $\Delta \cdot S$ by
+\[
+  \Delta \cdot S \;\longmapsto\; \Lambda_q^{(Y)}\!\Bigl(\mathcal{P}(Y_1)\cdots \mathcal{P}(Y_m)\, \Delta \cdot S\Bigr).
+\]
+Setting $G_e(Y) := \prod_{a=1}^m (Y - Y_a) = Y^m - e_1 Y^{m-1} + \dots + (-1)^m e_m$, we have $\mathcal{P}(Y_1)\cdots \mathcal{P}(Y_m) = \Res_Y(G_e(Y), \mathcal{P}(Y)) =: F(e_1, \dots, e_m)$. By Lemma~\ref{lem:anderson-comm}, $\bigwedge^m \widetilde{T}_{\mathcal{P}}$ on $\bigwedge^m V_L$ is conjugate (via multiplication by $\Delta$) to the operator
+\[
+  \Theta_m : W_{m, L} \longrightarrow W_{m, L},
+  \qquad S(e) \longmapsto \Lambda_q^{(e)}\!\bigl(F(e)\, S(e)\bigr).
+\]
+In the monomial basis $\{e_1^{k_1}\cdots e_m^{k_m} : \sum_{j=1}^m k_j \le L - m\}$ of $W_{m, L}$, the $(k, k)$ diagonal entry of $\Theta_m$ is $[e_1^{(q-1)(k_1+1)}\cdots e_m^{(q-1)(k_m+1)}]\, F(e)$. Because $F(e) = \prod_{a=1}^m \mathcal{P}(Y_a)$ has total degree $\mathcal{N}$ in $(e_1, \dots, e_m)$ (matching its individual $Y_a$-degree $\mathcal{N}$), every monomial $e_1^{(q-1)(k_1+1)}\cdots e_m^{(q-1)(k_m+1)}$ occurring in $F(e)$ automatically satisfies
+\[
+  (q - 1)\sum_{j=1}^m (k_j + 1) \le \mathcal{N}
+  \implies \sum_{j=1}^m k_j \le \frac{\mathcal{N}}{q - 1} - m \le L - m.
+\]
+Using the finite-field identity $\sum_{x \in \F_q} x^a = -1$ if $a > 0$ and $(q - 1) \mid a$ (and $0$ otherwise), we obtain
+\begin{align*}
+  \Tr\!\left(\bigwedge^m \widetilde{T}_{\mathcal{P}} \;\middle|\; \bigwedge^m V_L\right)
+  = \Tr(\Theta_m)
+  &= \sum_{k_1, \dots, k_m \ge 0}
+     \bigl[e_1^{(q-1)(k_1+1)} \cdots e_m^{(q-1)(k_m+1)}\bigr]\, F(e) \\
+  &= (-1)^m \sum_{(e_1, \dots, e_m) \in \F_q^m} F(e).
+\end{align*}
+As $(e_1, \dots, e_m)$ runs over $\F_q^m$, $G_e(Y)$ runs bijectively over all monic polynomials of degree $m$ in $\F_q[Y]$. Substituting into $\det(I - z\,\widetilde{T}_{\mathcal{P}}|_{V_L}) = \sum_{m=0}^L (-1)^m \Tr(\bigwedge^m \widetilde{T}_{\mathcal{P}})\, z^m$ cancels $(-1)^m$ and completes the proof.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:norm-res}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:norm-res}]
+Since $Q \in \im(d/dY)$ is monic of degree $M < p d$, we cannot have $M = p d - 1 \equiv p - 1 \pmod{p}$, so $M \le p d - 2$.
+
+Expand the double product over all $r$-tuples of subsets $(S_0, \dots, S_{r-1})$ of $\{1, \dots, M\}$, choosing $b_i^{p^j}$ for $i \in S_j$ and $G(y_i)^{p^j}$ for $i \notin S_j$:
+\[
+  \sum_{\deg G < d} \prod_{j=0}^{r-1} \prod_{i=1}^M \bigl(b_i^{p^j} + G(y_i)^{p^j}\bigr)
+  = \sum_{S_0, \dots, S_{r-1} \subset \{1, \dots, M\}}
+    \left(\prod_{j=0}^{r-1} \prod_{i \in S_j} b_i^{p^j}\right)
+    \Phi_{d, q}\bigl(\mathcal{P}_{S_0, \dots, S_{r-1}}\bigr),
+\]
+where for each $j \in \{0, \dots, r - 1\}$ we set $Q_{S_j}(Y) := \prod_{i \notin S_j} (Y - y_i)$ of degree $N_j := M - |S_j|$ (monic in $\overline{\F}_p[Y]$), $\mathcal{P} := \mathcal{P}_{S_0, \dots, S_{r-1}}(Y) := \prod_{j=0}^{r-1} Q_{S_j}(Y)^{p^j}$ of degree $\mathcal{N} := \sum_{j=0}^{r-1} N_j p^j$, and
+\[
+  \Phi_{d, q}(\mathcal{P})
+  := \sum_{\substack{G \in \F_q[Y] \\ \deg G < d}}
+     \prod_{j=0}^{r-1} \prod_{i \notin S_j} G(y_i)^{p^j}
+   = \sum_{\substack{G \in \F_q[Y] \\ \deg G < d}} \Res_Y(\mathcal{P}, G).
+\]
+Here the second equality uses $\prod_{i \notin S_j} G(y_i) = \Res_Y(Q_{S_j}, G)$ (as $Q_{S_j}$ is monic) and multiplicativity of the resultant in its first argument. We prove that $\Phi_{d, q}(\mathcal{P}) = 0$ identically for every $r$-tuple $(S_0, \dots, S_{r-1})$.
+
+\smallskip
+\noindent\emph{Case 1: $(q - 1) \nmid \mathcal{N}$.}
+Scaling $G \mapsto c G$ ($c \in \F_q^\times$) multiplies $\Res_Y(\mathcal{P}, G)$ by $c^{\mathcal{N}}$, and $\sum_{c \in \F_q^\times} c^{\mathcal{N}} = 0$ in $\F_q$. Hence $\Phi_{d, q}(\mathcal{P}) = 0$.
+
+\smallskip
+\noindent\emph{Case 2: $\mathcal{N} < (q - 1) d$.}
+Writing $G(Y) = \sum_{t=0}^{d-1} u_t Y^t$, the polynomial $u \mapsto \Res_Y(\mathcal{P}, G)$ has total degree $\mathcal{N} < (q - 1) d$ in $(u_0, \dots, u_{d-1})$, so no monomial has all $d$ exponents positive multiples of $q - 1$. Summing over $u \in \F_q^d$ gives $\Phi_{d, q}(\mathcal{P}) = 0$. (In particular, if $d = 1$, then $M \le p - 2$ forces $\mathcal{N} \le (p - 2)\frac{q - 1}{p - 1} < q - 1$, settling $d = 1$ completely.)
+
+\smallskip
+\noindent\emph{Case 3: $d \ge 2$ and $\mathcal{N} = (q - 1) L_0$ for an integer $L_0 \ge d \ge 2$.}
+Since $\mathcal{N} \ge 1$, we have $\Res_Y(\mathcal{P}, 0) = 0$. Moreover, since $(q - 1) \mid \mathcal{N}$, either $p = 2$ or $2 \mid (q - 1) \mid \mathcal{N}$, so $(-1)^{m \mathcal{N}} = +1$ in $\F_p$ and hence $\Res_Y(\mathcal{P}, \widetilde{G}) = \Res_Y(\widetilde{G}, \mathcal{P})$ for every monic $\widetilde{G} \in \F_q[Y]$ of degree $m$. Writing every non-zero $G \in \F_q[Y]_{< d}$ uniquely as $G = c\,\widetilde{G}$ with $c \in \F_q^\times$ and $\widetilde{G}$ monic of degree $m \in \{0, \dots, d - 1\}$, and using $\sum_{c \in \F_q^\times} c^{\mathcal{N}} = q - 1 \equiv -1 \pmod{p}$ together with Lemma~\ref{lem:cartier-trace} (over $R = \overline{\F}_p$ with $L = L_0 = \mathcal{N}/(q - 1)$), we find
+\begin{equation}
+  \label{eq:phi-det}
+  \Phi_{d, q}(\mathcal{P})
+  = -\sum_{m=0}^{d-1} \sum_{\substack{\widetilde{G} \in \F_q[Y] \\ \widetilde{G} \text{ monic},\; \deg \widetilde{G} = m}} \Res_Y(\widetilde{G}, \mathcal{P})
+  = -\bigl[z^{d-1}\bigr]\,\frac{\det\bigl(I - z\,\widetilde{T}_{\mathcal{P}}|_{V_{L_0}}\bigr)}{1 - z}.
+\end{equation}
+
+We now factor $\widetilde{T}_{\mathcal{P}} = \Lambda_q^{(Y)} \circ M_{\mathcal{P}}$ into $r$ single-prime Cartier steps. For each $j \in \{0, \dots, r - 1\}$, define $T_j : \overline{\F}_p[Y] \to \overline{\F}_p[Y]$ by
+\[
+  T_j(h) := \Lambda_p^{(Y)}\!\bigl(Q_{S_j}^{(p^j)}(Y)\, h(Y)\bigr),
+\]
+where $Q_{S_j}^{(p^j)}(Y) = \sum_{t=0}^{N_j} c_t^{(j)} Y^t$ raises each coefficient of $Q_{S_j}$ to the $p^j$-th power. Because $A^{(p)}(Y)\,\Lambda_p^{(Y)}(B(Y)) = \Lambda_p^{(Y)}(A(Y)^p B(Y))$ and $(\Lambda_p^{(Y)})^r = \Lambda_q^{(Y)}$, induction on $r$ yields the exact operator factorization
+\[
+  \widetilde{T}_{\mathcal{P}} = T_{r-1} \circ \dots \circ T_1 \circ T_0.
+\]
+
+Define $L_{j+1} := (N_j + L_j)/p$ recursively for $j = 0, \dots, r - 1$. By induction on $j \in \{0, \dots, r\}$, we verify that $L_j \in \Z_{\ge 1}$ and $p^j L_j + \sum_{t=j}^{r-1} p^t N_t = p^r L_0$: the base case $j = 0$ is $L_0 + \mathcal{N} = p^r L_0$; at step $j < r$, dividing by $p^j$ yields $L_j + N_j + \sum_{t=j+1}^{r-1} p^{t-j} N_t = p^{r-j} L_0$, so $p \mid (L_j + N_j)$ and $L_j + N_j \ge 1$ give $L_{j+1} \in \Z_{\ge 1}$; and at $j = r$, we obtain $p^r L_r = p^r L_0$, i.e., $L_r = L_0$.
+
+For each $j \in \{0, \dots, r - 1\}$ and each basis monomial $Y^{c-1} \in V_{L_j}$ ($1 \le c \le L_j$),
+\[
+  T_j(Y^{c-1}) = \sum_{i \ge 1} c_{p i - c}^{(j)}\, Y^{i-1}.
+\]
+When $i > L_{j+1}$, we have $p i - c \ge p(L_{j+1} + 1) - L_j = N_j + p > N_j$, so $c_{p i - c}^{(j)} = 0$ and thus $T_j(V_{L_j}) \subset V_{L_{j+1}}$. When $i = L_{j+1}$, we have $p L_{j+1} - c = N_j + (L_j - c)$, which exceeds $N_j$ for $1 \le c \le L_j - 1$ and equals $N_j$ (with monic leading coefficient $c_{N_j}^{(j)} = 1$) at $c = L_j$. Hence, in the monomial bases of $V_{L_j}$ and $V_{L_{j+1}}$, every $T_j$ has the exact block upper-triangular form
+\[
+  T_j = \begin{pmatrix} A_j & * \\ 0 & 1 \end{pmatrix},
+  \qquad
+  A_j := \bigl(c_{p i - c}^{(j)}\bigr)_{\substack{1 \le i \le L_{j+1} - 1 \\ 1 \le c \le L_j - 1}}.
+\]
+Composing for $j = 0, \dots, r - 1$ gives
+\[
+  \widetilde{T}_{\mathcal{P}}\big|_{V_{L_0}}
+  = \begin{pmatrix} A_{r-1} \cdots A_1 A_0 & * \\ 0 & 1 \end{pmatrix},
+\]
+so the factor $(1 - z)$ cancels in \eqref{eq:phi-det}, leaving
+\begin{equation}
+  \label{eq:phi-minor}
+  \Phi_{d, q}(\mathcal{P})
+  = -\bigl[z^{d-1}\bigr]\,\det\!\bigl(I - z\, A_{r-1}\cdots A_1 A_0\bigr).
+\end{equation}
+
+Finally, we bound $\rk(A_{r-1}\cdots A_0)$. Since $\sum_{j=0}^{r-1}(L_j - L_{j+1}) = L_0 - L_r = 0$, there exists an index $j^* \in \{0, \dots, r - 1\}$ such that $L_{j^*} \le L_{j^*+1}$. Set $s_{j^*} := |S_{j^*}| = M - N_{j^*} \ge 0$.
+
+\smallskip
+\noindent\emph{Subcase (i): $s_{j^*} \ge L_{j^*} - 1$.}
+Then $p L_{j^*+1} = N_{j^*} + L_{j^*} = M - s_{j^*} + L_{j^*} \le M + 1 \le (p d - 2) + 1 = p d - 1$. Since $L_{j^*+1} \in \Z$, this forces $L_{j^*+1} \le d - 1$, so $A_{j^*}$ has $L_{j^*+1} - 1 \le d - 2$ rows, giving $\rk(A_{j^*}) \le d - 2$.
+
+\smallskip
+\noindent\emph{Subcase (ii): $s_{j^*} \le L_{j^*} - 2$.}
+Then $L_{j^*} \ge 2$. Write $Q^{(p^{j^*})}(Y) = R_{j^*}(Y)\, Q_{S_{j^*}}^{(p^{j^*})}(Y)$, where $R_{j^*}(Y) = \sum_{w=0}^{s_{j^*}} r_w Y^w \in \overline{\F}_p[Y]$ is monic of degree $s_{j^*}$ (so $r_{s_{j^*}} = 1$). Equating the $Y^m$-coefficients yields
+\[
+  \sum_{w=0}^{s_{j^*}} r_w\, c_{m - w}^{(j^*)} = q_m^{p^{j^*}}
+  \qquad \text{for all } m \in \Z
+\]
+(with $c_t^{(j^*)} = 0$ outside $[0, N_{j^*}]$ and $q_m = 0$ outside $[0, M]$). Because $Q \in \im(d/dY)$, we have $q_m^{p^{j^*}} = 0$ for every integer $m \equiv p - 1 \pmod{p}$. For each integer $a \ge 0$ satisfying $p a + 1 + s_{j^*} \le L_{j^*} - 1$ and every row index $i \in \{1, \dots, L_{j^*+1} - 1\}$, setting $m := p(i - a) - 1 \equiv p - 1 \pmod{p}$ gives $m - w = p i - (p a + 1 + w)$, and hence the exact column relation on $A_{j^*}$:
+\begin{equation}
+  \label{eq:col-rel}
+  \sum_{w=0}^{s_{j^*}} r_w\, \operatorname{col}_{p a + 1 + w}(A_{j^*}) = \mathbf{0}
+  \qquad (r_{s_{j^*}} = 1).
+\end{equation}
+As $a$ ranges from $0$ to $K_{j^*} - 1$, where
+\[
+  K_{j^*}
+  := \left\lfloor \frac{L_{j^*} - 2 - s_{j^*}}{p} \right\rfloor + 1
+  = \left\lfloor \frac{L_{j^*} + N_{j^*} - M - 2}{p} \right\rfloor + 1
+  = \left\lfloor \frac{p L_{j^*+1} - M - 2}{p} \right\rfloor + 1,
+\]
+the highest participating column index $p a + 1 + s_{j^*}$ (carrying leading coefficient $r_{s_{j^*}} = 1$) increases strictly with $a$. Therefore these $K_{j^*}$ column relations are linearly independent. Using $M \le p d - 2$, we obtain $p L_{j^*+1} - M - 2 \ge p(L_{j^*+1} - d)$ and hence $K_{j^*} \ge L_{j^*+1} - d + 1$. Consequently,
+\[
+  \rk(A_{j^*})
+  \le (L_{j^*} - 1) - K_{j^*}
+  \le (L_{j^*} - 1) - (L_{j^*+1} - d + 1)
+  = d - 2 + (L_{j^*} - L_{j^*+1})
+  \le d - 2.
+\]
+
+In both subcases, $\rk(A_{r-1}\cdots A_1 A_0) \le \rk(A_{j^*}) \le d - 2 < d - 1$. Thus every $(d - 1) \times (d - 1)$ minor of $A_{r-1}\cdots A_1 A_0$ vanishes, so \eqref{eq:phi-minor} gives $\Phi_{d, q}(\mathcal{P}) = 0$.
+\end{proof}
+
+\subsection{Proof of Corollary~\ref{cor:disc-mobius}}
+
+\begin{proof}[Proof of Corollary~\ref{cor:disc-mobius}]
+\textup{(1)} If $H \equiv 0$ (which covers Class~0 where $f_0' \equiv 0$), the resultant vanishes identically. Otherwise write $H(T) = c_H \prod_{i=1}^M (T - \alpha_i) \in \im(d/dT)$ with $c_H \in \F_q^\times$ and $M < p d$. Because $H$ has zero $T^{p k + p - 1}$ coefficients, we may decompose $H(T) = \sum_{s=0}^{p-2} T^s H_s(T^p)$ with $H_s \in \F_q[Y]$. Raising to the $p$-th power in characteristic~$p$ yields
+\[
+  c_H^p \prod_{i=1}^M (T^p - \alpha_i^p)
+  = H(T)^p
+  = \sum_{s=0}^{p-2} T^{p s}\, H_s^{(p)}(T^{p^2}).
+\]
+Setting $Y := T^p$, the monic polynomial
+\[
+  Q(Y) := \prod_{i=1}^M (Y - \alpha_i^p)
+  = c_H^{-p} \sum_{s=0}^{p-2} Y^s H_s^{(p)}(Y^p) \in \F_q[Y]
+\]
+has degree $M < p d$ and zero $Y^{p k + p - 1}$ coefficients, i.e., $Q \in \im(d/dY)$.
+
+Write $g(T) = \sum_{j=0}^{d-1} v_j T^j \in \F_q[T]_{< d}$, so $g(T)^p = \sum_{j=0}^{d-1} v_j^p T^{p j} = G(T^p)$ where $G(Y) := \sum_{j=0}^{d-1} u_j Y^j$ with $u_j = v_j^p$. Since $v \mapsto v^p$ is a bijection on $\F_q$, $G$ runs bijectively over $\F_q[Y]_{< d}$ as $g$ runs over $\F_q[T]_{< d}$. Because $p(d - 1) = p(\lceil n/p \rceil - 1) \le n - 1 < n$, every $f = f_0 + g^p$ is monic of exact degree $n$, so
+\[
+  \Res_T(f_0 + g^p, H)
+  = (-1)^{n M} c_H^n \prod_{i=1}^M \bigl(f_0(\alpha_i) + G(\alpha_i^p)\bigr)
+\]
+(and if $H$ is monic, $\Res_T(H, f_0 + g^p) = \prod_{i=1}^M (f_0(\alpha_i) + G(\alpha_i^p))$ regardless of whether $\deg(f_0 + g^p)$ is constant). Taking field norms $N_{\F_q/\F_p}$, factoring out the constant $N_{\F_q/\F_p}((-1)^{n M} c_H^n) \in \F_p^\times$, and applying Theorem~\ref{thm:norm-res} with $y_i = \alpha_i^p$ and $b_i = f_0(\alpha_i)$ gives
+\[
+  \sum_{\deg g < d} N_{\F_q/\F_p}\!\bigl(\Res_T(f_0 + g^p, H)\bigr) = 0 \qquad \text{in } \F_p.
+\]
+Taking $H = f_0'$, which lies in $\im(d/dT)$ and satisfies $\deg f_0' \le n - 1 < p\lceil n/p \rceil = p d$, and using $\disc(f) = (-1)^{n(n-1)/2} \Res_T(f, f')$ establishes Part~(1).
+
+\smallskip
+\noindent\textup{(2)} When $p = 3$ and $q = 3^r$, the quadratic character $\chi_2 : \F_{3^r} \to \{0, \pm 1\}$ satisfies
+\[
+  \chi_2(x) \equiv x^{(3^r - 1)/2} = x^{1 + 3 + \dots + 3^{r-1}} = N_{\F_{3^r}/\F_3}(x) \pmod{3}
+\]
+for every $x \in \F_{3^r}$ (including $x = 0$). By Pellet's formula \eqref{eq:pellet} \cite{Pellet1878,Swan1962} and Part~(1),
+\[
+  S(f_0)
+  = (-1)^n \sum_{\deg g < d} \chi_2\bigl(\disc(f_0 + g^3)\bigr)
+  \equiv (-1)^n \sum_{\deg g < d} N_{\F_{3^r}/\F_3}\!\bigl(\disc(f_0 + g^3)\bigr)
+  \equiv 0 \pmod{3}. \qedhere
+\]
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:boundaries}, Parts~(1)--(3)}
+
+(Part~(4) of Theorem~\ref{thm:boundaries} is proved directly in Section~\ref{sec:cohomology} immediately following the diagonal-block conjugacy in Theorem~\ref{thm:3adic}(2).)
+
+\begin{proof}[Proof of Theorem~\ref{thm:boundaries}, Parts~(1)--(3)]
+\textup{(1)} For an odd prime $p \ge 5$ and $q = p^r$, we have $(q - 1)/2 = \frac{p - 1}{2}(1 + p + \dots + p^{r-1})$, so $\chi_2(x) \equiv N_{\F_q/\F_p}(x)^e \pmod{p}$ with $e = (p - 1)/2 \ge 2$. In the resultant expansion, each factor $b_i + G(y_i)$ is raised to the $e$-th power, replacing $Q(Y)$ by $Q(Y)^e$. Already at $n = 6, p = 5, d = 2, M = 5$, $\deg(Q^2) = 10 = 5 d$ breaks the degree bound $M < p d$; and even for $M$ small, $(Y^3 + Y)^2 = Y^6 + 2 Y^4 + Y^2$ over $\F_5[Y]$ acquires a non-zero $Y^4$ coefficient, leaving $\im(d/dY)$.
+
+\smallskip
+\noindent\textup{(2)} Over $\F_9[T]$ ($q = 9, p = 3$), for $n \in \{2, 3\}$ we have $d = 1$ and $M = \deg f_0' \le 1$, so $\disc(f_0 + g^3)$ is affine-linear in $u_0 \in \F_9$; summing $\chi_2$ over $\F_9$ yields $S(f_0) = 0$ when $\deg f_0' = 1$ or $f_0' = 0$, and $S(f_0) = \pm 9$ when $f_0' = c \in \F_9^\times$ is constant, so $9 \mid S(f_0)$ in every case. At $n = 4$ ($d = 2$), every coset has $M = \deg f_0' = 3$. If $f_0'$ is squarefree and the three hyperplanes $H_1, H_2, H_3 \subset \A^2$ are not concurrent, Theorem~\ref{thm:betti-conspiracy}(2) (proved independently in Section~\ref{sec:cohomology}) gives $\dim H_c^2(U_{\overline{\F}_9}, \mathcal{L}_{\chi_2}) = \binom{3-1}{2} = 1$, pure of weight $2$; the single Frobenius eigenvalue $\alpha \in \Z$ has $|\alpha| = 9$, forcing $S(f_0) = \alpha = \pm 9$. Otherwise $S(f_0) = 0$ identically: if $f_0'$ is non-squarefree, then over the perfect field $\F_9$ the cubic $f_0'$ splits as $(T - \alpha)^3$ or $(T - \alpha)^2(T - \beta)$ with distinct $\alpha, \beta \in \F_9$, giving $D(u) = \pm \ell_1(u)^3$ or $D(u) = \pm \ell_1(u)^2 \ell_2(u)$ with linearly independent affine forms $\ell_1, \ell_2$ over $\F_9$ (since $\alpha^3 \neq \beta^3$), and summing $\chi_2$ over $\F_9^2$ yields $0$ in both cases; if $f_0'$ is squarefree and $H_1, H_2, H_3$ are concurrent, Theorem~\ref{thm:betti-conspiracy}(1) implies $H_1 \cap H_2 \cap H_3 = \{u^*\}$ is a unique point, necessarily Galois-invariant and hence in $\F_9^2$, so $D(u^* + v)$ is a homogeneous cubic in $v \in \F_9^2$ and scaling $v \mapsto \lambda v$ by any non-square $\lambda \in \F_9^\times$ gives $S(f_0) = \chi_2(\lambda)^3 S(f_0) = -S(f_0)$, forcing $S(f_0) = 0$. At $n = 5$ ($d = 2, M_{\max} = 4$), $4 M_{\max} = 16 = 8 d$ reaches the critical degree, and Section~\ref{sec:comp} exhibits $324$ out of $729$ cosets with $9 \nmid S(f_0)$.
+
+\smallskip
+\noindent\textup{(3)} Write $h(T) = h_0(Y) + T h_1(Y) + T^2 h_2(Y)$ with $Y = T^3$ and $h_0, h_1, h_2 \in \F_q[Y]$. Squaring in characteristic~$3$ ($2 \equiv -1$) gives
+\[
+  h(T)^2 = \bigl(h_0^2 - Y h_1 h_2\bigr)
+         + T\bigl(-h_0 h_1 + Y h_2^2\bigr)
+         + T^2\bigl(h_1^2 - h_0 h_2\bigr).
+\]
+Hence $h^2 \in \im(d/dT)$ if and only if $h_1(Y)^2 = h_0(Y) h_2(Y)$ in $\F_q[Y]$. Since $\F_q$ is perfect ($q = 3^r$), every polynomial in $\F_q[T^3]$ is a cube in $\F_q[T]$.
+\begin{itemize}
+  \item If $h_0 = 0$ (so $h_1 = 0$ and $h_2 \neq 0$), then $h(T) = T^2 h_2(T^3) = T^2 \tilde{h}_2(T)^3$, so $\deg h \ge 2$ and $\deg(h_{\rad}) \le 1 + (\deg h - 2)/3 = (\deg h + 1)/3 \le \frac{1}{2}\deg h$.
+  \item If $h_2 = 0$ (so $h_1 = 0$), then $h(T) = h_0(T^3) = \tilde{h}_0(T)^3$, so $\deg(h_{\rad}) \le \frac{1}{3}\deg h \le \frac{1}{2}\deg h$.
+  \item If $h_0 h_2 \neq 0$, let $g := \gcd(h_0, h_1, h_2) \in \F_q[Y]$ and write $h_i = g\,\tilde{h}_i$. Then $\tilde{h}_1^2 = \tilde{h}_0 \tilde{h}_2$ with $\gcd(\tilde{h}_0, \tilde{h}_2) = 1$ in the UFD $\F_q[Y]$, so $\tilde{h}_0 = c A^2$, $\tilde{h}_2 = c^{-1} B^2$, and $\tilde{h}_1 = \pm A B$ for some $c \in \F_q^\times$ and $A, B \in \F_q[Y]$. Direct expansion in characteristic~$3$ confirms
+  \[
+    c\bigl(A \mp c^{-1} T B\bigr)^2
+    = c\bigl(A^2 \mp 2 c^{-1} T A B + c^{-2} T^2 B^2\bigr)
+    = c A^2 \pm T A B + c^{-1} T^2 B^2
+    = \tilde{h}_0 + T \tilde{h}_1 + T^2 \tilde{h}_2.
+  \]
+  Writing $g(T^3) = \tilde{g}(T)^3$ gives $h(T) = c\,\tilde{g}(T)^3 (A(T^3) \mp c^{-1} T B(T^3))^2$. Since $h_{\rad}$ divides $\tilde{g}(T)(A(T^3) \mp c^{-1} T B(T^3))$, we obtain
+  \[
+    \deg(h_{\rad}) \le \deg(\tilde{g}) + \deg(A(T^3) \mp c^{-1} T B(T^3))
+    \le \frac{3}{2}\deg(\tilde{g}) + \deg(A(T^3) \mp c^{-1} T B(T^3))
+    = \frac{1}{2}\deg h.
+  \]
+\end{itemize}
+In all three cases, $2\deg h = M \le 3 d - 2$ implies $\deg(h_{\rad}) \le \lfloor (3 d - 2)/4 \rfloor$.
+
+Finally, on a Class-1 coset ($f_0' = c_0 h^2$), Pellet's formula \eqref{eq:pellet} reduces to
+\[
+  \mu(f_0 + g^3) = \varepsilon(n, f_0')\,\chi_2\!\bigl(\Res_T(f_0 + g^3, h)^2\bigr)
+  = \varepsilon(n, f_0')\,\mathbf{1}_{\gcd(f_0 + g^3,\, h_{\rad}) = 1}
+\]
+for a fixed sign $\varepsilon(n, f_0') \in \{\pm 1\}$. Writing $g(T)^3 = G(T^3)$ with $G \in \F_q[Y]_{< d}$, the condition $\gcd(f_0(T) + G(T^3), h_{\rad}(T)) = 1$ depends only on the image of $G$ under the $\F_q$-linear evaluation map
+\[
+  \varphi : \F_q[Y]_{< d} \longrightarrow \F_q[T]/(h_{\rad}),
+  \qquad G(Y) \longmapsto G(T^3) \bmod h_{\rad}(T).
+\]
+Its kernel has $\F_q$-dimension
+\[
+  \dim_{\F_q}(\ker \varphi)
+  \ge d - \deg(h_{\rad})
+  \ge d - \left\lfloor \frac{3 d - 2}{4} \right\rfloor
+  = \left\lceil \frac{d + 2}{4} \right\rceil.
+\]
+Every fiber of $\varphi$ is a translate of $\ker \varphi$ of cardinality $q^{\dim_{\F_q}(\ker \varphi)}$, so $q^{\lceil (d + 2)/4 \rceil}$ divides $|S(f_0)|$.
+\end{proof}
+
+\section{Cohomology, $3$-adic Frobenius Slopes, and the Small-$q$ Obstruction}
+\label{sec:cohomology}
+
+\subsection{Proof of Theorem~\ref{thm:betti-conspiracy} and the 3-class coset taxonomy}
+
+Before proving Theorem~\ref{thm:betti-conspiracy}, we record the basic structure of the 3-class coset taxonomy over any odd $\F_q[T]$ ($q = p^r$). Whenever $f_0' = c \tilde{f}_0' \neq 0$ ($c \in \F_q^\times$, $\tilde{f}_0'$ monic of degree $M \le M_{\max}(n)$), Pellet's formula \eqref{eq:pellet} writes
+\[
+  \mu(f_0 + g^p) = \varepsilon(n, f_0') \left(\frac{f_0 + g^p}{\tilde{f}_0'}\right),
+  \qquad
+  \varepsilon(n, f_0') := (-1)^n \chi_2\!\bigl((-1)^{n(n-1)/2 + n M} c^n\bigr) \in \{\pm 1\},
+\]
+where $\bigl(\frac{\cdot}{\tilde{f}_0'}\bigr)$ is the quadratic Jacobi symbol in $\F_q[T]$.
+\begin{itemize}
+  \item \emph{Class~0 ($f_0' = 0$):} occurs if and only if $p \mid n$ (exactly one coset); every element is a $p$-th power, so $\mu(f) = 0$ and $S(f_0) = 0$.
+  \item \emph{Class~1 ($\tilde{f}_0' = h^2$):} $\bigl(\frac{f}{h^2}\bigr) = \mathbf{1}_{\gcd(f, h) = 1}$ is principal, so all squarefree coset members carry the same sign $\varepsilon(n, f_0')$ and exhibit zero cancellation: $|S(f_0)| = \sum_g |\mu(f_0 + g^p)|$. Note the sharp parity diagnostic: whenever $p \nmid n$ and $n$ is \emph{even}, $M = n - 1$ is odd, so $\tilde{f}_0'$ can never be a square and zero Class-1 cosets exist.
+  \item \emph{Class~2 ($\tilde{f}_0'$ not a square):} $\bigl(\frac{f}{\tilde{f}_0'}\bigr)$ is non-principal; random-sign square-root cancellation against the unconditional squarefree density $1 - 1/q$ predicts $\RMS_{\mathrm{Class\,2}}|S(f_0)| \approx \sqrt{(1 - 1/q) q^{d(n)}}$.
+\end{itemize}
+
+\begin{proof}[Proof of Theorem~\ref{thm:betti-conspiracy}]
+\textup{(1)} Parameterize $\mathcal{C}_{f_0} \cong \A^d_{\F_q}$ by $g(T)^p = \sum_{j=0}^{d-1} u_j T^{p j}$ ($u = (u_0, \dots, u_{d-1}) \in \F_q^d$). Since $f_0'$ is squarefree of degree $M \ge d$ with distinct roots $\alpha_1, \dots, \alpha_M \in \overline{\F}_p$, we have $\disc(f_0 + g^p) = \pm c^n \prod_{i=1}^M (f_0(\alpha_i) + \sum_{j=0}^{d-1} u_j \alpha_i^{p j})$. For any $d$ distinct indices $i_1, \dots, i_d \in \{1, \dots, M\}$, the matrix of linear parts of the hyperplanes $H_{i_1}, \dots, H_{i_d}$ is the Frobenius--Vandermonde matrix
+\[
+  V = \bigl((\alpha_{i_r}^p)^j\bigr)_{1 \le r \le d,\; 0 \le j \le d-1},
+  \qquad
+  \det V = \prod_{1 \le r < s \le d} \bigl(\alpha_{i_s}^p - \alpha_{i_r}^p\bigr).
+\]
+Because the Frobenius endomorphism $x \mapsto x^p$ is injective on $\overline{\F}_p$, distinctness of $\alpha_{i_1}, \dots, \alpha_{i_d}$ implies $\det V \neq 0$ unconditionally.
+
+\smallskip
+\noindent\textup{(2)} Assume now that $\mathcal{C}_{f_0}$ is generic (no $d + 1$ of $H_1, \dots, H_M$ concurrent in $\A^d$). By Part~(1), every $k$-subset ($0 \le k \le d$) of $\{H_1, \dots, H_M\}$ intersects in an affine subspace isomorphic to $\A^{d-k}$, while all intersections of $d + 1$ or more hyperplanes are empty. Since $\chi_c(\A^{d-k}, \Q_\ell) = 1$, inclusion--exclusion gives the Orlik--Solomon Euler characteristic \cite{OrlikSolomon1980}
+\[
+  \chi_c(U_{\overline{\F}_q}, \Q_\ell)
+  = \sum_{k=0}^d (-1)^k \binom{M}{k}
+  = (-1)^d \binom{M - 1}{d}.
+\]
+Because $\mathcal{L}_{\chi_2}$ is lisse of rank~$1$ and tamely ramified along the strict normal-crossings divisor $\bigcup_{i=1}^M H_i \subset \A^d$ with non-trivial monodromy $-1$ around every $H_i$, we also have $\chi_c(U_{\overline{\F}_q}, \mathcal{L}_{\chi_2}) = (-1)^d \binom{M-1}{d}$. Let $j : U \hookrightarrow \PP^d$ be the open immersion and $H_\infty := \PP^d \setminus \A^d$.
+\begin{itemize}
+  \item \emph{Case $M$ odd:} The monodromy of $\mathcal{L}_{\chi_2}$ around $H_\infty$ is $(-1)^M = -1 \neq 1$, so $\mathcal{L}_{\chi_2}$ is ramified along every component of the normal-crossings divisor $\bigcup_{i=1}^M \overline{H}_i \cup H_\infty \subset \PP^d$. Hence the extension is clean: $j_!\mathcal{L}_{\chi_2} \xrightarrow{\sim} Rj_*\mathcal{L}_{\chi_2}$. Since $U$ is smooth and affine of dimension $d$, Artin vanishing gives $H^i(U_{\overline{\F}_q}, \mathcal{L}_{\chi_2}) = 0$ for $i > d$ (and likewise for $\mathcal{L}_{\chi_2}^\vee$), whence cleanliness ($H_c^i \cong H^i$) gives $H_c^i(U_{\overline{\F}_q}, \mathcal{L}_{\chi_2}) = 0$ for $i > d$, while Poincar\'e duality $H_c^i(U_{\overline{\F}_q}, \mathcal{L}_{\chi_2}) \cong H^{2d - i}(U_{\overline{\F}_q}, \mathcal{L}_{\chi_2}^\vee(d))^\vee$ gives $H_c^i(U_{\overline{\F}_q}, \mathcal{L}_{\chi_2}) = 0$ for $i < d$. Thus cohomology concentrates in degree $i = d$ with $\dim H_c^d(U_{\overline{\F}_q}, \mathcal{L}_{\chi_2}) = \binom{M-1}{d}$, pure of weight $d$ by Deligne's Weil~II \cite{Deligne1980}.
+  \item \emph{Case $M$ even:} Now the monodromy around $H_\infty$ is $(-1)^M = +1$, so $\mathcal{L}_{\chi_2}$ extends as a lisse sheaf $\widetilde{\mathcal{L}}_{\chi_2}$ to the affine complement $V := \PP^d \setminus \bigcup_{i=1}^M \overline{H}_i$ (with $M \ge d$, and if $M = d$ then $U \cong \mathbb{G}_m^d$ has $H_c^i = 0$ for all $i$, matching $\binom{d-1}{d} = 0$). On $V$ (dimension $d$) and on the smooth affine hyperplane complement $H_\infty \cap V \subset \PP^{d-1}$ (dimension $d - 1$, complement of $M$ hyperplanes in linear general position by Part~(1)), $\widetilde{\mathcal{L}}_{\chi_2}$ is cleanly ramified along every boundary component. By the same Artin vanishing + Poincar\'e duality argument, $H_c^i(V_{\overline{\F}_q}, \widetilde{\mathcal{L}}_{\chi_2})$ concentrates in degree $i = d$ (pure of weight $d$, dimension $|\chi_c(V)| = \binom{M-2}{d}$) and $H_c^i((H_\infty \cap V)_{\overline{\F}_q}, \widetilde{\mathcal{L}}_{\chi_2})$ concentrates in degree $i = d - 1$ (pure of weight $d - 1$, dimension $|\chi_c(H_\infty \cap V)| = \binom{M-2}{d-1}$). The excision sequence
+  \[
+    0 \longrightarrow H_c^{d-1}\bigl((H_\infty \cap V)_{\overline{\F}_q}, \widetilde{\mathcal{L}}_{\chi_2}\bigr)
+      \longrightarrow H_c^d\bigl(U_{\overline{\F}_q}, \mathcal{L}_{\chi_2}\bigr)
+      \longrightarrow H_c^d\bigl(V_{\overline{\F}_q}, \widetilde{\mathcal{L}}_{\chi_2}\bigr)
+      \longrightarrow 0
+  \]
+  therefore forces $H_c^i(U_{\overline{\F}_q}, \mathcal{L}_{\chi_2}) = 0$ for all $i \neq d$ and $\dim H_c^d(U_{\overline{\F}_q}, \mathcal{L}_{\chi_2}) = \binom{M-2}{d} + \binom{M-2}{d-1} = \binom{M-1}{d}$, mixed of weights $d - 1$ and $d$.
+\end{itemize}
+
+\smallskip
+\noindent\textup{(3)} By Stirling's formula, as $n \to \infty$ with $d(n) = \lceil n/p \rceil \sim n/p$ and $M_{\max}(n) = n + O(1)$,
+\[
+  B(n)^{1/d(n)} = \binom{M_{\max}(n) - 1}{d(n)}^{1/d(n)}
+  \longrightarrow \frac{1}{(1/p)(1 - 1/p)^{p - 1}}
+  = \frac{p^p}{(p - 1)^{p - 1}}.
+\]
+Comparing $B(n)\, q^{d(n)/2} < q^{d(n)}$ yields $B(n)^{1/d(n)} < q^{1/2}$, i.e., $q > (p^p/(p-1)^{p-1})^2$ (for $p = 3$, $q > (27/4)^2 = 45.5625$, so $q \ge 81$). Comparing $\sqrt{B(n)}\, q^{d(n)/2} < q^{d(n)}$ yields $B(n)^{1/d(n)} < q$, i.e., $q > p^p/(p-1)^{p-1}$ (for $p = 3$, $q > 27/4 = 6.75$, so $q \ge 9$; for $p = 5$, $q > 3125/256 \approx 12.2070$, so $q \ge 25$). For $q = p = 3$, $\sqrt{B(n)}\, 3^{d(n)/2} \asymp ((27/4)^{1/2} \cdot 3^{1/2})^{n/3} = (20.25)^{n/6} \approx 1.65096^n > 1.44225^n \approx 3^{n/3}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:3adic} and Theorem~\ref{thm:boundaries}(4)}
+
+Let $\mathcal{C}_{f_0}$ be a generic coset in $\F_3[T]$ with $M = \deg f_0' \le 3d - 2$ and $D(u) = \disc(f_0 + g^3) \in \F_3[u_0, \dots, u_{d-1}]$. First verify that $\F_3[u]_{\le L}$ is $\Psi_D$-invariant for $L := \max(0, \lceil (M - 2d)/2 \rceil)$: if $|b| := \sum_{j=0}^{d-1} b_j \le L$, then $\deg(D \cdot u^b) \le M + L$, so any monomial $u^a$ appearing in $\Lambda_3^{(u)}(D \cdot u^b)$ satisfies $3|a| + 2 d \le M + L$, whence $3|a| \le (M - 2d) + L \le 3 L$ and $|a| \le L$. Moreover, a diagonal block $|a| = |b| = k$ can be non-zero only when $3 k + 2 d - k = 2(d + k) \le M$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:3adic}]
+\textup{(1)} For every $r \ge 1$, let $S_r(f_0) := \sum_{\deg g < d} \mu(f_0 + g^3)$ summed over $g \in \F_{3^r}[T]_{< d}$. By Pellet's formula \eqref{eq:pellet}, Theorem~\ref{thm:betti-conspiracy}(2), and the Grothendieck--Lefschetz trace formula on $U$,
+\[
+  S_r(f_0) = (-1)^n \sum_{u \in U(\F_{3^r})} \chi_2\bigl(D(u)\bigr)
+  = (-1)^{n + d} \sum_{j=1}^B \alpha_j^r
+  \qquad (B := \binom{M - 1}{d}).
+\]
+Taking the logarithmic derivative of $P_{f_0}(T) = \prod_{j=1}^B (1 - \alpha_j T) \in \Z[T]$ gives
+\[
+  -T\,\frac{P_{f_0}'(T)}{P_{f_0}(T)}
+  = \sum_{r=1}^\infty \left(\sum_{j=1}^B \alpha_j^r\right) T^r
+  = (-1)^{n + d} \sum_{r=1}^\infty S_r(f_0)\, T^r
+  \equiv 0 \pmod{3},
+\]
+by Corollary~\ref{cor:disc-mobius}(2) applied to $\F_{3^r}[T]$ for every $r \ge 1$. Since $P_{f_0}(0) = 1$ is a unit in $\F_3[[T]]$, this forces $P_{f_0}'(T) \equiv 0 \pmod{3}$, so $P_{f_0}(T) \equiv R(T)^3 \pmod{3}$ for some $R(T) \in \F_3[T]$ with $R(0) = 1$.
+
+\smallskip
+\noindent\textup{(2)} Fix $k \ge 0$ and set $N_k := 2(d + k)$. For multi-indices $a, b \in \Z_{\ge 0}^d$ with $|a| = |b| = k$, the $(a, b)$ matrix entry of $\Psi_D|_{U_k \to U_k}$ is $[u^{3 a + 2\mathbf{1} - b}]\, D(u)$, where $2\mathbf{1} := (2, \dots, 2)$. Because the total degree of $u^{3 a + 2\mathbf{1} - b}$ equals $3 k + 2 d - k = N_k$, only the homogeneous degree-$N_k$ component of $D(u) = \varepsilon_0 \prod_{i=1}^M (b_i + G(y_i))$ contributes, yielding
+\[
+  \Psi_D\big|_{U_k \to U_k}
+  = \varepsilon_0 \sum_{\substack{S \subset \{1, \dots, M\} \\ |S| = M - N_k}}
+    \left(\prod_{i \in S} b_i\right)
+    \Psi_{\Res_Y(G, Q_S)}\big|_{U_k \to U_k},
+\]
+where $Q_S(Y) = \prod_{i \notin S} (Y - y_i)$ is monic of degree $N_k = 2(d + k)$ (if $N_k > M$, the sum is empty and the block vanishes trivially).
+
+Fix any such subset $S$. Factoring out $u_{d-1}$, write $G(Y) = \sum_{j=0}^{d-1} u_j Y^j = u_{d-1}\,\widetilde{G}_e(Y)$, where $\widetilde{G}_e(Y) = Y^{d-1} - e_1 Y^{d-2} + \dots + (-1)^{d-1} e_{d-1}$ with $e_{d-1-j} = (-1)^{d-1-j} u_j / u_{d-1}$ ($0 \le j \le d - 2$). Then $\Res_Y(G, Q_S) = u_{d-1}^{N_k}\, F(e_1, \dots, e_{d-1})$, where $F(e) := \Res_Y(\widetilde{G}_e, Q_S)$. Since the total $u$-degree of $u^{3 a + 2\mathbf{1} - b}$ equals $N_k$, the $u_{d-1}$-exponent is determined automatically as $N_k - \sum_{j=0}^{d-2}(3 a_j + 2 - b_j) = 3 a_{d-1} + 2 - b_{d-1}$. Comparing coefficients therefore gives
+\begin{equation}
+  \label{eq:entry-id}
+  \bigl[u^{3 a + 2\mathbf{1} - b}\bigr]\,\Res_Y(G, Q_S)
+  = \epsilon_a \epsilon_b^{-1}
+    \bigl[e_{d-1}^{3 a_0 + 2 - b_0} \cdots e_1^{3 a_{d-2} + 2 - b_{d-2}}\bigr]\, F(e_1, \dots, e_{d-1}),
+\end{equation}
+where $\epsilon_a := \prod_{j=0}^{d-2} (-1)^{(d - 1 - j) a_j}$ (using $(-1)^{3 a_j + 2 - b_j} = (-1)^{a_j - b_j}$). Because tuples $(a_0, \dots, a_{d-2}) \in \Z_{\ge 0}^{d-1}$ with $\sum_{j=0}^{d-2} a_j \le k$ biject with $|a| = k$ via $a_{d-1} = k - \sum_{j=0}^{d-2} a_j$, equation \eqref{eq:entry-id} shows that $\Psi_{\Res_Y(G, Q_S)}|_{U_k \to U_k}$ is diagonally sign-conjugate to the operator
+\[
+  \Theta_{d-1} : W_{d-1,\, d-1+k} \longrightarrow W_{d-1,\, d-1+k},
+  \qquad S(e) \longmapsto \Lambda_3^{(e)}\!\bigl(F(e)\, S(e)\bigr),
+\]
+acting on polynomials in $e_1, \dots, e_{d-1}$ of total degree at most $k$. By Lemma~\ref{lem:anderson-comm} (with $m = d - 1$ and $L = d - 1 + k$), $\Theta_{d-1}$ is conjugate via multiplication by $\Delta(Y_1, \dots, Y_{d-1})$ to $\bigwedge^{d-1} (\Lambda_3^{(Y)} \circ M_{Q_S})|_{V_{d-1+k}}$. Since $\deg Q_S = 2(d + k)$, in the notation of Theorem~\ref{thm:norm-res} (with $r = 1$, $p = 3$, and $L_0 = L_1 = d + k$) the restriction of $\Lambda_3^{(Y)} \circ M_{Q_S}$ to $V_{d-1+k} = \operatorname{span}\{1, Y, \dots, Y^{d+k-2}\}$ is precisely the $(d + k - 1) \times (d + k - 1)$ matrix $C_{d+k}(Q_S)$ of \eqref{eq:cartier-mat}! Hence $\Psi_{\Res_Y(G, Q_S)}|_{U_k \to U_k}$ is similar over $\overline{\F}_3$ to $\bigwedge^{d-1} C_{d+k}(Q_S)$. Since $M \le 3 d - 2$, the proof of Theorem~\ref{thm:norm-res} (with $r = 1$, $L_0 = L_1 = d + k$) establishes $\rk(C_{d+k}(Q_S)) \le d - 2$, whence $\bigwedge^{d-1} C_{d+k}(Q_S) = \mathbf{0}$ and therefore $\Psi_D|_{U_k \to U_k} = \mathbf{0}$ for every $k \ge 0$.
+
+\smallskip
+\noindent\textup{(3)} Consider the affine hypersurface $X : F(z, u) := z^2 - D(u) = 0$ in $\A^{d+1}_{\F_3}$. For every $r \ge 1$,
+\[
+  \#X(\F_{3^r})
+  = 3^{r d} + \sum_{u \in \F_{3^r}^d} \chi_2\bigl(D(u)\bigr)
+  = 3^{r d} + (-1)^n S_r(f_0)
+  = 3^{r d} + (-1)^d \sum_{j=1}^B \alpha_j^r.
+\]
+Hence the zeta function of $X$ satisfies
+\[
+  Z(X/\F_3; T)
+  = (1 - 3^d T)^{-1}\, P_{f_0}(T)^{(-1)^{d+1}}
+  \equiv P_{f_0}(T)^{(-1)^{d+1}} \pmod{3}.
+\]
+On $\F_3[z, u]$, consider the Katz--Dwork operator $\widetilde{\Psi} := \Lambda_3^{(z, u)} \circ M_{(z^2 - D)^2}$. Expanding $(z^2 - D)^2 = z^4 + z^2 D + D^2$ in $\F_3[z, u]$:
+\begin{itemize}
+  \item on $z^0 \cdot \F_3[u]$, $\Lambda_3^{(z)}(z^2 D) = D$ acts via the block $\Psi_D$;
+  \item on $z^1 \cdot \F_3[u]$, $\Lambda_3^{(z)}(z^5) = z$ acts via $\Lambda_3^{(u)} \circ M_1$, which strictly lowers positive $u$-degree and maps $1 \mapsto 0$, hence is nilpotent;
+  \item on $z^j \cdot \F_3[u]$ with $j \ge 2$, every term $z^{j+4}, z^{j+2}, z^j$ maps under $\Lambda_3^{(z)}$ to $z$-degree at most $\lfloor (j + 4 - 2)/3 \rfloor = \lfloor (j + 2)/3 \rfloor < j$.
+\end{itemize}
+Thus $\widetilde{\Psi}$ is block upper-triangular in $z$-degree with only $\Psi_D$ and nilpotent blocks on the diagonal, giving $\det(1 - T\,\widetilde{\Psi}) = \det(1 - T\,\Psi_D)$. By Katz's mod-$p$ zeta congruence \cite[Expos\'e~XXII]{Katz1973} (extending the $p$-adic point-counting congruences of Ax \cite{Ax1964} and Katz \cite{Katz1971}, and whose $p$-adic lift resolves the mod-$3$ cube ambiguity inherent in comparing power sums modulo~$3$ alone),
+\[
+  Z(X/\F_3; T) \equiv \det(1 - T\,\widetilde{\Psi})^{(-1)^{d+1}} \pmod{3},
+\]
+and therefore $P_{f_0}(T) \equiv \det(1 - T\,\Psi_D) \pmod{3}$.
+
+We now verify $\det(1 - T\,\Psi_D) = 1$ for every $2 \le n \le 16$:
+\begin{itemize}
+  \item \emph{Range $2 \le n \le 13$:} Every sub-diagonal block $|a| > |b|$ of $\Psi_D$ requires a monomial of degree $3|a| + 2 d - |b| \ge 2|a| + 2 d + 1 \ge 2 d + 3$. For all $d \le 4$ ($n \le 12$), $M \le 3 d - 2 < 2 d + 3$; and at $n = 13$ ($d = 5$), $M \le n - 1 = 12 < 13 = 2 d + 3$. Hence every sub-diagonal block vanishes. Combined with Part~(2) (all diagonal blocks vanish), $\Psi_D$ is strictly block upper-triangular and thus nilpotent, giving $\det(1 - T\,\Psi_D) = 1$.
+  \item \emph{Range $n \in \{14, 15, 16\}$:} Here $M \le 2 d + 3$ (attaining $M = 2 d + 3$ at $d = 5, M = 13$ for $n \in \{14, 15\}$ and at $d = 6, M = 15$ for $n = 16$), so $L \le \lceil 3/2 \rceil = 2$. For $|a| = 2$ and every $|b| \le 2$, we have $3|a| + 2 d - |b| \ge 2 d + 4 > M$, so the entire row block $|a| = 2$ vanishes identically. On $U_0 \oplus U_1 \oplus U_2$, $\Psi_D$ therefore takes the form
+  \[
+    \Psi_D = \begin{pmatrix} A & B \\ 0 & 0 \end{pmatrix},
+    \qquad
+    A = \begin{pmatrix} 0 & v^{\mathsf{T}} \\ w & 0 \end{pmatrix} \text{ on } U_0 \oplus U_1,
+  \]
+  since both diagonal blocks on $U_0$ and $U_1$ vanish by Part~(2). Consequently $\det(1 - T\,\Psi_D) = \det(1 - T A) = 1 - (v^{\mathsf{T}} w) T^2$. On the other hand, computing $\Tr(\Psi_D^2)$ directly gives
+  \[
+    2(v^{\mathsf{T}} w)
+    = \Tr(A^2)
+    = \Tr(\Psi_D^2)
+    = (-1)^d \sum_{u \in \F_9^d} D(u)^4
+    \equiv (-1)^{n + d} S_2(f_0) \equiv 0 \pmod{3}
+  \]
+  by Corollary~\ref{cor:disc-mobius}(2) at $r = 2$. Since $2 \in \F_3^\times$, $v^{\mathsf{T}} w = 0$, whence $\det(1 - T\,\Psi_D) = 1$ (indeed $A^3 = 0$ and $\Psi_D^4 = 0$).
+\end{itemize}
+Therefore $P_{f_0}(T) \equiv 1 \pmod{3}$ for all $2 \le n \le 16$, so no root $\alpha_j^{-1}$ of $P_{f_0}$ can be a $3$-adic unit; equivalently, $v_3(\alpha_j) > 0$ for every $j$.
+\end{proof}
+
+We can now deduce Part~(4) of Theorem~\ref{thm:boundaries} in a few lines directly from \eqref{eq:entry-id}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:boundaries}(4)]
+Write $B + G$ at $u$-degree $N_1 := 2(d + 1)$ by expanding $\Res_Y(B + G, Q) = \prod_{i=1}^{3d} (B(y_i) + G(y_i))$ over subsets $S \subset \{1, \dots, 3d\}$ of size $s := 3 d - 2(d + 1) = d - 2$, leaving $Q_S(Y) = \prod_{i \notin S}(Y - y_i)$ of degree $2(d + 1)$. Take $k = 1$ and $a = b = (0, \dots, 0, 1) \in \Z_{\ge 0}^d$ (basis element $u_{d-1} \in U_1$) in \eqref{eq:entry-id}: then $3 a + 2\mathbf{1} - b = (2, \dots, 2, 4)$, while $(a_0, \dots, a_{d-2}) = (0, \dots, 0)$ corresponds to the constant polynomial $1 \in W_{d-1, d}$, whose image under multiplication by $\Delta(Y_1, \dots, Y_{d-1})$ is $1 \wedge Y \wedge \dots \wedge Y^{d-2} \in \bigwedge^{d-1} V_d$. Under the exact conjugacy of Theorem~\ref{thm:3adic}(2), the diagonal entry $[u_0^2 \cdots u_{d-2}^2 u_{d-1}^4]\,\Res_Y(G, Q_S)$ equals the $(d, d)$ principal minor (deleting row $d$ and column $d$) of the $d \times d$ matrix $C_{d+1}(Q_S)$, which is precisely $\det C_d(Q_S)$ on columns $\{1, \dots, d - 1\}$. Since $s = d - 2$ and $Q \in \im(d/dY)$, the $a = 0$ column relation \eqref{eq:col-rel},
+\[
+  \sum_{w=0}^{d-2} r_w\, \operatorname{col}_{1 + w}\bigl(C_d(Q_S)\bigr) = \mathbf{0}
+  \qquad (r_{d-2} = 1),
+\]
+acts entirely on columns $\{1, \dots, d - 1\}$, forcing $\det C_d(Q_S) = 0$ for every subset $S$ of size $d - 2$. Summing over $S$ yields $[u_0^2 \cdots u_{d-2}^2 u_{d-1}^4]\,\Res_Y(B + G, Q) = 0$. (By contrast, $[u_0^4 u_1^2 \cdots u_{d-1}^2]$ corresponds to $e_{d-1}\Delta = Y \wedge \dots \wedge Y^{d-1}$, deleting column $1$ of $C_{d+1}(Q_S)$ and breaking the $a = 0$ relation.)
+\end{proof}
+
+\begin{question}
+  \label{q:nilpotency}
+  For $n \ge 17$, $M - 2d \ge 4$ allows non-zero coupling among $U_0, U_1, U_2$ in $\Psi_D$. Does $\Psi_D$ remain nilpotent (forcing $P_{f_0}(T) \equiv 1 \pmod{3}$) for all generic cosets of every degree $n \ge 17$, or can non-trivial cubes $P_{f_0}(T) \equiv R(T)^3 \pmod{3}$ with $\deg R \ge 1$ occur at large $n$?
+\end{question}
+
+\begin{remark}[Exact $3$-adic versus Archimedean obstruction]
+  \label{rem:archimedean}
+  Theorems~\ref{thm:betti-conspiracy} and \ref{thm:3adic} expose a sharp split between $\ell$-adic ($\ell \neq 3$) and $3$-adic realizations of $\mathcal{L}_{\chi_2}$ on $\F_3[T^3]$-cosets, while clarifying why $3$-adic rigidity alone yields no Archimedean cancellation leverage for small-$q$ Binary Goldbach:
+  \begin{enumerate}
+    \item \emph{Cohomological dimension contrast:} In $\ell$-adic cohomology ($\ell \neq 3$), $f_0' \in \im(d/dT)$ leaves the Betti number untouched at $\binom{M-1}{d} \approx 1.8899^n \gg 1.4422^n = 3^d$. In $3$-adic Cartier cohomology, the invariant subspace $\F_3[u]_{\le L}$ ($L \le \lfloor (d - 1)/2 \rfloor$) already has exponentially smaller dimension $\binom{d+L}{d} \le \binom{\lfloor 3d/2 \rfloor}{d} \sim (3\sqrt{3}/2)^d \approx 1.3747^n < 3^d$, and $f_0' \in \im(d/dT)$ annihilates all diagonal blocks of $\Psi_D$ and forces $P_{f_0}(T) \equiv 1 \pmod{3}$ for $n \le 16$.
+    \item \emph{Ultrametric versus Archimedean orthogonality:} Deligne's Weil~II fixes the Archimedean moduli $|\alpha_j|_\infty \in \{3^{d/2}, 3^{(d-1)/2}\}$ (so $\alpha_j \bar{\alpha}_j \in \{3^d, 3^{d-1}\}$, capping $\min(v_3(\alpha_j), v_3(\bar{\alpha}_j)) \le d/2$). Knowing $v_3(S(f_0)) \ge 1$ (which is sharp on roughly $2/3$ of Class-2 cosets; see Table~\ref{tab:mod9-f9}) restricts $S(f_0)$ to $3\Z$, shrinking the integer lattice inside $[-B_{\mathrm{OS}}(n), B_{\mathrm{OS}}(n)]$ by only a factor of $3$, whereas improving on the trivial bound $3^d \approx 1.4422^n$ from $B_{\mathrm{OS}}(n) := \binom{M_{\max}-1}{d} 3^{d/2} \approx 2.2696^n$ requires an exponential Archimedean cancellation factor $(2.2696/1.4422)^n \approx 1.5737^n$. Even hypothetical maximal supersingular slopes $v_3(\alpha_j) = d/2$ for all $j$ would yield only $3^{\lfloor d/2 \rfloor} \mid S(f_0)$---already false empirically for $n \ge 7$ and still compatible with $|S(f_0)| \asymp 3^d$.
+  \end{enumerate}
+\end{remark}
+
+\section{Conditional Squarefree-Derivative Density Over Odd $\F_q[T]$}
+\label{sec:density}
+
+Throughout this section, let $q = p^r$ be an odd prime power ($p \ge 3$). Recall $\mathcal{M}_n^*(\F_q)$ from \eqref{eq:Mn-star}, which has cardinality $q^n$ when $p \nmid n$ and $(1 - 1/q) q^n$ when $p \mid n$. Crucially, for every polynomial $D \in \F_q[T]$ of degree $\deg D \le n - 1$, $f \bmod D$ is \emph{exactly uniform} on $\F_q[T]/(D)$ as $f$ ranges over $\mathcal{M}_n^*(\F_q)$ (fixing the leading coefficient $a_n = 1$ and, if $p \mid n$, $a_{n-1} \in \F_q^\times$ leaves all $n - 1$ lower coefficients $a_0, \dots, a_{n-2}$ completely free). The same exact uniformity holds on $\mathcal{M}_n(\F_q)$ whenever $\deg D \le n$.
+
+\subsection{Exact odd-characteristic local bijection}
+
+\begin{lemma}[Exact local density at every irreducible $P$]
+  \label{lem:local-bijection}
+  Let $q = p^r$ with $p \ge 3$, and let $P \in \mathcal{I}(\F_q)$ be a monic irreducible of degree $m$.
+  \begin{enumerate}
+    \item The $\F_q$-linear map
+    \[
+      \Phi_P : \F_q[T]/(P^3) \longrightarrow \F_q[T]/(P) \times \F_q[T]/(P^2),
+      \qquad f \bmod P^3 \longmapsto \bigl(f \bmod P,\; f' \bmod P^2\bigr),
+    \]
+    is a bijection.
+    \item As $f$ varies uniformly over $\F_q[T]/(P^3)$,
+    \[
+      \mathbb{P}(P^2 \nmid f') = 1 - \frac{1}{|P|^2},
+      \qquad
+      \mathbb{P}(P^2 \nmid f \text{ and } P^2 \nmid f')
+      = \left(1 - \frac{1}{|P|^2}\right)\left(1 - \frac{1}{|P|(|P| + 1)}\right).
+    \]
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} If $f = P^3 h$, then $f \equiv 0 \pmod{P}$ and $f' = 3 P^2 P' h + P^3 h' \equiv 0 \pmod{P^2}$, so $\Phi_P$ is well defined. For injectivity, suppose $P \mid f$ and $P^2 \mid f'$, and write $f \equiv P r_1 + P^2 r_2 \pmod{P^3}$ with $\deg r_1, \deg r_2 < m$. Then
+\[
+  f' \equiv P' r_1 + P(r_1' + 2 P' r_2) \pmod{P^2}.
+\]
+Reducing modulo $P$ yields $P' r_1 \equiv 0 \pmod{P}$. Since $\F_q$ is perfect and $P$ is irreducible, $\gcd(P, P') = 1$, forcing $r_1 = 0$. Now $f \equiv P^2 r_2 \pmod{P^3}$ gives $f' \equiv 2 P P' r_2 \pmod{P^2}$. Because $p \ge 3$ ($2 \in \F_p^\times$) and $\gcd(P, P') = 1$, $P^2 \mid f'$ forces $r_2 = 0$, hence $f \equiv 0 \pmod{P^3}$. Since both sides have $\F_q$-dimension $3 m$, $\Phi_P$ is bijective.
+
+\smallskip
+\noindent\textup{(2)} Out of $|P|^3$ pairs $(u, v) = (f \bmod P,\, f' \bmod P^2)$, the condition $P^2 \nmid f'$ ($v \not\equiv 0 \pmod{P^2}$) holds on $|P|(|P|^2 - 1)$ pairs (proportion $1 - |P|^{-2}$). Since $P$ is separable, $P^2 \mid f$ holds if and only if $P \mid f$ and $P \mid f'$, i.e., $u = 0$ and $P \mid v$. Among the $|P|(|P|^2 - 1)$ pairs with $v \neq 0$, exactly $1 \cdot (|P| - 1)$ satisfy $u = 0$ and $P \mid v$. Therefore the count of pairs with $P^2 \nmid f$ and $P^2 \nmid f'$ is
+\[
+  |P|(|P|^2 - 1) - (|P| - 1)
+  = |P|(|P|^2 - 1)\left(1 - \frac{|P| - 1}{|P|(|P|^2 - 1)}\right)
+  = |P|^3\left(1 - \frac{1}{|P|^2}\right)\left(1 - \frac{1}{|P|(|P| + 1)}\right). \qedhere
+\]
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:cond-sf}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cond-sf}]
+We prove the theorem for $\mathcal{E}_n = \mathcal{M}_n^*(\F_q)$ and note the minor adjustment for $\mathcal{M}_n(\F_q)$ at the end. Let $I_q(m) \le q^m/m$ be the number of monic irreducibles of degree $m$ in $\F_q[T]$. Assume $n \ge 10 q^2$ and set $y := \lfloor \log_q(n/(10 q)) \rfloor \ge 1$. The modulus $D_y := \prod_{\deg P \le y} P^3$ satisfies
+\[
+  \deg D_y = 3\sum_{m=1}^y m\, I_q(m)
+  \le 3\sum_{m=1}^y q^m
+  \le \frac{3 q}{q - 1} q^y
+  \le \frac{3}{10(q - 1)}\, n
+  < n - 1.
+\]
+By the Chinese Remainder Theorem, exact uniformity of $\mathcal{M}_n^*(\F_q)$ modulo $D_y$, and Lemma~\ref{lem:local-bijection}, the counts of polynomials satisfying the local conditions at all $\deg P \le y$ are exact:
+\begin{align*}
+  N_{\mathrm{den}}(y)
+  &:= \#\{f \in \mathcal{M}_n^* : P^2 \nmid f' \text{ for all } \deg P \le y\}
+   = |\mathcal{M}_n^*| \prod_{\deg P \le y}\left(1 - \frac{1}{|P|^2}\right), \\
+  N_{\mathrm{num}}(y)
+  &:= \#\{f \in \mathcal{M}_n^* : P^2 \nmid f,\; P^2 \nmid f' \text{ for all } \deg P \le y\} \\
+  &\phantom{:} = |\mathcal{M}_n^*| \prod_{\deg P \le y}\left(1 - \frac{1}{|P|^2}\right)\left(1 - \frac{1}{|P|(|P| + 1)}\right).
+\end{align*}
+Since $\prod_{P \in \mathcal{I}(\F_q)}(1 - |P|^{-2}) = \zeta_{\F_q[T]}(2)^{-1} = 1 - 1/q$, truncating either Euler product at $\deg P \le y$ incurs relative error at most $O(\sum_{m > y} I_q(m) q^{-2m}) = O(\sum_{m > y} q^{-m}/m) = O(q^{-y}/y) = O_q(1/(n\log n))$.
+
+It remains to bound the large-prime error tails $E_1 + E_2$:
+\begin{itemize}
+  \item \emph{Tail~1 ($P^2 \mid f$ for some $y < \deg P \le n/2$):} For each $P$ of degree $m \le n/2$, $\#\{f \in \mathcal{M}_n^* : P^2 \mid f\} \le q^{n - 2m}$, so
+  \[
+    E_1 \le \sum_{y < m \le n/2} I_q(m)\, q^{n - 2m}
+    \le q^n \sum_{m > y} \frac{q^{-m}}{m}
+    = O_q\!\left(\frac{q^n}{n\log n}\right).
+  \]
+  \item \emph{Tail~2 ($P^2 \mid f'$ for some $y < \deg P \le (n - 1)/2$):} We split into two subranges.
+  \begin{enumerate}
+    \item \emph{Medium primes $y < m \le (n - 1)/3$:} Here $3 m \le n - 1$, so by Lemma~\ref{lem:local-bijection} and exact uniformity modulo $P^3$, $\#\{f \in \mathcal{M}_n^* : P^2 \mid f'\} = |\mathcal{M}_n^*|\, q^{-2m}$ identically. Summing over $y < m \le (n - 1)/3$ contributes at most $|\mathcal{M}_n^*| \sum_{m > y} q^{-m}/m = O_q(q^n/(n\log n))$.
+    \item \emph{Very large primes $(n - 1)/3 < m \le (n - 1)/2$:} Every $f \in \mathcal{M}_n^*$ with $P^2 \mid f'$ has $f' = P^2 G$ for some non-zero $G \in \F_q[T]$ with $\deg G \le n - 1 - 2 m$, and each derivative $f'$ lifts to at most $q^{\lceil n/p \rceil}$ polynomials $f \in \mathcal{M}_n(\F_q)$.
+    \begin{itemize}
+      \item If $p \ge 5$, there are at most $I_q(m) \le q^m/m$ choices of $P$ and fewer than $q^{n - 2m}$ choices of $G$, giving
+      \[
+        E_{2,\mathrm{hi}}
+        \le q^{\lceil n/p \rceil} \sum_{(n - 1)/3 < m \le (n - 1)/2} \frac{q^m}{m}\, q^{n - 2m}
+        \ll_q \frac{q^{n - (1/3 - 1/p) n}}{n}
+        \le \frac{q^{n - 2n/15}}{n}
+        = o_q\!\left(\frac{q^n}{n\log n}\right).
+      \]
+      \item If $p = 3$, fix $m \in ((n - 1)/3, (n - 1)/2]$ and any non-zero $G(T) = G_0(Y) + T G_1(Y) + T^2 G_2(Y)$ ($Y = T^3$, $\deg_T G \le n - 1 - 2 m$). Write any monic $P(T)$ of degree $m$ as $P(T) = P_0(Y) + T P_1(Y) + T^2 P_2(Y)$, where each $P_j \in \F_q[Y]$ has degree at most $\lfloor m/3 \rfloor$ and hence at most $q^{m/3 + 1}$ choices. Expanding $P(T)^2 = (P_0^2 - Y P_1 P_2) + T(-P_0 P_1 + Y P_2^2) + T^2(P_1^2 - P_0 P_2)$ in characteristic~$3$, the necessary condition $P^2 G \in \im(d/dT)$ forces the $T^2$-component of $P^2 G$ over $\F_q[Y]$ to vanish identically:
+      \begin{equation}
+        \label{eq:p2-quad}
+        (Y G_1)\, P_2^2 - (P_0 G_0 + Y P_1 G_2)\, P_2 + \bigl(P_1^2 G_0 - P_0 P_1 G_1 + P_0^2 G_2\bigr) = 0.
+      \end{equation}
+      If $G_1 \neq 0$, then \eqref{eq:p2-quad} is a non-trivial quadratic equation in $P_2$ over $\F_q(Y)$, admitting at most $2$ solutions for $P_2$ per pair $(P_0, P_1)$, hence at most $2 q^{2m/3 + 2}$ choices of $P$. If $G_1 = 0$, then $(G_0, G_2) \neq (0, 0)$ since $G \neq 0$: pairs $(P_0, P_1)$ with $P_0 G_0 + Y P_1 G_2 \neq 0$ determine $P_2$ uniquely ($\le q^{2m/3 + 2}$ triples), while pairs with $P_0 G_0 + Y P_1 G_2 = 0$ have one of $P_0, P_1$ uniquely determined by the other ($\le q^{m/3 + 1}$ pairs, times $\le q^{m/3 + 1}$ choices of $P_2$, again $\le q^{2m/3 + 2}$ triples). Thus every non-zero $G$ admits at most $2 q^{2m/3 + 2}$ polynomials $P$ of degree $m$. Summing over $G$ and $m$ yields
+      \[
+        E_{2,\mathrm{hi}}
+        \le q^{\lceil n/3 \rceil} \sum_{(n - 1)/3 < m \le (n - 1)/2} q^{n - 2m} \cdot 2 q^{2m/3 + 2}
+        \ll_q q^{n + n/3 - 4n/9}
+        = O_q\!\left(q^{n - n/9}\right)
+        = o_q\!\left(\frac{q^n}{n\log n}\right).
+      \]
+    \end{itemize}
+  \end{enumerate}
+\end{itemize}
+
+Combining the exact main terms $N_{\mathrm{den}}(y)$ and $N_{\mathrm{num}}(y)$ with the tail bounds $E_1 + E_2 = O_q(q^n/(n\log n))$ proves Parts~(1) and~(2) for $\mathcal{M}_n^*(\F_q)$. For the full monic ensemble $\mathcal{M}_n(\F_q)$ when $p \mid n$, the identical proof applies (since $\deg D_y < n$ and $3 m < n$ still give exact uniformity, and $f' = 0$ contributes only $q^{n/p} = o_q(q^n/(n\log n))$ polynomials).
+\end{proof}
+
+\begin{remark}[Diagonal density uplift versus finite-$n$ off-diagonal pair correlations]
+  \label{rem:variance}
+  Expanding the mean square of $S(f_0)$ over the generic squarefree-derivative coset ensemble ($\GenSF$: $\mu^2(\tilde{f}_0') = 1$ and $\deg f_0' = M_{\max}(n)$) gives the exact identity
+  \[
+    \frac{1}{q^d}\,\mathbb{E}_{\GenSF}\!\bigl[S(f_0)^2\bigr]
+    = \mathbb{E}_{\GenSF}\!\left[\frac{1}{q^d}\sum_{\deg g < d} \mu^2(f_0 + g^p)\right]
+    + \frac{1}{q^d}\,\mathbb{E}_{\GenSF}\!\left[\sum_{g_1 \neq g_2} \mu(f_0 + g_1^p)\mu(f_0 + g_2^p)\right].
+  \]
+  Theorem~\ref{thm:cond-sf} evaluates the \emph{diagonal} expectation unconditionally as $\rho_{\mathrm{sf}\mid f_0'\,\mathrm{sf}}(q) + O_q((n\log n)^{-1})$, predicting a parameter-free diagonal RMS uplift of $\sqrt{\rho_{\mathrm{sf}\mid f_0'\,\mathrm{sf}}(q)/(1 - 1/q)}$ (namely $1.049429\times$ for $q = 3$, $1.017776\times$ for $q = 5$, $1.009234\times$ for $q = 7$, and $1.005671\times$ for $q = 9$; see Table~\ref{tab:density}). By contrast, proving that the off-diagonal pair-correlation sum is $o(1)$ as $n \to \infty$ at fixed small $q$ is a small-$q$ binary Chowla problem, presently known unconditionally only for sufficiently large $q$ \cite{SawinShusterman2022} (see also \cite{Lichtman2026}, unrefereed preprint).
+\end{remark}
+
+\section{Exhaustive Computational Verification}
+\label{sec:comp}
+
+All theorems and sharp boundaries proved in Sections~\ref{sec:cartier}--\ref{sec:density} were checked by an independent C++17/OpenMP and Python~3 verification suite (\texttt{fq\_goldbach\_and\_cosets.cpp}, \texttt{char3\_congruence\_and\_monomials.cpp}, and \texttt{verify\_paper1.py}, executable via \texttt{bash reproduce.sh} in the accompanying reproducibility bundle). Every carry-free depth-first polynomial sieve passes four exact built-in algebraic assertions at each degree $m$: Gauss's necklace count $I_q(m)$, $\sum_{\mathcal{M}_m} \mu(f) = 0$ ($m \ge 2$), $\sum_{\mathcal{M}_m} \mu^2(f) = q^m - q^{m-1}$ ($m \ge 2$), and $\mu(P) = -1$ for every irreducible $P$; in addition, the $\F_9[T]$ sieve at $n = 4$ ($9^4 = 6{,}561$ polynomials) was independently cross-checked by brute-force polynomial factorization in pure Python.
+
+\subsection{3-class coset stratification, Frobenius conspiracy, and Binary Goldbach}
+
+Table~\ref{tab:cosets} summarizes exhaustive computations over all $154{,}953$ cosets of $\F_3[T]$ for $6 \le n \le 16$ ($3^{16} = 43{,}046{,}721$ monic polynomials) and all $97{,}500$ cosets of $\F_5[T]$ for $6 \le n \le 9$ ($5^9 = 1{,}953{,}125$ monic polynomials). Every theoretical feature is confirmed:
+\begin{itemize}
+  \item Class-1 cosets vanish identically whenever $p \nmid n$ and $n$ is even ($n \in \{8, 10, 14, 16\}$ in $\F_3[T]$; $n \in \{6, 8\}$ in $\F_5[T]$), and exhibit zero sign violations across every Class-1 coset at all degrees ($|S(f_0)| = \sum_g |\mu(f_0 + g^p)|$).
+  \item Class-2 RMS matches $\sqrt{(1 - 1/q) q^d}$ to within $0.6\%$ at $n = 16$ in $\F_3[T]$ ($22.17$ vs.\ $22.05$) and $0.4\%$ at $n = 9$ in $\F_5[T]$ ($4.49$ vs.\ $4.47$).
+  \item Confirming Theorem~\ref{thm:betti-conspiracy}, over $\F_3[T]$ the Orlik--Solomon Deligne bound $B_{\mathrm{OS}}(n) = \binom{M_{\max}-1}{d} 3^{d/2}$ reaches $81{,}081.0$ ($111.22\times$ the trivial bound $3^6 = 729$) by $n = 16$, and even the random-angle benchmark $\sqrt{B(n)}\,3^{d/2}$ surpasses the trivial bound at $n = 11$ ($1.25\times$) and reaches $2.03\times$ at $n = 16$, forcing empirical eigenvalue cancellation $\kappa_{\mathrm{emp}} := \RMS_{\mathrm{Class\,2}} / B_{\mathrm{OS}} = 2.73 \times 10^{-4}$.
+  \item In the companion exhaustive Binary Goldbach check using multidimensional radix-$q$ DFT (spot-check error $0$, max rounding error $< 3 \times 10^{-10}$), Binary Goldbach holds with zero exceptions across all $14{,}348{,}907$ targets of degree $n = 15$ in $\F_3[T]$ ($\min R_2 = 24{,}677$, Hardy--Littlewood singular-series RMS relative error $0.38\%$, finite small-degree exceptions only at $n = 2$ ($3$ targets) and $n = 4$ ($12$ targets)) and across all $1{,}953{,}125$ targets of degree $n = 9$ in $\F_5[T]$ ($\min R_2 = 16{,}709$, RMS relative error $0.52\%$, zero exceptions for all $1 \le n \le 9$).
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exhaustive 3-class $\F_q[T^p]$-coset statistics and Orlik--Solomon benchmarks over $\F_3[T]$ ($6 \le n \le 16$) and $\F_5[T]$ ($6 \le n \le 9$). Here $\mathrm{RA}/q^d := \sqrt{B(n)}\,q^{d/2}/q^d$ and $\kappa_{\mathrm{emp}} := \RMS_{\mathrm{C2}}/B_{\mathrm{OS}}$.}
+  \label{tab:cosets}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}ccrccrcccrrrc@{}}
+    \toprule
+    Field & $n$ & $d$ & $q^d$ & C0/C1/C2 & C2 RMS & Pred & Gen-SF & $B_{\mathrm{OS}}$ & $B/q^d$ & $\mathrm{RA}/q^d$ & $\kappa_{\mathrm{emp}}$ & $\not\equiv 0\,(p)$ \\
+    \midrule
+    $\F_3$ & 6 & 2 & 9 & 1/8/72 & 1.94 & 2.45 & 2.45 & 9.0 & 1.00 & 0.58 & $2.15\times 10^{-1}$ & 0 \\
+    $\F_3$ & 7 & 3 & 27 & 0/3/78 & 3.22 & 4.24 & 3.61 & 52.0 & 1.92 & 0.61 & $6.20\times 10^{-2}$ & 0 \\
+    $\F_3$ & 8 & 3 & 27 & 0/0/243 & 4.19 & 4.24 & 4.55 & 103.9 & 3.85 & 0.86 & $4.03\times 10^{-2}$ & 0 \\
+    $\F_3$ & 9 & 3 & 27 & 1/14/714 & 3.66 & 4.24 & 3.81 & 103.9 & 3.85 & 0.86 & $3.52\times 10^{-2}$ & 0 \\
+    $\F_3$ & 10 & 4 & 81 & 0/0/729 & 7.54 & 7.35 & 8.56 & 630.0 & 7.78 & 0.93 & $1.20\times 10^{-2}$ & 0 \\
+    $\F_3$ & 11 & 4 & 81 & 0/9/2,178 & 7.43 & 7.35 & 8.16 & 1,134.0 & 14.00 & 1.25 & $6.55\times 10^{-3}$ & 0 \\
+    $\F_3$ & 12 & 4 & 81 & 1/32/6,528 & 7.11 & 7.35 & 7.55 & 1,134.0 & 14.00 & 1.25 & $6.27\times 10^{-3}$ & 0 \\
+    $\F_3$ & 13 & 5 & 243 & 0/15/6,546 & 12.92 & 12.73 & 14.13 & 7,201.9 & 29.64 & 1.38 & $1.79\times 10^{-3}$ & 0 \\
+    $\F_3$ & 14 & 5 & 243 & 0/0/19,683 & 12.76 & 12.73 & 13.61 & 12,346.1 & 50.81 & 1.81 & $1.03\times 10^{-3}$ & 0 \\
+    $\F_3$ & 15 & 5 & 243 & 1/62/58,986 & 12.46 & 12.73 & 13.34 & 12,346.1 & 50.81 & 1.81 & $1.01\times 10^{-3}$ & 0 \\
+    $\F_3$ & 16 & 6 & 729 & 0/0/59,049 & 22.17 & 22.05 & 23.55 & 81,081.0 & 111.22 & 2.03 & $2.73\times 10^{-4}$ & 0 \\
+    \midrule
+    $\F_5$ & 6 & 2 & 25 & 0/0/625 & 4.31 & 4.47 & 4.57 & 30.0 & 1.20 & 0.49 & $1.44\times 10^{-1}$ & 420 \\
+    $\F_5$ & 7 & 2 & 25 & 0/25/3,100 & 4.30 & 4.47 & 4.41 & 50.0 & 2.00 & 0.63 & $8.60\times 10^{-2}$ & 2,445 \\
+    $\F_5$ & 8 & 2 & 25 & 0/0/15,625 & 4.54 & 4.47 & 4.67 & 75.0 & 3.00 & 0.77 & $6.06\times 10^{-2}$ & 12,140 \\
+    $\F_5$ & 9 & 2 & 25 & 0/125/78,000 & 4.49 & 4.47 & 4.60 & 105.0 & 4.20 & 0.92 & $4.28\times 10^{-2}$ & 61,970 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Mod-$9$ distributions, $\F_9[T]$ survival, and symbolic monomials}
+
+Table~\ref{tab:mod9-f9} confirms Corollary~\ref{cor:disc-mobius}(2) and Theorem~\ref{thm:boundaries}(2)--(3): across all $155{,}001$ cosets of $\F_3[T]$ ($2 \le n \le 16$) and all $73{,}071$ cosets of $\F_9[T]$ ($2 \le n \le 8$, $9^8 = 43{,}046{,}721$ monic polynomials), there are \emph{zero} exceptions to $3 \mid S(f_0)$. On Class~2, $v_3 = 1$ is sharp ($63.96\%$ of cosets in $\F_3[T]$ at $n = 16$; $54.9\%$ in $\F_9[T]$ at $n = 8$). Over $\F_9[T]$, $9 \mid S(f_0)$ holds without exception for $n \le 4$ (with $S(f_0) = \pm 9$ on generic degree-$4$ cosets, giving $\GenSF\;\RMS = 9.00$) and breaks immediately at $n = 5$ ($324/729 = 44.4\%$ non-zero mod~$9$). On Class~1 in $\F_3[T]$, Theorem~\ref{thm:boundaries}(3) predicts $3^{\lceil(d+2)/4\rceil} \mid S(f_0)$, which jumps from $3$ at $d \le 2$ ($n \le 6$) to $9$ at $3 \le d \le 6$ ($7 \le n \le 18$), matching all $135/135$ Class-1 cosets for $7 \le n \le 15$ (and predicting $27 \mid S(f_0)$ for all Class-1 cosets at $n \ge 19$). Similarly, on Class~1 in $\F_9[T]$ at $n = 7$ ($d = 3$), Theorem~\ref{thm:boundaries}(3) predicts $9^2 = 81 \mid S(f_0)$, and indeed all $9$ Class-1 cosets exhibit $v_3(S(f_0)) \ge 4$.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exhaustive $3$-adic congruence verification across all $155{,}001$ cosets of $\F_3[T]$ ($2 \le n \le 16$) and all $73{,}071$ cosets of $\F_9[T]$ ($2 \le n \le 8$). The remaining cosets in each row satisfy $S(f_0) = 0$.}
+  \label{tab:mod9-f9}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}ccrccrrrrc@{}}
+    \toprule
+    Field & $n$ & $d$ & Cosets & $S \not\equiv 0\,(3)$ & $S \not\equiv 0\,(9)$ & $v_3 = 1$ & $v_3 = 2$ & $v_3 \ge 3$ & Class-1 $\bmod 9$ ($0/3/6$) \\
+    \midrule
+    $\F_3$ & 2--5 & 1--2 & 48 & 0 & 23 & 23 & 0 & 0 & 0/1/4 \\
+    $\F_3$ & 6 & 2 & 81 & 0 & 36 & 36 & 2 & 0 & 2/6/0 \\
+    $\F_3$ & 7 & 3 & 81 & 0 & 45 & 45 & 6 & 0 & 3/0/0 \\
+    $\F_3$ & 8 & 3 & 243 & 0 & 141 & 141 & 12 & 0 & --- \\
+    $\F_3$ & 9 & 3 & 729 & 0 & 360 & 360 & 36 & 2 & 14/0/0 \\
+    $\F_3$ & 10 & 4 & 729 & 0 & 435 & 435 & 84 & 0 & --- \\
+    $\F_3$ & 11 & 4 & 2,187 & 0 & 1,380 & 1,380 & 273 & 6 & 9/0/0 \\
+    $\F_3$ & 12 & 4 & 6,561 & 0 & 4,068 & 4,068 & 705 & 20 & 32/0/0 \\
+    $\F_3$ & 13 & 5 & 6,561 & 0 & 4,380 & 4,380 & 1,080 & 105 & 15/0/0 \\
+    $\F_3$ & 14 & 5 & 19,683 & 0 & 12,669 & 12,669 & 3,480 & 264 & --- \\
+    $\F_3$ & 15 & 5 & 59,049 & 0 & 36,660 & 36,660 & 11,473 & 799 & 62/0/0 \\
+    $\F_3$ & 16 & 6 & 59,049 & 0 & 37,770 & 37,770 & 13,221 & 2,325 & --- \\
+    \midrule
+    $\F_9$ & 2--4 & 1--2 & 171 & 0 & 0 & 0 & 80 & 0 & 8/0/0 \\
+    $\F_9$ & 5 & 2 & 729 & 0 & 324 & 324 & 333 & 0 & 9/0/0 \\
+    $\F_9$ & 6 & 2 & 6,561 & 0 & 2,592 & 2,592 & 2,880 & 8 & 80/0/0 \\
+    $\F_9$ & 7 & 3 & 6,561 & 0 & 2,592 & 2,592 & 2,664 & 729 & 9/0/0 \\
+    $\F_9$ & 8 & 3 & 59,049 & 0 & 32,400 & 32,400 & 18,648 & 3,384 & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:monomials} reports exact symbolic multivariate determinant evaluation of $\Res_Y(H, B + G) \in \F_3[u_0, \dots, u_{d-1}]$, verifying that every positive even-exponent monomial vanishes individually for $H \in \im(d/dY)$ with $M < 3d$, turns non-zero upon introducing any single $h_{3r+2} \neq 0$, and preserves exact vanishing of $u_0^2\cdots u_{d-2}^2 u_{d-1}^4$ even at $M = 3d$ (Theorem~\ref{thm:boundaries}(4)).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exact symbolic monomial attribution for $\Res_Y(H, B + G) \in \F_3[u_0, \dots, u_{d-1}]$ across random trials.}
+  \label{tab:monomials}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}cclcl@{}}
+    \toprule
+    $d$ & $M$ & $H$-class & Non-zero / trials & Non-zero counts by even monomial \\
+    \midrule
+    2 & 4 & $\im(d/dY)$ ($h_2 = 0$) & 0 / 100 & $u_0^2 u_1^2 = 0$ \\
+    2 & 4 & $h_2 \neq 0$ only & 100 / 100 & $u_0^2 u_1^2 = 100$ (exact $[u_0^2 u_1^2] = h_2$) \\
+    2 & 4 & general & 67 / 100 & $u_0^2 u_1^2 = 67$ \\
+    2 & 6 & $\im(d/dY)$ ($M = 3d$) & 66 / 100 & $u_0^2 u_1^2 = 40$, $u_0^2 u_1^4 = 0$ (exact), $u_0^4 u_1^2 = 63$ \\
+    2 & 6 & general & 63 / 100 & $u_0^2 u_1^2 = 55$, $u_0^2 u_1^4 = 60$, $u_0^4 u_1^2 = 70$ \\
+    3 & 6 & $\im(d/dY)$ ($h_2 = h_5 = 0$) & 0 / 50 & $u_0^2 u_1^2 u_2^2 = 0$ \\
+    3 & 7 & $\im(d/dY)$ ($h_2 = h_5 = 0$) & 0 / 50 & $u_0^2 u_1^2 u_2^2 = 0$ \\
+    3 & 7 & $h_2 \neq 0$ / $h_5 \neq 0$ & 30/50;\; 34/50 & $u_0^2 u_1^2 u_2^2 = 30$;\; $34$ \\
+    3 & 9 & $\im(d/dY)$ ($M = 3d$) & 22 / 30 & $u_0^2 u_1^2 u_2^2 = 14$, $u_0^2 u_1^2 u_2^4 = 0$ (exact), $u_0^2 u_1^4 u_2^2 = 15$, $u_0^4 u_1^2 u_2^2 = 11$ \\
+    3 & 9 & general & 22 / 30 & $u_0^2 u_1^2 u_2^2 = 22$, $u_0^2 u_1^2 u_2^4 = 21$, $u_0^2 u_1^4 u_2^2 = 22$, $u_0^4 u_1^2 u_2^2 = 16$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Direct algebraic and density checks}
+
+In addition, \texttt{verify\_paper1.py} directly checks four further predictions of our theorems:
+\begin{enumerate}
+  \item \emph{Prime $p = 5$ norm-discriminant vanishing (Corollary~\ref{cor:disc-mobius}(1)):} Across $125$ random cosets at $n = 6$ and $125$ at $n = 7$ in $\F_5[T]$, $\sum_{\deg g < 2} \disc(f_0 + g^5) \equiv 0 \pmod{5}$ holds with $0/125$ exceptions at both degrees, even though $\sum \mu(f_0 + g^5) \not\equiv 0 \pmod{5}$ on over two-thirds of cosets (Table~\ref{tab:cosets}).
+  \item \emph{Exact degree-$6$ Frobenius characteristic polynomials (Theorem~\ref{thm:3adic}(3)):} Evaluating exact $(S_1(f_0), S_2(f_0), S_3(f_0))$ over $\F_3, \F_9, \F_{27}$ for generic squarefree-derivative monic degree-$6$ cosets ($d = 2, M = 4, B = \binom{3}{2} = 3$) reconstructs explicit characteristic polynomials including
+  \[
+    P_{f_0}(T) = 1 - 6 T^2 + 9 T^3 = (1 + 3 T)(1 - 3 T + 3 T^2)
+  \]
+  and
+  \[
+    P_{f_0}(T) = 1 - 3 T + 3 T^2 - 9 T^3 = (1 - 3 T)(1 + 3 T^2),
+  \]
+  both congruent to $1 \pmod{3}$, exhibiting the exact mixed weight decomposition of Theorem~\ref{thm:betti-conspiracy}(2) ($\binom{2}{2} = 1$ eigenvalue of weight $2$ with $v_3 = 1$, and $\binom{2}{1} = 2$ eigenvalues of weight $1$ with $v_3 = 1/2$).
+  \item \emph{Exterior-power Cartier block vanishing (Theorem~\ref{thm:3adic}(2)):} At $d = 4, k = 1, M = 10$, every one of $50$ random monic $Q \in \im(d/dY)$ gives $\rk(C_5(Q)) \le 2 = d - 2$ and $0/800$ non-zero $3 \times 3$ cofactors, whereas random general $Q$ produce non-zero $\bigwedge^3 C_5(Q)$ matching $\Psi_{\Res(G, Q)}|_{U_1}$ entry-for-entry.
+  \item \emph{Conditional squarefree-derivative density (Theorem~\ref{thm:cond-sf}):} Table~\ref{tab:density} compares the exact Euler product $\rho_{\mathrm{sf}\mid f_0'\,\mathrm{sf}}(q)$ against empirical $\GenSF$ statistics. On $\F_3[T]$, exact finite-$n$ diagonal densities already converge tightly to $0.734201$ at small degrees ($0.74074$ at $n = 6$, $0.72428$ at $n = 7$, $0.73937$ at $n = 8$, $0.73868$ at $n = 9$, $0.73175$ at $n = 10$), while finite-$n$ off-diagonal pair correlations account for the remaining $+1.8\%$ excess of $\GenSF\;\RMS$ ($23.55$ vs.\ diagonal prediction $23.14$ at $n = 16$).
+\end{enumerate}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Unconditional vs.\ conditional squarefree-derivative density Euler products (Theorem~\ref{thm:cond-sf}) and diagonal $\GenSF$ RMS uplift.}
+  \label{tab:density}
+  \small
+  \begin{tabular}{@{}cccccc@{}}
+    \toprule
+    Field & $1 - 1/q$ & $\rho_{\mathrm{sf}\mid f_0'\,\mathrm{sf}}(q)$ & Ratio & Pred.\ RMS uplift & Observed $\GenSF$ uplift \\
+    \midrule
+    $\F_3[T]$ & 0.666667 & 0.734201 & 1.101301 & 1.049429 & 1.0685 ($n = 16$: 23.55 vs.\ diag.\ 23.14) \\
+    $\F_5[T]$ & 0.800000 & 0.828694 & 1.035868 & 1.017776 & 1.0276 ($n = 9$: 4.60 vs.\ diag.\ 4.55) \\
+    $\F_7[T]$ & 0.857143 & 0.873046 & 1.018553 & 1.009234 & --- \\
+    $\F_9[T]$ & 0.888889 & 0.899000 & 1.011375 & 1.005671 & 1.0369 ($n = 8$: 26.39 vs.\ diag.\ 25.60) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section*{Declarations}
+
+\paragraph{Code and Data Availability:} Complete C++17/OpenMP source code (\texttt{fq\_goldbach\_and\_cosets.cpp}, \texttt{char3\_congruence\_and\_monomials.cpp}), the standalone Python~3 verification suite (\texttt{verify\_paper1.py}), the one-command build and audit script (\texttt{reproduce.sh}), and generated JSON summary tables are archived in the accompanying \texttt{reproducibility\_bundle.zip} alongside the preprint record and the author's GitHub profile (\href{https://github.com/canoir}{\texttt{https://github.com/canoir}}).
+
+\paragraph{Funding:} This work was conducted as self-funded independent research with no external grant support.
+
+\paragraph{Competing Interests:} The author declares no competing financial or non-financial interests.
+
+\paragraph{AI-Assisted Research and Software Disclosure:} AI mathematical, coding, and editorial assistants were utilized to help survey literature, check algebraic and cohomological derivations, implement the C++17/Python verification scripts, and format the manuscript. The author originated and directed the research program, audited all mathematical proofs and computational outputs, and takes full scientific responsibility for every claim in this manuscript.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

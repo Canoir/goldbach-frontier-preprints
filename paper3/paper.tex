@@ -1,0 +1,706 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Fixed-Modulus Gallagher Duality for Short-Interval Goldbach Representations and Bilinear Type-II Limits of Guth-Maynard Large-Value Estimates},
+  pdfauthor={Amir Hossein Vahedi}
+}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\SG}{\mathfrak{S}}
+\newcommand{\Maj}{\mathfrak{M}}
+\newcommand{\Min}{\mathfrak{m}}
+\newcommand{\Col}{\mathcal{C}}
+\newcommand{\CalB}{\mathcal{B}}
+\newcommand{\CalG}{\mathcal{G}}
+\newcommand{\ZD}{\mathrm{ZD}}
+\newcommand{\QGRH}{\mathrm{QGRH}}
+
+\title[Fixed-Modulus Gallagher Duality and Bilinear Type-II Limits]{Fixed-Modulus Gallagher Duality for Short-Interval Goldbach Representations and Bilinear Type-II Limits of Guth--Maynard Large-Value Estimates}
+
+\author{Amir Hossein Vahedi}
+\address{Independent Researcher. ORCID: \href{https://orcid.org/0009-0006-4036-7052}{0009-0006-4036-7052}; GitHub: \href{https://github.com/canoir}{github.com/canoir}}
+\email{work.vahedi@gmail.com}
+\date{\today}
+
+\subjclass[2020]{Primary 11P32; Secondary 11N05, 11N36, 11M26, 11L07}
+\keywords{Binary Goldbach problem, short intervals, Gallagher duality, Dirichlet $L$-functions, zero-density estimates, Guth--Maynard large-value estimates, Harman's sieve}
+
+\begin{document}
+
+\begin{abstract}
+We study how recent breakthroughs in large-value and zero-density estimates for Dirichlet polynomials affect both the asymptotic and sieve-existence regimes of the binary Goldbach problem in short intervals $(X - H, X]$. First, we give a self-contained fixed-modulus Gallagher duality theorem reducing almost-all short-interval Goldbach asymptotics to any fixed-modulus zero-density hypothesis $\sum_{\chi \bmod q} N(\sigma, T, \chi) \ll_{\varepsilon'} (qT)^{A_{\max}(1-\sigma) + \varepsilon'}$ ($A_{\max} \in [2, 12/5]$), combining dyadic truncation away from the $x = 0$ singularity, Gevrey-$2$ smoothing, Gallagher's log-free density separation of rare near-$\sigma=1$ characters, and an acyclic constant hierarchy. Conditional on the unrefereed fixed-modulus zero-density preprint of Chen, Gupta, and Li (\texttt{arXiv:2507.08296v2}), this sharpens Perelli and Pintz's classical $1/3$ and $7/36$ asymptotic thresholds to $H > X^{2/7 + \varepsilon}$ (full count) and $H > X^{8/49 + \varepsilon}$ (localized count) at Tier~1 ($A_{\max} = 7/3$), and to $H > X^{4/15 + \varepsilon}$ and $H > X^{34/225 + \varepsilon}$ at Tier~2 ($A_{\max} = 30/13$ for $q \le T^{2/11}$). Combining the same mechanism with Montgomery's unconditional density theorem under a Quasi-GRH $\Re\rho \le \Theta$ yields a sharp piecewise phase diagram improving earlier zero-free thresholds by a factor of~$3$ on $\Theta \in (1/2, 3/4]$.
+
+Second, we prove unconditionally a four-branch continuous-length dominance identity $E_{\mathrm{GM}}(\sigma) \ge E_{\mathrm{cl}}(\sigma)$ showing that, over unconstrained polynomial lengths $N = (qT_q)^\nu$, the Guth--Maynard large-value theorem (\emph{Ann.\ of Math.}, 2026) is everywhere dominated by the classical Montgomery--Huxley envelope. Via exact piecewise-linear optimization over all integer powers $k \ge 1$ on both bilinear factors, we prove that Guth--Maynard large values (and a fortiori fixed-$q$ character extensions) produce strictly zero enlargement of the fixed-$q$ bilinear Type-II range across the entire interval $\phi \in [1/18, 1/14]$---with exact closed-form rational lower-band endpoints $\alpha = 8/93$ (hybrid large sieve) and $\alpha = 16/135$ (both Huxley and Guth--Maynard) at Grimmelt's threshold $\phi = 1/18$---before exhibiting a sharp phase transition at $\phi = 1/13$ that closes the full Type-II gap at $\phi = 1/7$. Finally, we prove an unconditional polylogarithmic-$q$ transfer lemma into Grimmelt's nonnegative-model framework, implying $H > X^{13/225 + \varepsilon}$ conditional on Runbo Li's unrefereed $\theta_1 = 0.52$ Harman-sieve preprints.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+Let $R_2(2n) := \sum_{a + b = 2n} \Lambda(a)\Lambda(b)$ denote the weighted binary Goldbach representation count for an even integer $2n$, with Hardy--Littlewood singular series
+\[
+  \SG(2n) := 2 C_2 \prod_{\substack{p \mid n \\ p > 2}} \frac{p - 1}{p - 2},
+  \qquad
+  C_2 := \prod_{p > 2} \left(1 - \frac{1}{(p - 1)^2}\right) \approx 0.6601618.
+\]
+For a localization parameter $Y \in (0, X]$ and $2n \in (X - H, X]$ with $H \le Y$, define the two-scale localized Goldbach count
+\begin{equation}
+  \label{eq:RY-def}
+  R_Y^*(2n) := \sum_{\substack{a + b = 2n \\ b \le Y}} \Lambda(a)\Lambda(b)
+  = \int_0^1 S_1(\alpha) S_2(\alpha) \e(-2n\alpha) \dd\alpha,
+\end{equation}
+where $S_1(\alpha) := \sum_{X - 2Y < a \le X} \Lambda(a)\e(a\alpha)$ and $S_2(\alpha) := \sum_{b \le Y} \Lambda(b)\e(b\alpha)$ (with $\e(u) := \exp(2\pi i u)$); setting $Y = X$ and $S_1 = S_2 = S_X := \sum_{a \le X} \Lambda(a)\e(a\alpha)$ recovers the full count $R_2(2n)$.
+
+A classical theme in additive prime number theory is determining the shortest interval $(X - H, X]$ in which almost all even integers satisfy either the full asymptotic formula $R_2(2n) \sim \SG(2n)\,2n$ (or localized asymptotic $R_Y^*(2n) \sim \SG(2n) Y$) or at least the existence of a Goldbach representation $2n = p_1 + p_2$. Every post-1993 unconditional record factorizes cleanly into two scales:
+\begin{equation}
+  \label{eq:two-factor}
+  Y = X^{\theta_1 + o(1)}, \qquad H = Y^{\gamma + o(1)} = X^{\theta_1 \gamma + o(1)}, \qquad \gamma = 2\phi_{\mathrm{a.a.}},
+\end{equation}
+where the outer exponent $\theta_1$ is governed by prime distribution on $(X - 2Y, X]$ modulo \emph{polylogarithmic} moduli $q \le (\log X)^B$, while the inner exponent $\gamma = 2\phi_{\mathrm{a.a.}}$ is governed by minor-arc mean-square control on $b \le Y$ for \emph{power-level} fixed moduli $q \le M := H^{1/2} = Y^{\phi_{\mathrm{a.a.}}}$ at effective conductor-height $T^* := q T_q = Y^{1 - \phi_{\mathrm{a.a.}} + o(1)}$.
+
+In the pure asymptotic regime, Perelli and Pintz \cite{PerelliPintz1993} paired Huxley's zero-density exponent $12/5$ \cite{Huxley1972,Huxley1975} with the circle method to obtain $H > X^{1/3 + \varepsilon}$ for full $R_2(2n)$ and $H > X^{7/36 + \varepsilon}$ ($\frac{7}{36} = \frac{7}{12}\cdot\frac{1}{3}$) for localized $R_Y^*(2n)$. In the sieve-existence regime, replacing primes on $(X - 2Y, X]$ and $[1, Y]$ by Harman-sieve minorants yielded the sequence $7/48$ (Mikawa \cite{Mikawa1992}), $7/108$ (Jia \cite{Jia1996b}), $11/180$ (Harman \cite{Harman2007}), and the current peer-reviewed record $H > X^{7/120 + \varepsilon}$ ($\frac{7}{120} = \frac{21}{40}\cdot\frac{1}{9}$) of Grimmelt \cite{Grimmelt2022}, who introduced a nonnegative model lifting Baker--Harman--Pintz's $\theta_1 = 21/40 = 0.525$ \cite{BakerHarmanPintz2001} via Harman--Watt--Wong \cite{HarmanWattWong2004} while keeping Jia--Harman's inner exponent $\phi_{\mathrm{a.a.}} = 1/18$ ($\gamma = 1/9$). (For power-saving exceptional sets $E(X, H) \ll H^{1-\delta}$, Matom\"aki \cite{Matomaki2008} achieved $H > X^{1/5 + \varepsilon}$ using $q$-averaged log-free zero-density estimates.)
+
+Following Guth and Maynard's breakthrough large-value estimate for Dirichlet polynomials \cite{GuthMaynard2026},
+\begin{equation}
+  \label{eq:GM-LV}
+  R \le T^{o(1)} \left(N^2 V^{-2} + N^{18/5} V^{-4} + T N^{12/5} V^{-4}\right),
+\end{equation}
+which improved Huxley's $12/5$ zero-density bound for $\zeta(s)$ to $N(\sigma, T) \le T^{\frac{30(1-\sigma)}{13} + o(1)}$ (specifically $T^{\frac{15(1-\sigma)}{3+5\sigma}+o(1)}$ for $\sigma \ge 7/10$), and the unrefereed fixed-modulus character extension of Chen, Gupta, and Li \cite{ChenGuptaLi2025}, two natural questions arise:
+\begin{enumerate}
+  \item What sharp short-interval Goldbach asymptotics follow purely from fixed-modulus zero-density estimates (without requiring a $q$-averaged log-free extension), and how does this interact with a Quasi-GRH $\Re\rho \le \Theta$?
+  \item Can Guth--Maynard or fixed-$q$ character large-value estimates lower Grimmelt's inner sieve exponent $\phi_{\mathrm{a.a.}}$ strictly below $1/18$ ($\gamma < 1/9$), or does a structural obstruction isolate the outer and inner factors?
+\end{enumerate}
+
+The present paper resolves both questions completely. Table~\ref{tab:records} summarizes how our main theorems fit into the short-interval Goldbach landscape, strictly separating unconditional results from conditional reductions that depend on unrefereed preprints.
+
+\begin{table}[t]
+  \centering
+  \caption{Two-factor anatomy $\theta = \theta_1 \gamma$ ($\gamma = 2\phi_{\mathrm{a.a.}}$) of short-interval Goldbach records on $(X - H, X]$ with exceptional set $O_A(H(\log X)^{-A})$.}
+  \label{tab:records}
+  \small
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llllll@{}}
+    \toprule
+    Result & Type & $\theta_1$ & $\gamma = 2\phi_{\mathrm{a.a.}}$ & $\theta = \theta_1\gamma$ & Status \\
+    \midrule
+    Perelli--Pintz \cite{PerelliPintz1993} & Asymp. & $7/12$ & $1/3$ & $7/36 \approx 0.1944$ & Unconditional \\
+    Corollary~\ref{cor:tier12} (Tier 1) & Asymp. & $4/7$ & $2/7$ & $8/49 \approx 0.1633$ & Cond.\ on \cite{ChenGuptaLi2025} ($7/3$) \\
+    Corollary~\ref{cor:tier12} (Tier 2) & Asymp. & $17/30$ & $4/15$ & $34/225 \approx 0.1511$ & Cond.\ on \cite{ChenGuptaLi2025} ($30/13$) \\
+    \midrule
+    Mikawa \cite{Mikawa1992} & Exist. & $7/12$ & $1/4$ & $7/48 \approx 0.1458$ & Unconditional \\
+    Jia \cite{Jia1996b} & Exist. & $7/12$ & $1/9$ & $7/108 \approx 0.0648$ & Unconditional \\
+    Harman \cite{Harman2007} & Exist. & $11/20$ & $1/9$ & $11/180 \approx 0.0611$ & Unconditional \\
+    Grimmelt \cite{Grimmelt2022} & Exist. & $21/40$ & $1/9$ & $7/120 \approx 0.0583$ & Unconditional \\
+    Corollary~\ref{cor:transfer-13-225} & Exist. & $13/25$ & $1/9$ & $13/225 \approx 0.0578$ & Cond.\ on \cite{RunboLi2023,RunboLi2026} \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\subsection{Fixed-Modulus Gallagher Duality and Quasi-GRH Phase Diagram}
+
+For a constant $A_{\max} \in [2, 12/5]$ and a parameter $\kappa \in (0, 1]$, we write $\ZD(A_{\max}; \kappa)$ for the fixed-modulus zero-density hypothesis asserting that for every $\varepsilon' > 0$, all integers $q \ge 1$, all $T \ge 2$ with $q \le T^{\kappa}$, and all $\sigma \in [1/2, 1]$,
+\begin{equation}
+  \label{eq:ZD-hyp}
+  \sum_{\chi \bmod q} N(\sigma, T, \chi) \ll_{\varepsilon'} (qT)^{A_{\max}(1-\sigma) + \varepsilon'},
+\end{equation}
+where $N(\sigma, T, \chi)$ counts the zeros $\rho = \beta + i\gamma$ of $L(s, \chi)$ with $\beta \ge \sigma$ and $|\gamma| \le T$. (When $\kappa = 1$, we simply write $\ZD(A_{\max})$.)
+
+\begin{theorem}[Fixed-Modulus Gallagher Duality Reduction]
+  \label{thm:fixed-q-gallagher}
+  Let $A_{\max} \in [2, 12/5]$, and set
+  \[
+    \beta_0 := 1 - \frac{1}{A_{\max}}, \qquad
+    \gamma_0 := 2\left(1 - \frac{2}{A_{\max}}\right), \qquad
+    \kappa_0 := \frac{\gamma_0}{2 - 2\gamma_0} = \frac{A_{\max} - 2}{4 - A_{\max}}.
+  \]
+  Assume $\ZD(A_{\max}; \kappa)$ holds for some $\kappa > \kappa_0$. Then for every $A > 0$ and $\varepsilon > 0$:
+  \begin{enumerate}
+    \item \emph{(Full Goldbach asymptotic)} Whenever $H \ge X^{\gamma_0 + \varepsilon}$, all but $O_{A,\varepsilon}(H(\log X)^{-A})$ even integers $2n \in (X - H, X]$ satisfy
+    \[
+      R_2(2n) = \SG(2n)\,2n + O_{A,\varepsilon}\!\left(X(\log X)^{-A}\right).
+    \]
+    \item \emph{(Two-scale localized asymptotic)} Setting $Y := X^{\beta_0 + \varepsilon/2}$, whenever $H \ge X^{\beta_0 \gamma_0 + \varepsilon}$, all but $O_{A,\varepsilon}(H(\log X)^{-A})$ even integers $2n \in (X - H, X]$ satisfy
+    \[
+      R_Y^*(2n) = \SG(2n)\,Y + O_{A,\varepsilon}\!\left(Y(\log X)^{-A}\right).
+    \]
+  \end{enumerate}
+\end{theorem}
+
+Note that $\kappa_0$ evaluates to $1/4$ at Huxley's $A_{\max} = 12/5$ (recovering Perelli--Pintz \cite{PerelliPintz1993} unconditionally via \cite{Huxley1975}), to $1/5$ at $A_{\max} = 7/3$, and to $2/11$ at $A_{\max} = 30/13$. Applying Theorem~\ref{thm:fixed-q-gallagher} to the unrefereed fixed-modulus zero-density estimates of Chen, Gupta, and Li \cite{ChenGuptaLi2025} yields two tiers of conditional upgrades.
+
+\begin{corollary}[Conditional Tier~1 and Tier~2 Short-Interval Asymptotics]
+  \label{cor:tier12}
+  Let $A > 0$ and $\varepsilon > 0$.
+  \begin{enumerate}
+    \item \emph{(Tier~1, conditional on the unrefereed uniform bound $\ZD(7/3)$ of \cite{ChenGuptaLi2025})} The full Goldbach asymptotic holds for almost all $2n \in (X - H, X]$ with $O_{A,\varepsilon}(H(\log X)^{-A})$ exceptions whenever $H \ge X^{2/7 + \varepsilon}$ ($2/7 \approx 0.28571$), and the localized asymptotic $R_Y^*(2n) = \SG(2n)Y + O_{A,\varepsilon}(Y(\log X)^{-A})$ ($Y = X^{4/7 + \varepsilon/2}$) holds whenever $H \ge X^{8/49 + \varepsilon}$ ($8/49 \approx 0.16327$).
+    \item \emph{(Tier~2, conditional on the sharper unrefereed fixed-$q$ regime $\ZD(30/13; \kappa)$ for $\kappa > 2/11$ matching $A(\sigma) = \frac{15}{3 + 5\sigma}$ for $\sigma \ge 7/10$, as in Theorem~1.2 of \cite{ChenGuptaLi2025})} The short-interval prime number theorem modulo $q \le (\log X)^B$ holds for $Y \ge X^{17/30 + \varepsilon}$, the full Goldbach asymptotic holds for $H \ge X^{4/15 + \varepsilon}$ ($4/15 \approx 0.26667$), and the localized asymptotic holds for $H \ge X^{34/225 + \varepsilon}$ ($34/225 \approx 0.15111$).
+  \end{enumerate}
+\end{corollary}
+
+Next, suppose $\QGRH(\Theta)$ holds for a fixed $\Theta \in (1/2, 1)$: no Dirichlet $L$-function $L(s, \chi)$ has a zero with $\Re\rho > \Theta$. Pairing $\QGRH(\Theta)$ with Montgomery's unconditional fixed-modulus Ingham-type zero-density bound \cite[Theorem~12.1]{Montgomery1971} inside the proof of Theorem~\ref{thm:fixed-q-gallagher} produces a sharp continuous phase diagram across the entire critical strip.
+
+\begin{theorem}[Piecewise-Optimal Quasi-GRH Phase Diagram]
+  \label{thm:qgrh}
+  Fix $\Theta \in (1/2, 1)$ and assume $\QGRH(\Theta)$. Let $A > 0$ and $\varepsilon > 0$.
+  \begin{enumerate}
+    \item \emph{(Unconditional on $\QGRH(\Theta)$ alone)} On $\frac{1}{2} < \Theta \le \frac{3}{4}$, the short-interval PNT modulo $q \le (\log X)^B$ holds for $Y \ge X^{\frac{1 + \Theta}{3} + \varepsilon}$, the full Goldbach asymptotic holds with $O_{A,\varepsilon}(H(\log X)^{-A})$ exceptions for
+    \[
+      H \ge X^{\frac{4\Theta - 2}{3} + \varepsilon},
+    \]
+    and the localized asymptotic $R_Y^*(2n)$ ($Y = X^{\frac{1+\Theta}{3}+\varepsilon/2}$) holds for
+    \[
+      H \ge X^{\frac{(1 + \Theta)(4\Theta - 2)}{9} + \varepsilon}.
+    \]
+    For $\frac{3}{4} \le \Theta < 1$, these exponents plateau at Huxley's $(7/12, 1/3, 7/36)$.
+    \item \emph{(Combined with Tier~1 or Tier~2)} Under $\QGRH(\Theta)$ together with $\ZD(7/3)$ (Tier~1), the curve of Part~(1) applies on $\frac{1}{2} < \Theta \le \frac{5}{7}$ and plateaus at $(4/7, 2/7, 8/49)$ for $\Theta \ge \frac{5}{7}$. Under $\QGRH(\Theta)$ together with the Tier~2 envelope $\ZD(30/13; \kappa)$ ($\kappa > 2/11$, matching $A(\sigma) = \frac{15}{3 + 5\sigma}$ on $[7/10, 4/5]$), the crossover drops to $\Theta = \frac{7}{10}$ (meeting Huxley's $\frac{3}{3\sigma-1}$ at $\sigma = \frac{4}{5}$) and the exponents plateau at $(17/30, 4/15, 34/225)$ for all $\Theta \ge \frac{7}{10}$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{remark}
+  Using $\QGRH(\Theta)$ without zero-density estimates gives only the trivial bound $N(1/2, T_q, \chi) \ll T_q \log(qT_q)$, yielding the weaker full-interval exponent $\gamma > 4\Theta - 2$ (which reaches $1/2$ at $\Theta = 5/8$, above which Li and Liu's unrefereed fourth-moment bound \cite{LiLiu2026} gives $E(X) \ll_\Theta X^{1/2}(\log X)^{100}$ on $\Theta < 11/12$, while Heath-Brown's $k=3$ identity \cite{HeathBrown1982} gives localized $\gamma > 1/3$). Because Montgomery's unconditional exponent $\frac{3}{2-\Theta}$ strictly beats the trivial exponent $\frac{1}{1-\Theta}$ for every $\Theta > 1/2$, Theorem~\ref{thm:qgrh} sharpens the pure zero-free exponent $4\Theta - 2$ by an exact factor of~$3$ across $(1/2, 3/4]$ and keeps both full and localized short-interval thresholds strictly below $1/3$ and $7/36$ throughout $(1/2, 1)$.
+\end{remark}
+
+\subsection{Continuous-$\nu$ Dominance and the $\phi = 1/18$ Bilinear Type-II Obstruction}
+
+Our second main result explains unconditionally why the Guth--Maynard large-value breakthrough \cite{GuthMaynard2026} (and fixed-$q$ character extensions \cite{ChenGuptaLi2025}) dramatically sharpen \emph{asymptotic} short-interval Goldbach records while leaving the \emph{sieve-existence} inner threshold $\phi_{\mathrm{a.a.}} = 1/18$ ($\gamma = 1/9$) in Jia \cite{Jia1996b}, Harman \cite{Harman2007}, and Grimmelt \cite{Grimmelt2022} completely unchanged in bilinear Type-II sums.
+
+In fixed-modulus Gallagher duality at inner scale $M = H^{1/2} = Y^{\phi}$ ($q \le Y^\phi$, $T^* := q T_q = Y^{1 - \phi + \varepsilon_0}$), bilinear Type-II minor-arc control reduces to bounding
+\begin{equation}
+  \label{eq:typeII-goal}
+  \sum_{\chi \in \CalG_q} \int_{-T_q}^{T_q} \bigl|D_1(\tfrac{1}{2} + it, \chi)\, D_2(\tfrac{1}{2} + it, \chi)\bigr|^2 \dd t \ll_A Y(\log Y)^{-C},
+\end{equation}
+where $D_1$ has length $M = Y^\alpha$ ($\phi < \alpha \le 1/2$), $D_2$ has length $K = Y^{1 - \alpha}$, and both polynomials satisfy the zero-free upper bound $(\log Y)^{-C'}$ on $\CalG_q$. For a general fixed-$q$ Dirichlet polynomial of length $N = (T^*)^\nu$ ($\nu > 0$) with $|a_n| \le N^{o(1)}$ attaining magnitude $\ge N^\sigma$ ($\sigma \in [1/2, 1]$) on $R$ $1$-spaced points $(\chi_r, t_r)$ ($\chi_r \bmod q$, $|t_r| \le T_q$), define the three base-$T^*$ large-value exponent envelopes:
+\begin{align}
+  \label{eq:L-HLS}
+  L_{\mathrm{HLS}}(\sigma, \nu) &:= \max\bigl(\nu(2 - 2\sigma),\; 1 + \nu(1 - 2\sigma)\bigr)
+  &&\text{(Montgomery hybrid large sieve \cite{Montgomery1971})}, \\
+  \label{eq:L-Hux}
+  L_{\mathrm{Hux}}(\sigma, \nu) &:= \max\bigl(\nu(2 - 2\sigma),\; 1 + \nu(4 - 6\sigma)\bigr)
+  &&\text{(Huxley \cite{Huxley1975})}, \\
+  \label{eq:L-GM}
+  L_{\mathrm{GM}}(\sigma, \nu) &:= \max\bigl(\nu(2 - 2\sigma),\; \nu(\tfrac{18}{5} - 4\sigma),\; 1 + \nu(\tfrac{12}{5} - 4\sigma)\bigr) \\
+  &\qquad\text{(Guth--Maynard \cite{GuthMaynard2026}, $T \to T^*$)}.
+\end{align}
+Note that $L_{\mathrm{GM}}$ is the strongest possible fixed-$q$ target, strictly dominating the character large-value theorem of \cite{ChenGuptaLi2025} (which carries additional $q$-dependent terms and $N \ge (T^*)^{2/3}$).
+
+\begin{theorem}[Continuous-$\nu$ Dominance and $\phi \in {[1/18, 1/14]}$ Bilinear Type-II Obstruction]
+  \label{thm:GM-obstruction}
+  Unconditionally:
+  \begin{enumerate}
+    \item \emph{(Four-branch continuous-$\nu$ dominance)} Setting $E_{\mathrm{cl}}(\sigma) := \inf_{\nu > 0}\min(L_{\mathrm{HLS}}(\sigma,\nu), L_{\mathrm{Hux}}(\sigma,\nu)) = \min\bigl(2(1-\sigma),\,\frac{1-\sigma}{2\sigma-1}\bigr)$ and $E_{\mathrm{GM}}(\sigma) := \inf_{\nu > 0} L_{\mathrm{GM}}(\sigma, \nu)$, we have for every $\sigma \in [1/2, 1]$:
+    \begin{equation}
+      \label{eq:4branch}
+      E_{\mathrm{GM}}(\sigma) - E_{\mathrm{cl}}(\sigma) =
+      \begin{cases}
+        2\sigma - 1 \ge 0, & \frac{1}{2} \le \sigma \le \frac{3}{5}, \\[4pt]
+        \frac{4}{3}\bigl(\frac{3}{4} - \sigma\bigr) \ge 0, & \frac{3}{5} \le \sigma \le \frac{3}{4}, \\[4pt]
+        \frac{(4\sigma - 3)(4 - 5\sigma)}{3(2\sigma - 1)} \ge 0, & \frac{3}{4} \le \sigma \le \frac{4}{5}, \\[4pt]
+        \frac{(1 - \sigma)(5\sigma - 4)}{(5\sigma - 1)(2\sigma - 1)} \ge 0, & \frac{4}{5} \le \sigma \le 1,
+      \end{cases}
+    \end{equation}
+    with equality if and only if $\sigma \in \{1/2, 3/4, 4/5, 1\}$. In particular, $L_{\mathrm{GM}}(\sigma,\nu) < \min(L_{\mathrm{HLS}}, L_{\mathrm{Hux}})$ holds only inside the narrow vertical strip $\frac{7}{10} < \sigma < \frac{4}{5}$ and strictly sub-unit length range $\nu < (\frac{13}{5} - 2\sigma)^{-1}$ (specifically $\nu < \frac{10}{11}$ at $\sigma = \frac{3}{4}$).
+    \item \emph{(Exact fixed-$q$ bilinear Type-II thresholds at $\phi = 1/18$ and phase transition)} Combining on every dyadic level set $(|D_1| \sim M^{\sigma_1 - 1/2}, |D_2| \sim K^{\sigma_2 - 1/2})$ the hybrid large sieve on $D_1$ or $D_2$, Hal\'asz--Montgomery $L^4$ duality (Proposition~\ref{prop:HM-L4}), and simultaneous bilinear large values over all integer powers $k \ge 1$ on both $D_1$ and $D_2$:
+    \begin{itemize}
+      \item For every $\phi \in (0, 1/2)$, the upper band $[\frac{1-\phi}{2}, \frac{1}{2}]$ is admissible by the hybrid large sieve alone (via $k = 2$ on both $D_1$ and $D_2$).
+      \item At Grimmelt's threshold $\phi = 1/18$, the exact lower-band admissibility endpoints are $\alpha = \frac{8}{93} \approx 0.086022$ for $L_{\mathrm{HLS}}$ alone, and $\alpha = \frac{16}{135} \approx 0.118519$ for \emph{both} $L_{\mathrm{Hux}}$ and $L_{\mathrm{GM}}$.
+      \item Evaluated over all exact piecewise-linear breakpoints on the $0.001$-grid in $\alpha \in (\phi, 1/2)$, $L_{\mathrm{GM}}$ produces \textbf{zero} new admissible $\alpha$-points over $L_{\mathrm{Hux}}$ across $\phi \in \{1/18, 1/17, 1/15, 1/14\}$, exhibits phase-transition onset at $\phi = 1/13$ ($3$ new points on $[0.183, 0.185]$), and closes the entire Type-II gap to $\frac{1}{2}$ at $\phi = 1/7$ (all $357/357$ grid points; Table~\ref{tab:typeII-phase}).
+    \end{itemize}
+  \end{enumerate}
+\end{theorem}
+
+\subsection{Polylogarithmic-$q$ Transfer into Grimmelt's Nonnegative Model}
+
+While Theorem~\ref{thm:GM-obstruction} blocks any black-box improvement to the inner factor $\gamma = 1/9$ from Guth--Maynard large values alone, the outer factor $\theta_1$ requires equidistribution only modulo polylogarithmic moduli $q \le (\log X)^B$. We prove that any rough Harman-sieve prime minorant with open-margin power savings transfers automatically into Grimmelt's nonnegative-model framework \cite{Grimmelt2022}.
+
+\begin{theorem}[Polylogarithmic-$q$ Transfer Lemma]
+  \label{thm:transfer}
+  Let $\theta_1 \in (1/2, 21/40]$ and $B > 0$. Suppose that for every $\delta > 0$ there exists a Harman-sieve prime minorant $\rho_1^-(n) \le \mathbf{1}_{n \text{ prime}}$ on $(X - 2Y, X]$ ($Y = X^{\theta_1 + \delta}$), supported on $z_0$-rough integers with $z_0 > (\log X)^B$, achieving $\sum_{X-2Y < n \le X} \rho_1^-(n) \ge c(\delta)\, Y / \log X$ using only:
+  \begin{enumerate}
+    \item general bounded-coefficient Dirichlet-polynomial large-value and mean-value estimates (Hal\'asz--Montgomery, Huxley, Heath-Brown, Guth--Maynard \cite{GuthMaynard2026});
+    \item Watt's fourth-moment mean value and bilinear/trilinear Type~I/II/III exponential-sum bounds with $O(1)$ smooth variables possessing a strict power saving $O_\delta(Y X^{-\eta(\delta)})$ at $\theta_1 + \delta$; and
+    \item the Vinogradov--Korobov zero-free region on $|t| \le T_0 := \exp(c(\log X)^{1/3})$.
+  \end{enumerate}
+  Then for every fixed $A, B > 0$, $\rho_1^-$ satisfies major-arc equidistribution
+  \[
+    \sum_{X - 2Y < n \le X} \rho_1^-(n)\chi(n)
+    = \delta_{\chi = \chi_0} \sum_{X - 2Y < n \le X} \rho_1^-(n) + O_{A,B,\delta}\!\left(Y(\log X)^{-A}\right)
+  \]
+  uniformly for all $1 \le q \le (\log X)^B$ and all $\chi \bmod q$. Plugging $\rho_1^-$ into Grimmelt's nonnegative model \cite{Grimmelt2022} (with unchanged inner factor $\gamma = 1/9$) yields $E(X, H) \ll_{A,\varepsilon} H(\log X)^{-A}$ for every $H > X^{\theta_1/9 + \varepsilon}$.
+\end{theorem}
+
+\begin{corollary}[Conditional Improvement Below $7/120$]
+  \label{cor:transfer-13-225}
+  Conditional on the unrefereed Harman-sieve positivity of Runbo Li \cite{RunboLi2023} (together with the trilinear improvements of \cite{RunboLi2026,MatomakiPandeyPliegoTeravainenWang2026}) at $\theta_1 = 0.52 = 13/25$, almost all even integers in $(X - H, X]$ are sums of two primes (with $O_{A,\varepsilon}(H(\log X)^{-A})$ exceptions) whenever
+  \[
+    H > X^{\frac{13}{225} + \varepsilon} \qquad \left(\frac{13}{225} \approx 0.057778 < \frac{7}{120} \approx 0.058333\right).
+  \]
+\end{corollary}
+
+\section{Gevrey-$2$ Smoothing and Short-Interval PNT Modulo $q \le (\log X)^B$}
+\label{sec:prelim}
+
+We begin by recording an explicit Gevrey-$2$ test kernel whose Mellin transform exhibits stretched-exponential decay with completely uniform constants (eliminating any $r$-dependent implicit constants when truncating zero sums), together with the short-interval prime number theorem in arithmetic progressions under $\ZD(A_{\max})$.
+
+\begin{lemma}[Explicit Gevrey-$2$ Kernel and Uniform Mellin Decay]
+  \label{lem:gevrey2}
+  Let $\Phi(v) := c_1 \exp\bigl(-(1 - v^2)^{-1}\bigr)\mathbf{1}_{|v| < 1}$, where $c_1 > 0$ is normalized so that $\int_{-1}^1 \Phi(v)\dd v = 1$. Then there exist absolute constants $C_\Phi \ge 1$ and $c_\Phi, c_0 > 0$ such that:
+  \begin{enumerate}
+    \item $|\widehat{\Phi}(v)| \ge \frac{1}{2}$ for all $|v| \le c_0$, and $\|\Phi^{(r)}\|_\infty \le C_\Phi^{r+1} (r!)^2$ for every integer $r \ge 0$.
+    \item For every $h \ge 1$ and $t \in \mathbb{R}$,
+    \begin{equation}
+      \label{eq:gevrey-poisson}
+      \frac{1}{h} \sum_{b \in \mathbb{Z}} \Phi\!\left(\frac{b - t}{h}\right) = 1 + O\!\left(\exp(-c_\Phi h^{1/2})\right).
+    \end{equation}
+    \item For all $t > 0$ and $0 < h \le t/4$, the Mellin transform
+    \[
+      K_{t, h}(s) := \int_0^\infty \frac{1}{h}\,\Phi\!\left(\frac{u - t}{h}\right) u^{s - 1}\dd u
+      = \int_{-1}^1 \Phi(v)\,(t + hv)^{s - 1}\dd v
+    \]
+    satisfies $K_{t, h}(1) = 1$ and, uniformly for $\sigma \in [-1/2, 2]$ and $u \in \mathbb{R}$,
+    \begin{equation}
+      \label{eq:gevrey-mellin}
+      \bigl|K_{t, h}(\sigma + iu)\bigr| \ll t^{\sigma - 1} \exp\!\left(-c_\Phi \left(\frac{h|u|}{t}\right)^{1/2}\right).
+    \end{equation}
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  Since $\widehat{\Phi}(0) = 1$ and $\widehat{\Phi}$ is continuous, $|\widehat{\Phi}(v)| \ge \frac{1}{2}$ on $|v| \le c_0$ for an absolute $c_0 > 0$. For the Gevrey-$2$ derivative bound, observe that $g(x) := \e^{-1/x}$ on $(0, \infty)$ extends holomorphically to the disk $|z - x| \le x/2$, where $\Re(1/z) = \Re(\bar{z})/|z|^2 \ge \frac{x/2}{(3x/2)^2} = \frac{2}{9x}$. By Cauchy's integral formula on $|z - x| = x/2$ and the elementary inequality $\sup_{x > 0} x^{-r}\e^{-2/(9x)} = (9r/(2\e))^r$, we obtain $|g^{(r)}(x)| \le r!\,(x/2)^{-r}\e^{-2/(9x)} \le C_0^{r+1} (r!)^2$. Because $\Phi(v) = c_1 g(1 - v) g(1 + v)\mathbf{1}_{|v|<1}$, Leibniz's rule gives $\|\Phi^{(r)}\|_\infty \le C_\Phi^{r+1}(r!)^2$.
+
+  For Part~(2), integrating by parts $r$ times gives $|\widehat{\Phi}(\xi)| \le 2 C_\Phi (C_\Phi r^2 / (2\pi|\xi|))^r$; choosing $r = \lfloor (2\pi|\xi|/(\e^2 C_\Phi))^{1/2}\rfloor$ yields $|\widehat{\Phi}(\xi)| \ll \exp(-c_\Phi' |\xi|^{1/2})$, and Poisson summation $\frac{1}{h}\sum_{b\in\mathbb{Z}}\Phi(\frac{b-t}{h}) = 1 + \sum_{m \neq 0} \widehat{\Phi}(mh)\e(-mt)$ immediately yields \eqref{eq:gevrey-poisson}.
+
+  For Part~(3), $K_{t, h}(1) = \int_{-1}^1 \Phi(v)\dd v = 1$ is immediate, and for $h|u|/t \le 2\e^2 C_\Phi$ the bound \eqref{eq:gevrey-mellin} is trivial since $t + hv \in [3t/4, 5t/4]$. When $h|u|/t > 2\e^2 C_\Phi$, integrating by parts $r \ge 1$ times yields
+  \[
+    K_{t, h}(s) = \frac{(-1)^r}{h^r s(s+1)\cdots(s+r-1)} \int_{-1}^1 \Phi^{(r)}(v)\,(t + hv)^{s + r - 1}\dd v.
+  \]
+  Since $|s(s+1)\cdots(s+r-1)| \ge |u|^r$ and $|t + hv|^{\sigma + r - 1} \le (2t)^{\sigma + r - 1}$, Part~(1) gives
+  \[
+    |K_{t, h}(\sigma + iu)| \le 2 C_\Phi (2t)^{\sigma - 1} \left(\frac{2 C_\Phi t r^2}{h|u|}\right)^r.
+  \]
+  Setting $r := \lfloor (h|u| / (2\e^2 C_\Phi t))^{1/2}\rfloor \ge 1$ makes the parenthesis $\le \e^{-2}$, proving \eqref{eq:gevrey-mellin}.
+\end{proof}
+
+\begin{lemma}[Short-Interval PNT Modulo $q \le (\log X)^B$ Under $\ZD(A_{\max})$]
+  \label{lem:short-pnt}
+  Let $A_{\max} \in [2, 12/5]$ and assume $\ZD(A_{\max}; \kappa)$ holds for some $\kappa > 0$. Fix $A, B > 0$ and $\delta \in (0, 1/10)$, and set $\beta := 1 - \frac{1}{A_{\max}} + \delta$ and $Y := X^\beta$. Then uniformly for all $1 \le q \le (\log X)^B$, all $(r, q) = 1$, and all $u \in [X - 2Y, X]$,
+  \[
+    \psi(u; q, r) - \psi(X - 2Y; q, r) = \frac{u - (X - 2Y)}{\varphi(q)} + O_{A, B, \delta}\!\left(Y(\log X)^{-A}\right).
+  \]
+\end{lemma}
+
+\begin{proof}
+  Set $h := u - (X - 2Y) \in [0, 2Y]$. If $h \le Y(\log X)^{-A-2}$, the Brun--Titchmarsh inequality gives $\ll h\log X \ll Y(\log X)^{-A-1}$. Otherwise, expand by Dirichlet characters modulo $q$ and apply the truncated explicit formula at height $T := \frac{X}{Y}(\log X)^{A+B+10} = X^{1-\beta}(\log X)^{A+B+10}$ (note $q \le (\log X)^B \le T^\kappa$ for all large $X$):
+  \[
+    \psi(u; q, r) - \psi(X - 2Y; q, r) - \frac{h}{\varphi(q)}
+    = -\frac{1}{\varphi(q)} \sum_{\chi \bmod q} \bar{\chi}(r) \sum_{|\gamma| \le T} \frac{u^\rho - (X - 2Y)^\rho}{\rho} + O\!\left(\frac{X(\log X)^2}{T}\right).
+  \]
+  The truncation error is $O(Y(\log X)^{-A-B-8})$, and each zero satisfies $\left|\frac{u^\rho - (X-2Y)^\rho}{\rho}\right| = \left|\int_{X-2Y}^u t^{\rho-1}\dd t\right| \le 2Y X^{\sigma-1}$.
+
+  For $|\gamma| \ge 10$, Khale's explicit Vinogradov--Korobov zero-free region for Dirichlet $L$-functions \cite{Khale2024} ($1 - \sigma \ge (10.5\log q + 61.5(\log|\gamma|)^{2/3}(\log\log|\gamma|)^{1/3})^{-1}$) gives $1 - \sigma \ge c_0'(\log X)^{-2/3}(\log\log X)^{-1/3}$ uniformly for $q \le (\log X)^B$. For $|\gamma| < 10$, Siegel's theorem gives $1 - \sigma \ge c(\varepsilon_1) q^{-\varepsilon_1} \gg (\log X)^{-1/3}$ upon taking $\varepsilon_1 = (3B)^{-1}$. Thus every zero with $|\gamma| \le T$ has $\sigma \le 1 - \eta(X)$, where $\eta(X) := c_0'(\log X)^{-2/3}(\log\log X)^{-1/3}$.
+
+  Split the zero sum by partial summation into three ranges using $\sigma_0 := \max\bigl(\frac{9}{10}, 1 - \frac{\delta}{4}\bigr)$:
+  \begin{itemize}
+    \item \emph{Range~0 ($0 < \sigma < 1/2$):} There are $O(qT\log X)$ zeros, each contributing $\le X^{-1/2}$; dividing by $\varphi(q)$ yields $\ll T X^{-1/2}(\log X)^2 = X^{1/2 - \beta + o(1)} \ll X^{-\delta/2}$ since $\beta \ge 1/2 + \delta$.
+    \item \emph{Range~I ($1/2 \le \sigma \le \sigma_0$):} Here $1 - \sigma \ge 1 - \sigma_0 = \min(1/10, \delta/4)$, and $A_{\max}(1 - \beta) = A_{\max}(A_{\max}^{-1} - \delta) = 1 - A_{\max}\delta \le 1 - 2\delta$. Applying $\ZD(A_{\max}; \kappa)$ with $\varepsilon' := \frac{\delta}{4}(1 - \sigma_0)$ gives
+    \[
+      (qT)^{A_{\max}(1-\sigma) + \varepsilon'} X^{-(1-\sigma)}
+      \le X^{-2\delta(1-\sigma_0) + \frac{\delta}{4}(1-\sigma_0) + o(1)}
+      = X^{-\frac{7}{4}\delta(1-\sigma_0) + o(1)} \ll_A (\log X)^{-A-2}.
+    \]
+    \item \emph{Range~II ($\sigma_0 < \sigma \le 1 - \eta(X)$):} Since $\sigma_0 \ge \frac{9}{10} > \frac{4}{5}$, Montgomery's unconditional density estimate \cite[Theorem~12.1]{Montgomery1971} (cf.\ \cite{Huxley1975}) gives $\sum_{\chi \bmod q} N(\sigma, T, \chi) \ll (qT)^{\frac{2(1-\sigma)}{\sigma}}(\log qT)^{14}$. Because $A_{\max} \ge 2$ implies $1 - \beta \le \frac{1}{2} - \delta$, we have
+    \[
+      \frac{2}{\sigma}(1 - \beta) \le \frac{2(\frac{1}{2} - \delta)}{1 - \frac{\delta}{4}} = \frac{1 - 2\delta}{1 - \frac{\delta}{4}} \le 1 - \frac{7}{4}\delta,
+    \]
+    whence
+    \begin{multline*}
+      (qT)^{\frac{2}{\sigma}(1-\sigma)} X^{-(1-\sigma)}(\log X)^{14}
+      \ll_{A,B} X^{-\frac{7}{4}\delta\eta(X)}(\log X)^{O_{A,B}(1)} \\
+      \ll \exp\!\left(-c'' (\log X)^{1/3}(\log\log X)^{-1/3}\right)
+      \ll_A (\log X)^{-A-2}.
+    \end{multline*}
+  \end{itemize}
+  Multiplying by $2Y\log X$ completes the proof.
+\end{proof}
+
+\section{Proof of Fixed-Modulus Gallagher Duality and Quasi-GRH Phase Diagram}
+\label{sec:gallagher}
+
+\subsection{Proof of Theorem~\ref{thm:fixed-q-gallagher}}
+
+Without loss of generality we may assume $H \le Y^{1/2}$ (otherwise we partition $(X - H, X]$ into sub-intervals of length $\le Y^{1/2}$) and take $\delta \in (0, \delta_{\max}]$, where $\delta_{\max} := \min\bigl(\frac{1}{10},\; \frac{\kappa(2 - 2\gamma_0) - \gamma_0}{1 + 2\kappa}\bigr) > 0$ (shrinking $H$ via sub-interval partitioning if needed). Write $H = Y^{\gamma}$ with $\gamma := \gamma_0 + \delta = 2(1 - 2/A_{\max}) + \delta$, where in Part~(1) we set $Y = X$, $S_1 = S_2 = S_X$, and in Part~(2) we set $Y = X^{\beta_0 + \varepsilon/2}$ (choosing $\delta = \min(\varepsilon / 4, \delta_{\max})$ so $Y^{\gamma_0 + \delta} \le X^{\beta_0 \gamma_0 + \varepsilon}$). Fix $\varepsilon_0 := \frac{\delta}{16}$ and $\sigma_0 := \max(\frac{9}{10}, 1 - \frac{\delta}{4})$, and define the strictly \emph{acyclic} constant hierarchy
+\begin{equation}
+  \label{eq:acyclic}
+  \begin{aligned}
+  (A, \delta)
+  &\;\longrightarrow\; K := 3A + 25
+  \;\longrightarrow\; C := \left\lceil \frac{4}{\delta}(3A + 50)\right\rceil \\
+  &\;\longrightarrow\; B := 4 c_G C + 3A + 40
+  \;\longrightarrow\; X_0(A, \delta, K, C, B),
+  \end{aligned}
+\end{equation}
+where $c_G > 0$ is Gallagher's absolute log-free zero-density constant \cite[Theorem~6]{Gallagher1970}. Note in particular that $B > K$, which will simultaneously guarantee the absence of an $x = 0$ singularity on both the far minor arcs and every dyadic collar shell. Set $Q := (\log Y)^B$, and dissect $[0, 1] = \Maj(Q) \sqcup \Col \sqcup \Min^*$ into:
+\begin{itemize}
+  \item \emph{Major arcs:} $\Maj(Q) := \bigcup_{q \le Q} \bigcup_{(a,q)=1} \bigl[\frac{a}{q} - \frac{Q}{Y}, \frac{a}{q} + \frac{Q}{Y}\bigr]$.
+  \item \emph{Collar:} $\Col := \bigcup_{q \le Q} \bigcup_{(a,q)=1} \bigl\{\frac{a}{q} + \beta : \frac{Q}{Y} < |\beta| \le \frac{Q}{H}\bigr\}$ (pairwise disjoint and separated by at least $\frac{1}{Q^2} - \frac{2Q}{H} \ge \frac{1}{2Q^2} > \frac{1}{H}$ for $X \ge X_0$).
+  \item \emph{Far minor arcs:} $\Min^* := [0, 1] \setminus (\Maj(Q) \cup \Col)$.
+\end{itemize}
+
+\textbf{Step 1 (Major arcs $\Maj(Q)$ and singular-series tail).}
+By Lemma~\ref{lem:short-pnt} (or Siegel--Walfisz when $Y = X$) and summation by parts on $|\beta| \le Q/Y$, we obtain for every even $2n \in (X - H, X]$:
+\[
+  \int_{\Maj(Q)} S_1(\alpha) S_2(\alpha) \e(-2n\alpha)\dd\alpha
+  = \SG_Q(2n) Y_{\mathrm{main}} + O_{A,\delta}\!\left(Y(\log X)^{-A}\right),
+\]
+where $\SG_Q(2n) := \sum_{q \le Q} \frac{\mu(q)^2}{\varphi(q)^2} c_q(2n)$ and $Y_{\mathrm{main}} = 2n$ in Part~(1) (resp.\ $Y_{\mathrm{main}} = Y$ in Part~(2)). To bound the tail $\SG(2n) - \SG_Q(2n)$ on average over $2n \in (X - H, X]$, factor $q = d m$ with $d = (q, 2n)$ and $(m, 2n) = 1$, noting $|c_q(2n)| = \varphi(d)$ for squarefree $q$:
+\begin{itemize}
+  \item Divisors $d > H$: Rankin's trick at $\sigma = 1/2$ gives $\sum_{d \mid 2n,\, d > H} \frac{\mu(d)^2}{\varphi(d)} \le H^{-1/2}\prod_{p \mid 2n}(1 + \frac{p^{1/2}}{p-1}) \le H^{-1/2} 3^{\omega(2n)} \ll_\delta H^{-1/2} X^{\delta/8} \ll X^{-\delta/4}$ uniformly for all $2n \le X$.
+  \item Divisors $d \le H$: Each $d$ divides at most $\frac{H}{d} + 1 \le \frac{2H}{d}$ even integers in $(X - H, X]$. Splitting $Q^{1/2} < d \le H$ (contributing $\ll H Q^{-1/2}\log Q$) and $d \le Q^{1/2}$ (forcing $m > Q/d \ge Q^{1/2}$, contributing $\ll H Q^{-1}(\log Q)^2$) yields $\frac{1}{H}\sum_{X - H < 2n \le X} |\SG(2n) - \SG_Q(2n)| \ll Q^{-1/2}\log Q$.
+\end{itemize}
+By Markov's inequality, $|\SG(2n) - \SG_Q(2n)| \le (\log X)^{-A}$ for all but $O_A(H(\log X)^{-A})$ even $2n \in (X - H, X]$ (since $B/2 > 2A$).
+
+\textbf{Step 2 (Fej\'er majorant and dyadic truncation fixing $x = 0$).}
+Let $w_H(\gamma) := H(1 - H|\gamma|)\mathbf{1}_{|\gamma| \le 1/H}$. Since $\int_{-1/H}^{1/H} w_H(\gamma)\e(u\gamma)\dd\gamma = (\frac{\sin(\pi u/H)}{\pi u/H})^2 \ge \frac{4}{\pi^2}$ for $|u| \le H/2$, we have $\mathbf{1}_{X - H < 2n \le X} \le \frac{\pi^2}{4}\int_{-1/H}^{1/H} w_H(\gamma)\e((2n - X + H/2)\gamma)\dd\gamma$. For $\mathcal{E} \in \{\Col, \Min^*\}$, expanding the square and applying AM--GM ($2|S_1(\alpha)S_2(\alpha)S_1(\beta)S_2(\beta)| \le |S_1(\alpha)|^2|S_2(\beta)|^2 + |S_1(\beta)|^2|S_2(\alpha)|^2$) yields
+\begin{multline*}
+  \sum_{X - H < 2n \le X} \left|\int_{\mathcal{E}} S_1(\alpha)S_2(\alpha)\e(-2n\alpha)\dd\alpha\right|^2 \\
+  \le \frac{\pi^2}{4}\int_{\mathcal{E}} |S_1(\alpha)|^2 \left(\int_{\substack{\beta \in \mathcal{E} \\ |\beta - \alpha| \le 1/H}} |S_2(\beta)|^2 w_H(\beta - \alpha)\dd\beta\right)\dd\alpha.
+\end{multline*}
+Using $0 \le w_H \le H$, $\int_0^1 |S_1(\alpha)|^2\dd\alpha \ll Y(\log X)^2$, and Markov's inequality on $|I_{\mathcal{E}}(2n)| \ge Y(\log X)^{-A}$, it suffices to prove both
+\begin{align}
+  \label{eq:goal-collar}
+  \sup_{q \le Q,\,(a,q)=1} \int_{Q/Y < |\eta| \le Q/H} \left|S_2\!\left(\frac{a}{q} + \eta\right)\right|^2 \dd\eta &\ll_{A,\delta} Y(\log X)^{-3A - 4}, \\
+  \label{eq:goal-minor}
+  \sup_{\alpha \in \Min^*} \int_{-1/H}^{1/H} \bigl|S_2(\alpha + \gamma)\bigr|^2 \dd\gamma &\ll_{A,\delta} Y(\log X)^{-3A - 4},
+\end{align}
+where in \eqref{eq:goal-collar} we used the $\ge \frac{1}{2Q^2} > \frac{1}{H}$ separation between distinct collar arcs.
+
+To eliminate any singularity near $x = 0$ prior to applying Gallagher's lemma, split $S_2(\beta) = S_2^{\mathrm{lo}}(\beta) + S_2^{\mathrm{hi}}(\beta)$ at $Y_0 := Y(\log Y)^{-K}$, where $S_2^{\mathrm{lo}}(\beta) := \sum_{b \le Y_0} \Lambda(b)\e(b\beta)$ and $S_2^{\mathrm{hi}}(\beta) := \sum_{Y_0 < b \le Y} \Lambda(b)\e(b\beta)$. By Parseval over $[0, 1]$,
+\[
+  \int_{-1/H}^{1/H} \bigl|S_2^{\mathrm{lo}}(\alpha + \gamma)\bigr|^2\dd\gamma
+  \le \int_0^1 \bigl|S_2^{\mathrm{lo}}(\beta)\bigr|^2\dd\beta
+  \ll Y_0 \log Y = Y(\log Y)^{1 - K} = Y(\log Y)^{-3A - 24}.
+\]
+Thus it suffices to prove \eqref{eq:goal-collar} and \eqref{eq:goal-minor} with $S_2^{\mathrm{hi}}$ in place of $S_2$.
+
+\textbf{Step 3 (Fixed-$q$ Gevrey-$2$ Gallagher duality and $\CalB_q$ separation on $\Min^*$).}
+Fix $\alpha \in \Min^*$. By Dirichlet's approximation theorem with $M := H^{1/2}$, there exist $1 \le q \le H^{1/2}$ and $(a, q) = 1$ with $\alpha = \frac{a}{q} + \beta$ and $|\beta| \le \frac{1}{q H^{1/2}}$. For $|\gamma| \le 1/H$, the shifted offset $\eta := \beta + \gamma$ satisfies
+\[
+  |\eta| \le U_q := |\beta| + \frac{1}{H} \le \frac{2}{q H^{1/2}} \qquad (\text{since } q \le H^{1/2}).
+\]
+Expand $S_2^{\mathrm{hi}}(\frac{a}{q}+\eta) = \frac{\mu(q)}{\varphi(q)} v_2^{\mathrm{hi}}(\eta) + \frac{1}{\varphi(q)}\sum_{\chi \bmod q}\tau(\bar{\chi})\chi(a) E_2^{\mathrm{hi}}(\chi, \eta) + O(\omega(q)\log Y)$, where $v_2^{\mathrm{hi}}(\eta) := \sum_{Y_0 < b \le Y} \e(b\eta)$, $E_2^{\mathrm{hi}}(\chi_0, \eta) := \sum_{Y_0 < b \le Y} (\Lambda(b)-1)\e(b\eta)$, and $E_2^{\mathrm{hi}}(\chi, \eta) := \sum_{Y_0 < b \le Y}\Lambda(b)\chi(b)\e(b\eta)$ for $\chi \neq \chi_0$.
+\begin{enumerate}
+  \item \emph{Principal main term $\frac{\mu(q)}{\varphi(q)} v_2^{\mathrm{hi}}(\eta)$:} If $q > Q$, Parseval gives $\frac{\mu(q)^2}{\varphi(q)^2}\int_0^1 |v_2^{\mathrm{hi}}|^2 \le \frac{Y}{\varphi(q)^2} \ll Y(\log Y)^{-2B+1}$. If $q \le Q$, then $\alpha \notin \Maj(Q) \cup \Col$ forces $|\beta| > Q/H$, so $|\eta| \ge \frac{Q}{2H}$, giving $\frac{\mu(q)^2}{\varphi(q)^2}\int_{\beta-1/H}^{\beta+1/H}|v_2^{\mathrm{hi}}(\eta)|^2\dd\eta \ll \frac{1}{\varphi(q)^2}\cdot\frac{2}{H}\cdot(\frac{H}{Q})^2 \ll Y Q^{-2}$.
+
+  \item \emph{Gevrey-$2$ smoothing scale and $\CalB_q / \CalG_q$ partition:} Let $\Phi$, $c_0$, $c_\Phi$ be as in Lemma~\ref{lem:gevrey2}, and set
+  \begin{equation}
+    \label{eq:hq-Tq}
+    h_q := \frac{c_0}{U_q} = \frac{c_0}{2}\, q H^{1/2} \le \frac{c_0}{2} H \le \frac{c_0}{2} Y^{1/2},
+    \qquad
+    T_q := \frac{Y}{h_q} Y^{\varepsilon_0},
+  \end{equation}
+  so that $q T_q = \frac{2}{c_0} Y^{1 - \gamma/2 + \varepsilon_0}$ and $T_q \ge \frac{2}{c_0} Y^{1 - \gamma + \varepsilon_0}$ (since $q \le H^{1/2}$). Because $\delta \le \delta_{\max} \le \frac{\kappa(2 - 2\gamma_0) - \gamma_0}{1 + 2\kappa}$, we have $\frac{\gamma}{2} \le \kappa(1 - \gamma) < \kappa(1 - \gamma + \varepsilon_0)$, whence $q \le Y^{\gamma/2} \le T_q^\kappa$ for all $X \ge X_0$! Note also that $q^2 T_q = q(qT_q) \le \frac{2}{c_0} Y^{1 + \varepsilon_0} \le Y^2$ for $X \ge X_0$.
+
+  Partition the characters modulo $q$ into the rare near-$\sigma=1$ set
+  \[
+    \CalB_q := \left\{\chi \bmod q : L(s, \chi) \text{ has a zero } \rho = \sigma + i\gamma \text{ with } \sigma > 1 - \frac{C\log\log Y}{\log Y},\; |\gamma| \le T_q\right\}
+  \]
+  and $\CalG_q := \{\chi \bmod q\} \setminus \CalB_q$, splitting $J(\alpha) := \int_{-U_q}^{U_q}\bigl|\frac{1}{\varphi(q)}\sum_\chi \tau(\bar{\chi})\chi(a) E_2^{\mathrm{hi}}(\chi,\eta)\bigr|^2\dd\eta \le 2 J_{\CalB}(\alpha) + 2 J_{\CalG}(\alpha)$.
+
+  \item \emph{Bounding $J_{\CalB}(\alpha)$ via Gallagher's log-free density:} If $q \le Q = (\log Y)^B$, then Khale's zero-free region \cite{Khale2024} plus Siegel's theorem gives $1 - \sigma \ge c_0'(\log Y)^{-2/3}(\log\log Y)^{-1/3} \gg \frac{C\log\log Y}{\log Y}$, so $\CalB_q = \emptyset$ and $J_{\CalB}(\alpha) = 0$. If $Q < q \le H^{1/2}$, applying Cauchy--Schwarz over $\chi \in \CalB_q$ and Parseval over $[0, 1]$ ($\int_0^1 |E_2^{\mathrm{hi}}(\chi, \eta)|^2\dd\eta \le 2Y\log Y$) gives
+  \[
+    J_{\CalB}(\alpha) \le \frac{q\,|\CalB_q|}{\varphi(q)^2}\sum_{\chi \in \CalB_q} \int_0^1 |E_2^{\mathrm{hi}}(\chi,\eta)|^2\dd\eta
+    \ll \frac{|\CalB_q|^2 (\log Y)^2}{Q}\, Y.
+  \]
+  Because every $\chi \bmod q$ is induced by a primitive character $\chi^* \bmod q^*$ with $q^* \mid q$ sharing the exact same nontrivial zeros, Gallagher's log-free density theorem \cite[Theorem~6]{Gallagher1970} yields
+  \[
+    |\CalB_q| \le \sum_{q' \le q} \sum_{\chi \bmod q'}^* N\!\left(1 - \frac{C\log\log Y}{\log Y},\, T_q,\, \chi\right)
+    \ll (q^2 T_q)^{c_G \frac{C\log\log Y}{\log Y}} \le (\log Y)^{2 c_G C}.
+  \]
+  By \eqref{eq:acyclic}, $B = 4c_G C + 3A + 40$, so $J_{\CalB}(\alpha) \ll Y(\log Y)^{4c_G C + 2 - B} = Y(\log Y)^{-3A - 38}$.
+
+  \item \emph{Bounding $J_{\CalG}(\alpha)$ via Gevrey-$2$ Plancherel and Mellin shift:} By Cauchy--Schwarz over $\chi \in \CalG_q$, $|\tau(\bar{\chi})| \le q^{1/2}$, and Plancherel in $t \in \mathbb{R}$ using $|\widehat{\Phi}(\eta h_q)| \ge \frac{1}{2}$ on $|\eta| \le U_q$:
+  \[
+    J_{\CalG}(\alpha) \le \frac{4 q}{\varphi(q)} \sum_{\chi \in \CalG_q} \int_{-\infty}^\infty \bigl|\Delta_\Phi(t, h_q; \chi)\bigr|^2 \dd t,
+  \]
+  where $\Delta_\Phi(t, h_q; \chi_0) := \frac{1}{h_q}\sum_{Y_0 < b \le Y}(\Lambda(b) - 1)\Phi(\frac{b-t}{h_q})$ and $\Delta_\Phi(t, h_q; \chi) := \frac{1}{h_q}\sum_{Y_0 < b \le Y}\Lambda(b)\chi(b)\Phi(\frac{b-t}{h_q})$ for $\chi \neq \chi_0$. Because $h_q \le \frac{c_0}{2} Y^{1/2} \ll Y_0/4$, the integrand vanishes identically outside $[Y_0 - h_q, Y + h_q]$.
+  \begin{itemize}
+    \item \emph{Edge intervals} $\mathcal{I}_{\mathrm{edge}} := [Y_0 - h_q, Y_0 + 2h_q] \cup [Y - 2h_q, Y + h_q]$ (total measure $6h_q$): For $\chi = \chi_0$, $|\Delta_\Phi(t, h_q; \chi_0)| \ll \log Y$, giving $\ll h_q (\log Y)^3$. For $\chi \neq \chi_0$, orthogonality of characters modulo $q$ and the trivial count $\le \frac{2h_q}{q} + 1 \ll \frac{h_q}{q}$ (since $h_q/q = \frac{c_0}{2} H^{1/2} \ge 1$) of integers $b \equiv r \pmod q$ in $(t - h_q, t + h_q)$ give
+    \[
+      \frac{q}{\varphi(q)} \sum_{\chi \neq \chi_0} \int_{\mathcal{I}_{\mathrm{edge}}} |\Delta_\Phi|^2\dd t
+      \le q \int_{\mathcal{I}_{\mathrm{edge}}} \sum_{(r,q)=1} \left(\frac{\log Y}{h_q}\cdot\frac{3 h_q}{q}\right)^2 \dd t
+      \ll h_q(\log Y)^2 \ll Y^{1/2}(\log Y)^2.
+    \]
+    \item \emph{Interior interval} $t \in [Y_0 + 2h_q, Y - 2h_q]$: Here $(t - h_q, t + h_q) \subset (Y_0, Y)$ stays strictly bounded away from $0$ and from both truncation endpoints $Y_0, Y$. Replacing each $\chi \in \CalG_q$ by its inducing primitive character $\chi^* \bmod q^*$ ($q^* \mid q$) alters $\Delta_\Phi$ only on prime powers $p^k$ with $p \mid q$, contributing $\ll \frac{\varphi(q)(\log Y)^4}{h_q} \ll H^{-1/2}(\log Y)^4 \ll 1$ summed over all $\chi \in \CalG_q$. By Lemma~\ref{lem:gevrey2}(2) and Mellin inversion,
+    \[
+      \Delta_\Phi(t, h_q; \chi^*) = \frac{1}{2\pi i}\int_{(2)} \left(-\frac{L'}{L}(s, \chi^*)\right) K_{t, h_q}(s)\dd s - \delta_{\chi = \chi_0} K_{t, h_q}(1) + O\!\left(\exp(-c_\Phi h_q^{1/2})\right).
+    \]
+    By Lemma~\ref{lem:gevrey2}(3), shifting the contour to $\Re s = -\frac{1}{2}$ incurs no horizontal segments; the $s = 1$ pole for $\chi_0$ cancels $-\delta_{\chi=\chi_0}K_{t, h_q}(1)$ identically; there are no $p \mid q$ poles on $\Re s = 0$; any even primitive $\chi^* \neq \chi_0$ contributes $O(t^{-1})$ at $s = 0$ (total $\ll q/Y_0 \ll Y^{-1/3}$); the $\Re s = -\frac{1}{2}$ vertical line contributes $\ll t^{-1/2}(\log Y)/h_q$ (total $\ll q(\log Y)^3/h_q^2 \ll 1$); and every zero with $|\gamma| > T_q = \frac{Y}{h_q} Y^{\varepsilon_0}$ has $h_q|\gamma|/t \ge Y^{\varepsilon_0}$, hence by \eqref{eq:gevrey-mellin} contributes $O(\exp(-c_\Phi Y^{\varepsilon_0/2})) = O(Y^{-20})$ summed over all $\chi \in \CalG_q$ and $|\gamma| > T_q$.
+    \item \emph{Zero sum $|\gamma| \le T_q$ via Fubini and dyadic splitting of $[Y_0/2, Y]$:} Writing $-\sum_{|\gamma| \le T_q} K_{t, h_q}(\rho) = \int_{-1}^1 \Phi(v) F_{\chi^*}(t + h_q v)\dd v$ with $F_{\chi^*}(u) := -\sum_{|\gamma| \le T_q} u^{\rho-1}$, Cauchy--Schwarz in $v$, Fubini in $(t, v)$, and dyadic decomposition of $[Y_0/2, Y]$ (using $|\int_{U_1}^{2U_1} u^{\rho_1 + \bar{\rho}_2 - 2}\dd u| \ll \frac{U_1^{\sigma_1 + \sigma_2 - 1}}{1 + |\gamma_1 - \gamma_2|}$ and $\sum_{|\gamma_2|\le T_q}(1+|\gamma_1-\gamma_2|)^{-1} \ll (\log Y)^2$) yield, with $\widetilde{Y} := Y_0/2 = \frac{1}{2} Y(\log Y)^{-K}$,
+    \begin{equation}
+      \label{eq:JG-zerosum}
+      J_{\CalG}(\alpha) \ll Y(\log Y)^{-3A - 20} + Y(\log Y)^4 \sum_{\chi \in \CalG_q} \sum_{|\gamma| \le T_q} \widetilde{Y}^{-2(1 - \sigma)}.
+    \end{equation}
+    Every zero in \eqref{eq:JG-zerosum} satisfies $\sigma \le 1 - \frac{C\log\log Y}{\log Y}$. We split into three ranges:
+    \begin{itemize}
+      \item \emph{Range~0 ($0 < \sigma < 1/2$):} Total zeros $\ll q T_q \log Y$, each weighted by $\le \widetilde{Y}^{-1}$, giving $\ll q T_q \widetilde{Y}^{-1}(\log Y)^5 \ll Y^{-\gamma/2 + \varepsilon_0 + o(1)} \ll Y^{-\delta/3}$.
+      \item \emph{Range~I ($1/2 \le \sigma \le \sigma_0$):} Here $1 - \sigma \ge 1 - \sigma_0 = \min(1/10, \delta/4)$ and $A_{\max}(1 - \frac{\gamma}{2} + \varepsilon_0) - 2 = -\frac{7}{16} A_{\max}\delta \le -\frac{7}{8}\delta$. Applying $\ZD(A_{\max}; \kappa)$ with $\varepsilon' := \frac{\delta}{4}(1 - \sigma_0)$ yields
+      \[
+        (qT_q)^{A_{\max}(1-\sigma) + \varepsilon'} \widetilde{Y}^{-2(1-\sigma)}
+        \le Y^{-\frac{7}{8}\delta(1-\sigma_0) + \frac{\delta}{4}(1-\sigma_0) + o(1)}
+        = Y^{-\frac{5}{8}\delta(1-\sigma_0) + o(1)} \ll_A (\log Y)^{-3A - 30}.
+      \]
+      \item \emph{Range~II ($\sigma_0 < \sigma \le 1 - \frac{C\log\log Y}{\log Y}$):} By Montgomery \cite[Theorem~12.1]{Montgomery1971}, $\sum_{\chi \bmod q} N(\sigma, T_q, \chi) \ll (qT_q)^{\frac{2(1-\sigma)}{\sigma}}(\log Y)^{14}$. Since $1 - \frac{\gamma}{2} + \varepsilon_0 \le 1 - \frac{7}{16}\delta$ and $\sigma > \sigma_0 \ge 1 - \frac{\delta}{4}$, we have $\frac{2}{\sigma}(1 - \frac{\gamma}{2} + \varepsilon_0) - 2 \le -\frac{3}{8}\delta$. For $X \ge X_0(A, \delta, K, C, B)$, $(\log Y)^{2K} \le Y^{\delta/8}$; applying partial summation in $\sigma$ (introducing one factor of $\log Y$ alongside $(\log Y)^4$ from \eqref{eq:JG-zerosum} and $(\log Y)^{14}$ from Montgomery's theorem) yields
+      \[
+        (qT_q)^{\frac{2}{\sigma}(1-\sigma)} \widetilde{Y}^{-2(1-\sigma)}(\log Y)^{19}
+        \ll Y^{-\frac{\delta}{4}(1-\sigma)}(\log Y)^{19}
+        \le (\log Y)^{19 - \frac{\delta}{4}C}
+        \le (\log Y)^{-3A - 31}
+      \]
+      by our choice $C = \lceil \frac{4}{\delta}(3A + 50)\rceil$ in \eqref{eq:acyclic}.
+    \end{itemize}
+  \end{itemize}
+\end{enumerate}
+
+\textbf{Step 4 (Collar $\Col$).}
+On each collar arc $q \le Q$, $\frac{Q}{Y} < |\eta| \le \frac{Q}{H}$, the principal main term contributes $\frac{\mu(q)^2}{\varphi(q)^2}\int_{Q/Y}^\infty \eta^{-2}\dd\eta \le \frac{Y}{Q} = Y(\log Y)^{-B}$. Decomposing $|\eta| \sim U \in [\frac{Q}{Y}, \frac{Q}{H}]$ into $O(\log Y)$ dyadic shells, set $h_U := \frac{c_0}{2U}$ and $T_U := \frac{Y}{h_U} Y^{\varepsilon_0}$. Because $U \ge \frac{Q}{Y}$ and $B > K$ in \eqref{eq:acyclic}, we have
+\[
+  h_U \le \frac{c_0 Y}{2 Q} = \frac{c_0}{2} Y(\log Y)^{-B} \ll \frac{Y_0}{4},
+\]
+so $(t - h_U, t + h_U) \subset (Y_0, Y)$ still avoids $x = 0$ on the interior $[Y_0 + 2h_U, Y - 2h_U]$, while the edge contribution is $\ll h_U(\log Y)^2 \ll Y(\log Y)^{2 - B} = Y(\log Y)^{-3A - 38}$ per shell! Furthermore, since $q \le Q = (\log Y)^B$, we have $\CalB_q = \emptyset$ and $q T_U \ll Q \frac{Y}{H/Q} Y^{\varepsilon_0} = Y^{1 - \gamma + \varepsilon_0 + o(1)} \le q T_q$ (and $q \le (\log Y)^B \le T_U^\kappa$). Applying Step~3(4) on each of the $O(\log Y)$ shells establishes \eqref{eq:goal-collar} and completes the proof of Theorem~\ref{thm:fixed-q-gallagher}. \qed
+
+\subsection{Deduction of Corollary~\ref{cor:tier12} and Theorem~\ref{thm:qgrh}}
+
+\begin{proof}[Proof of Corollary~\ref{cor:tier12}]
+  Part~(1) applies Theorem~\ref{thm:fixed-q-gallagher} with $A_{\max} = \frac{7}{3}$ ($\beta_0 = \frac{4}{7}$, $\gamma_0 = \frac{2}{7}$, $\beta_0\gamma_0 = \frac{8}{49}$, $\kappa_0 = \frac{1}{5} < 1$). Part~(2) applies Theorem~\ref{thm:fixed-q-gallagher} with $A_{\max} = \frac{30}{13}$ ($\beta_0 = \frac{17}{30}$, $\gamma_0 = \frac{4}{15}$, $\beta_0\gamma_0 = \frac{34}{225}$, $\kappa_0 = \frac{2}{11}$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:qgrh}]
+  Assume $\QGRH(\Theta)$ with $\Theta \in (1/2, 1)$. Every nontrivial zero in Lemma~\ref{lem:short-pnt} and in \eqref{eq:JG-zerosum} satisfies $\sigma \le \Theta < 1$, so $\CalB_q = \emptyset$ automatically for all large $Y$ and Range~II is empty. For $1/2 \le \sigma \le \Theta$:
+  \begin{itemize}
+    \item Unconditionally, Montgomery \cite[Theorem~12.1]{Montgomery1971} gives $\sum_{\chi \bmod q} N(\sigma, T, \chi) \ll (qT)^{\frac{3(1-\sigma)}{2-\sigma}}(\log qT)^{14}$ on $[1/2, 4/5]$, while Huxley \cite{Huxley1975} gives $\frac{3(1-\sigma)}{3\sigma - 1}$ on $[3/4, 1]$. The supremum over $\sigma \in [1/2, \Theta]$ is therefore $A_{\mathrm{uncond}}(\Theta) = \frac{3}{2 - \Theta}$ for $\Theta \in (1/2, 3/4]$ and $\frac{12}{5}$ for $\Theta \ge 3/4$.
+    \item Substituting $A_{\max} = A_{\mathrm{uncond}}(\Theta) = \frac{3}{2-\Theta}$ into Lemma~\ref{lem:short-pnt} and Theorem~\ref{thm:fixed-q-gallagher} gives $\beta_0 = 1 - \frac{2-\Theta}{3} = \frac{1+\Theta}{3}$, $\gamma_0 = 2(1 - \frac{4-2\Theta}{3}) = \frac{4\Theta-2}{3}$, and $\beta_0\gamma_0 = \frac{(1+\Theta)(4\Theta-2)}{9}$ for $\Theta \in (1/2, 3/4]$ (noting $1 - \sigma \ge 1 - \Theta > 0$ absorbs all logarithmic factors into a strict power saving $Y^{-c(\delta)(1-\Theta)}$).
+    \item Under Tier~1 ($\ZD(7/3)$), $\frac{3}{2-\Theta} = \frac{7}{3}$ crosses at $\Theta = \frac{5}{7}$. Under Tier~2 ($A(\sigma) = \frac{15}{3+5\sigma}$ on $[7/10, 4/5]$, which meets $\frac{3}{2-\sigma}$ at $\sigma = \frac{7}{10}$ with value $\frac{30}{13}$ and meets Huxley's $\frac{3}{3\sigma-1}$ at $\sigma = \frac{4}{5}$ with value $\frac{15}{7}$), the supremum on $[1/2, \Theta]$ crosses at $\Theta = \frac{7}{10}$ and stays pinned at $\frac{30}{13}$ for all $\Theta \ge \frac{7}{10}$.
+  \end{itemize}
+  Table~\ref{tab:qgrh} records the landmark exponents across $\Theta \in [1/2, 1)$.
+\end{proof}
+
+\begin{table}[t]
+  \centering
+  \caption{Landmark short-interval Goldbach asymptotic exponents under $\QGRH(\Theta)$ via Theorem~\ref{thm:qgrh} (recovering Kaczorowski--Perelli--Pintz \cite{KaczorowskiPerelliPintz1993} as $\Theta \to 1/2^+$).}
+  \label{tab:qgrh}
+  \small
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    & \multicolumn{3}{c}{Full $R_2(2n)$ threshold ($\gamma_0$)} & \multicolumn{3}{c}{Localized $R_Y^*(2n)$ threshold ($\beta_0\gamma_0$)} \\
+    \cmidrule(lr){2-4} \cmidrule(lr){5-7}
+    $\Theta$ & Uncond.\ (M+H) & Tier~1 ($7/3$) & Tier~2 ($30/13$) & Uncond.\ (M+H) & Tier~1 ($7/3$) & Tier~2 ($30/13$) \\
+    \midrule
+    $1/2$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+    $3/5$ & $2/15 \approx 0.1333$ & $2/15$ & $2/15$ & $16/225 \approx 0.0711$ & $16/225$ & $16/225$ \\
+    $2/3$ & $2/9 \approx 0.2222$ & $2/9$ & $2/9$ & $10/81 \approx 0.1235$ & $10/81$ & $10/81$ \\
+    $7/10$ & $4/15 \approx 0.2667$ & $4/15$ & $4/15$ & $34/225 \approx 0.1511$ & $34/225$ & $34/225$ \\
+    $5/7$ & $2/7 \approx 0.2857$ & $2/7$ & $4/15$ & $8/49 \approx 0.1633$ & $8/49$ & $34/225$ \\
+    $3/4$ & $1/3 \approx 0.3333$ & $2/7$ & $4/15$ & $7/36 \approx 0.1944$ & $8/49$ & $34/225$ \\
+    $[4/5, 1)$ & $1/3 \approx 0.3333$ & $2/7$ & $4/15$ & $7/36 \approx 0.1944$ & $8/49$ & $34/225$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\section{Continuous-$\nu$ Dominance and the Fixed-$q$ Bilinear Type-II Obstruction}
+\label{sec:obstruction}
+
+We now prove Theorem~\ref{thm:GM-obstruction}. First we record the standard fixed-modulus Hal\'asz--Montgomery $L^4$ duality inequality for completeness.
+
+\begin{proposition}[Fixed-$q$ Hal\'asz--Montgomery $L^4$ Duality]
+  \label{prop:HM-L4}
+  Let $q \ge 1$, $T_q \ge 2$, $T^* := q T_q$, and let $(\chi_r, t_r)_{r=1}^R$ be $1$-spaced points with $\chi_r \bmod q$ and $|t_r| \le T_q$. For any complex coefficients $(b_k)_{k \sim K}$,
+  \begin{equation}
+    \label{eq:HM-L4}
+    \sum_{r=1}^R \left|\sum_{k \sim K} \frac{b_k \chi_r(k)}{k^{1/2 + it_r}}\right|^2
+    \ll_\varepsilon \left(K + R^{3/4} K^{1/2} (T^*)^{1/4 + \varepsilon}\right) \sum_{k \sim K} \frac{|b_k|^2}{k}.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  Let $w \in C_c^\infty((1/2, 4))$ be nonnegative with $w \equiv 1$ on $[1, 2]$, and set $v_r(k) := w(k/K)^{1/2} \chi_r(k) k^{-1/2 - it_r}$ so that $\|b\|_2^2 = \sum_{k \sim K} |b_k|^2 \asymp K \sum_{k \sim K} |b_k|^2 / k$. By Hal\'asz's duality inequality \cite[Chapter~8]{Montgomery1971} with $c_r := \overline{\langle b, v_r\rangle}$,
+  \[
+    \left(\sum_{r=1}^R |c_r|^2\right)^2
+    \le \|b\|_2^2 \sum_{r, s = 1}^R |c_r| |c_s| |G_{r, s}|,
+    \qquad
+    G_{r, s} := \sum_{k \ge 1} \frac{w(k/K)}{k^{1 + i(t_r - t_s)}} \chi_r\bar{\chi}_s(k).
+  \]
+  The diagonal $r = s$ has $G_{r, r} \ll 1$, contributing $O(\sum |c_r|^2)$. For $r \neq s$, Mellin inversion $G_{r, s} = \frac{1}{2\pi i}\int_{(1/2)} \widetilde{w}(z) L(1 + z + i(t_r - t_s), \chi_r\bar{\chi}_s) K^z\dd z$ shifted to $\Re z = -1/2$ encounters a pole at $z = -i(t_r - t_s)$ only when $\chi_r = \chi_s$, where $1$-spacing forces $|t_r - t_s| \ge 1$ and hence rapid decay $|\widetilde{w}(-i(t_r - t_s))| \ll_A (1 + |t_r - t_s|)^{-A}$ (contributing $O(\sum |c_r|^2)$ to the off-diagonal sum). On $\Re z = -1/2$, applying H\"older $(4/3, 4)$ gives
+  \[
+    \sum_{r \neq s} |c_r||c_s||G_{r, s}|
+    \le R^{1/2}\left(\sum_{r=1}^R |c_r|^2\right) \left(\sum_{r \neq s} |G_{r, s}|^4\right)^{1/4}.
+  \]
+  For each fixed $r$, the shifted pairs $(\chi_r\bar{\chi}_s, t_r - t_s + y)$ ($s \neq r$) remain $1$-spaced modulo $q$, so Montgomery's fourth moment \cite[Theorem~10.1]{Montgomery1971} gives $\sum_{s \neq r} |L(\frac{1}{2} + i(t_r - t_s + y), \chi_r\bar{\chi}_s)|^4 \ll_\varepsilon (T^*)^{1 + \varepsilon}$, hence $\sum_{r \neq s} |G_{r, s}|^4 \ll_\varepsilon R K^{-2}(T^*)^{1 + \varepsilon}$. Substituting back and dividing by $\sum |c_r|^2$ yields \eqref{eq:HM-L4}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:GM-obstruction}]
+  \textbf{Part 1 (Four-branch continuous-$\nu$ dominance).}
+  For $L_{\mathrm{HLS}}(\sigma, \nu)$ in \eqref{eq:L-HLS}, the two linear pieces cross at $\nu(2 - 2\sigma) = 1 + \nu(1 - 2\sigma) \iff \nu = 1$, giving $\inf_{\nu > 0} L_{\mathrm{HLS}} = 2(1 - \sigma)$. For $L_{\mathrm{Hux}}(\sigma, \nu)$ in \eqref{eq:L-Hux}, they cross at $\nu(2 - 2\sigma) = 1 + \nu(4 - 6\sigma) \iff \nu = (4\sigma - 2)^{-1}$ ($\sigma > 1/2$), giving $\inf_{\nu > 0} L_{\mathrm{Hux}} = \frac{1-\sigma}{2\sigma - 1}$, which beats $2(1-\sigma)$ precisely for $\sigma > 3/4$. Thus $E_{\mathrm{cl}}(\sigma) = 2(1-\sigma)$ on $[1/2, 3/4]$ and $\frac{1-\sigma}{2\sigma-1}$ on $[3/4, 1]$.
+
+  For $L_{\mathrm{GM}}(\sigma, \nu)$ in \eqref{eq:L-GM}, three regimes occur:
+  \begin{itemize}
+    \item If $\frac{1}{2} \le \sigma \le \frac{3}{5}$, then $\frac{12}{5} - 4\sigma \ge 0$, so all three slopes of $L_{\mathrm{GM}}(\sigma, \nu)$ in $\nu$ are nonnegative; hence $E_{\mathrm{GM}}(\sigma) = \lim_{\nu \to 0^+} L_{\mathrm{GM}}(\sigma, \nu) = 1$, giving $E_{\mathrm{GM}}(\sigma) - E_{\mathrm{cl}}(\sigma) = 1 - 2(1 - \sigma) = 2\sigma - 1 \ge 0$.
+    \item If $\frac{3}{5} \le \sigma \le \frac{4}{5}$, then $\frac{18}{5} - 4\sigma \ge 2 - 2\sigma$ and $\frac{12}{5} - 4\sigma \le 0$; balancing $\nu(\frac{18}{5} - 4\sigma) = 1 + \nu(\frac{12}{5} - 4\sigma)$ uniquely fixes $\nu = \frac{5}{6}$ and $E_{\mathrm{GM}}(\sigma) = 3 - \frac{10}{3}\sigma$. Subtracting $2(1-\sigma)$ on $[3/5, 3/4]$ gives $\frac{4}{3}(\frac{3}{4} - \sigma) \ge 0$, while subtracting $\frac{1-\sigma}{2\sigma-1}$ on $[3/4, 4/5]$ gives $\frac{(4\sigma-3)(4-5\sigma)}{3(2\sigma-1)} \ge 0$.
+    \item If $\frac{4}{5} \le \sigma \le 1$, then $2 - 2\sigma \ge \frac{18}{5} - 4\sigma$; balancing $\nu(2 - 2\sigma) = 1 + \nu(\frac{12}{5} - 4\sigma)$ fixes $\nu = \frac{5}{10\sigma - 2}$ and $E_{\mathrm{GM}}(\sigma) = \frac{5(1-\sigma)}{5\sigma - 1}$. Subtracting $\frac{1-\sigma}{2\sigma-1}$ yields $\frac{(1-\sigma)(5\sigma-4)}{(5\sigma-1)(2\sigma-1)} \ge 0$.
+  \end{itemize}
+  This proves \eqref{eq:4branch} and confirms equality only at $\sigma \in \{1/2, 3/4, 4/5, 1\}$. Furthermore, $1 + \nu(\frac{12}{5} - 4\sigma) < 1 + \nu(1 - 2\sigma) \iff \sigma > \frac{7}{10}$, $1 + \nu(\frac{12}{5} - 4\sigma) < 1 + \nu(4 - 6\sigma) \iff \sigma < \frac{4}{5}$, and $\nu(\frac{18}{5} - 4\sigma) < 1 + \nu(1 - 2\sigma) \iff \nu(\frac{13}{5} - 2\sigma) < 1$ (giving $\nu < \frac{10}{11}$ at $\sigma = \frac{3}{4}$).
+
+  \textbf{Part 2 (Fixed-$q$ bilinear Type-II admissibility and exact rational endpoints).}
+  Fix $\phi \in (0, 1/2)$, $T^* = Y^{1-\phi}$, and $\alpha \in (\phi, 1/2]$, so $M = Y^\alpha$ and $K = Y^{1-\alpha}$. On each dyadic level set $(|D_1| \sim M^{\sigma_1 - 1/2},\; |D_2| \sim K^{\sigma_2 - 1/2})$ ($(\sigma_1, \sigma_2) \in [1/2, 1]^2$), let $r_1(\sigma_1) := \min_{k \ge 1} (1-\phi) L(\sigma_1, \frac{k\alpha}{1-\phi})$ and $r_2(\sigma_2) := \min_{k \ge 1} (1-\phi) L(\sigma_2, \frac{k(1-\alpha)}{1-\phi})$ denote the base-$Y$ upper-bound exponents for the number of $1$-spaced points $R$ obtained by raising $D_1$ or $D_2$ to an arbitrary integer power $k \ge 1$ under $L \in \{L_{\mathrm{HLS}}, \min(L_{\mathrm{HLS}}, L_{\mathrm{Hux}}), \min(L_{\mathrm{HLS}}, L_{\mathrm{Hux}}, L_{\mathrm{GM}})\}$. Five estimates compete at every $(\sigma_1, \sigma_2)$:
+  \begin{enumerate}
+    \item Hybrid large sieve on $D_2$: excess $f_{\mathrm{HLS},2}(\sigma_1) = \alpha(2\sigma_1 - 1) + \max(1-\alpha, 1-\phi) - 1 = \alpha(2\sigma_1 - 1) - \phi$ (strictly negative iff $\sigma_1 < \sigma_{1,0} := \frac{1}{2} + \frac{\phi}{2\alpha}$).
+    \item Hybrid large sieve on $D_1$: excess $f_{\mathrm{HLS},1}(\sigma_2) = (1-\alpha)(2\sigma_2 - 1) - \phi$ (strictly negative iff $\sigma_2 < \sigma_{2,0} := \frac{1}{2} + \frac{\phi}{2(1-\alpha)}$).
+    \item Hal\'asz--Montgomery $L^4$ duality (Proposition~\ref{prop:HM-L4}) on $D_2$: excess
+    \[
+      f_{\mathrm{HM},1}(\sigma_1) = \alpha(2\sigma_1 - 1) + \tfrac{3}{4} r_1(\sigma_1) + \tfrac{1-\alpha}{2} + \tfrac{1-\phi}{4} - 1.
+    \]
+    \item Hal\'asz--Montgomery $L^4$ duality on $D_1$: excess
+    \[
+      f_{\mathrm{HM},2}(\sigma_2) = (1-\alpha)(2\sigma_2 - 1) + \tfrac{3}{4} r_2(\sigma_2) + \tfrac{\alpha}{2} + \tfrac{1-\phi}{4} - 1.
+    \]
+    \item Simultaneous bilinear large values: excess
+    \[
+      f_{\mathrm{bilin}}(\sigma_1, \sigma_2) = \min\bigl(r_1(\sigma_1), r_2(\sigma_2)\bigr) + \alpha(2\sigma_1 - 1) + (1-\alpha)(2\sigma_2 - 1) - 1.
+    \]
+  \end{enumerate}
+  Thus $\alpha$ is admissible for \eqref{eq:typeII-goal} whenever
+  \[
+    \mathcal{E}(\alpha, \phi; L) := \max_{(\sigma_1, \sigma_2) \in [\sigma_{1,0}, 1] \times [\sigma_{2,0}, 1]} \min\bigl(f_{\mathrm{bilin}}, f_{\mathrm{HM},1}, f_{\mathrm{HM},2}\bigr) \le 0
+  \]
+  (with equality $0$ allowed on the $k=2$ $L^4$-Cauchy--Schwarz locus where the zero-free $(\log Y)^{-C'}$ saving closes the bound).
+
+  \emph{Upper band $[\frac{1-\phi}{2}, \frac{1}{2}]$:} Whenever $\alpha \ge \frac{1-\phi}{2}$, we have $2\alpha \ge 1 - \phi$ and $2(1-\alpha) \ge 1 - \phi$, so $k = 2$ in $L_{\mathrm{HLS}}$ yields $r_1(\sigma_1) \le 4\alpha(1-\sigma_1)$ and $r_2(\sigma_2) \le 4(1-\alpha)(1-\sigma_2)$. Consequently
+  \[
+    \min(r_1, r_2) \le \frac{r_1 + r_2}{2} \le 2\alpha(1-\sigma_1) + 2(1-\alpha)(1-\sigma_2) = 1 - \alpha(2\sigma_1 - 1) - (1-\alpha)(2\sigma_2 - 1),
+  \]
+  giving $f_{\mathrm{bilin}} \le 0$ identically on $[\frac{1-\phi}{2}, \frac{1}{2}]$ under $L_{\mathrm{HLS}}$ alone.
+
+  \emph{Exact closed-form rational endpoints at $\phi = 1/18$ ($T^* = Y^{17/18}$):}
+  \begin{itemize}
+    \item \emph{HLS endpoint $\alpha = \frac{8}{93}$:} At $\alpha = \frac{8}{93}$, $\sigma_{1,0} = \frac{1}{2} + \frac{1/18}{16/93} = \frac{79}{96}$ and $k = 11$ gives $11\alpha = \frac{88}{93} = \frac{17}{18} + \frac{1}{558} > \frac{17}{18}$, so $r_1(\frac{79}{96}) = 22\alpha(1 - \frac{79}{96}) = \frac{187}{558}$. Substituting into $f_{\mathrm{HM},1}(\frac{79}{96})$ yields exact cancellation:
+    \[
+      \frac{1}{18} + \frac{3}{4}\cdot\frac{187}{558} + \frac{85}{186} + \frac{17}{72} - 1 = 0,
+    \]
+    while at $\sigma_2 = \frac{5}{6}$, $r_2(k=1) = \frac{17}{18} + \frac{85}{93}(1 - \frac{5}{3}) = \frac{187}{558} = r_1$ gives $f_{\mathrm{bilin}}(\frac{79}{96}, \frac{5}{6}) = 0$ and $f_{\mathrm{HM},2}(\frac{5}{6}) = \frac{13}{93} > 0$. For $\alpha = \frac{8}{93} + \epsilon$ ($\epsilon > 0$ small), solving $22\alpha(1 - \sigma_1) = r_2(\frac{5}{6}) = \frac{5}{18} + \frac{2}{3}\alpha$ yields $\sigma_1 > \sigma_{1,0}$ with all three excesses simultaneously strictly positive: $f_{\mathrm{bilin}}(\sigma_1, \frac{5}{6}) = f_{\mathrm{HM},1}(\sigma_1) = +\frac{31}{33}\epsilon > 0$ and $f_{\mathrm{HM},2}(\frac{5}{6}) = \frac{13}{93} + \frac{1}{3}\epsilon > 0$, proving $\frac{8}{93}$ is exact.
+    \item \emph{Huxley and Guth--Maynard endpoint $\alpha = \frac{16}{135}$:} At $\alpha = \frac{16}{135}$, $\sigma_{1,0} = \frac{1}{2} + \frac{1/18}{32/135} = \frac{47}{64}$ and $\sigma_2 = \frac{3}{4}$, while $k = 8$ gives $8\alpha = \frac{128}{135} = \frac{17}{18} + \frac{1}{270} > \frac{17}{18}$. Thus
+    \[
+      r_1\!\left(\tfrac{47}{64}, k=8\right) = 16\alpha\!\left(1 - \tfrac{47}{64}\right) = \frac{68}{135}
+      = \frac{17}{18} - \frac{1}{2}\cdot\frac{119}{135} = r_2\!\left(\tfrac{3}{4}, k=1\right),
+    \]
+    yielding exact bilinear cancellation $f_{\mathrm{bilin}}(\frac{47}{64}, \frac{3}{4}) = \frac{68}{135} + \frac{1}{18} + \frac{119}{270} - 1 = 0$, while $f_{\mathrm{HM},1}(\frac{47}{64}) = \frac{119}{1080} > 0$ and $f_{\mathrm{HM},2}(\frac{3}{4}) = \frac{41}{360} > 0$. Crucially, $L_{\mathrm{GM}}$ fails to improve either factor at this pinch point: on $D_2$ ($k = 1$), $\nu_2 = \frac{119/135}{17/18} = \frac{14}{15} > \frac{10}{11}$, so $r_2(\frac{3}{4}, k=1, \mathrm{GM}) = \frac{3}{5}\cdot\frac{119}{135} = \frac{119}{225} > \frac{68}{135}$; on $D_1$ ($k = 7$), $\nu_1 = \frac{112/135}{17/18} = \frac{224}{255}$, so $r_1(\frac{47}{64}, k=7, \mathrm{GM}) = \frac{112}{135}(\frac{18}{5} - \frac{47}{16}) = \frac{371}{675} > \frac{340}{675} = \frac{68}{135}$. Right above $\frac{16}{135}$, at $\alpha = 0.119$, the exact worst excess for both Huxley and GM is $+0.000451$ at $(\sigma_1, \sigma_2) = (0.735323, 0.75)$ (in base-$Y$ exponents, $r_1(k=8,\mathrm{HLS}) = 0.5039 < 0.5487 = r_1(k=7,\mathrm{GM})$ and $r_2(k=1,\mathrm{HLS}) = 0.5039 < 0.5286 = r_2(k=1,\mathrm{GM})$). Moreover, for $\alpha \ge \frac{5}{36} \approx 0.1389$, $\sigma_{1,0}(\alpha) \le \frac{7}{10}$ enters the region where $L_{\mathrm{GM}}$ is identically dominated by $L_{\mathrm{HLS}}$ (while $\nu_2 \le \frac{10}{11}$ occurs only at $\alpha \ge \frac{14}{99} \approx 0.1414 > \frac{5}{36}$).
+  \end{itemize}
+
+  \emph{Exact piecewise-linear verification across $\phi \in [1/18, 1/7]$:} On every cell between exact breakpoints of the piecewise-linear lower envelopes $r_1(\sigma_1)$ and $r_2(\sigma_2)$, the four functions $(f_{\mathrm{bilin},1}, f_{\mathrm{bilin},2}, f_{\mathrm{HM},1}, f_{\mathrm{HM},2})$ are affine, so $\mathcal{E}(\alpha, \phi; L)$ is computed exactly by evaluating all $2$-dimensional LP vertices on each rectangle (with zero grid-discretization error in $(\sigma_1, \sigma_2)$). Executing this exact solver over the $0.001$-grid in $\alpha \in (\phi, 1/2)$ yields Table~\ref{tab:typeII-phase}, confirming zero GM gain across $\phi \in \{1/18, 1/17, 1/15, 1/14\}$, onset at $\phi = 1/13$, and complete closure of all $357/357$ grid points at $\phi = 1/7$ (matching the fixed-$q$ asymptotic threshold $\gamma = 2/7$ of Corollary~\ref{cor:tier12}).
+\end{proof}
+
+\begin{table}[t]
+  \centering
+  \caption{Exact piecewise-linear fixed-$q$ bilinear Type-II admissibility counts on the $0.001$-grid in $\alpha \in (\phi, 1/2)$ (reproducible via the accompanying exact LP script). Every new GM point lies below the universal HLS upper band $[\frac{1-\phi}{2}, \frac{1}{2}]$.}
+  \label{tab:typeII-phase}
+  \small
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Inner $\phi$ ($T^* = Y^{1-\phi}$) & Huxley pts & GM pts (of total) & New GM pts & New GM band ($\le \frac{1-\phi}{2}$) \\
+    \midrule
+    $1/18 \approx 0.05556$ (Grimmelt) & $90$ & $90$ (of $444$) & $0$ & none \\
+    $1/17 \approx 0.05882$ & $92$ & $92$ (of $441$) & $0$ & none \\
+    $1/15 \approx 0.06667$ & $105$ & $105$ (of $433$) & $0$ & none \\
+    $1/14 \approx 0.07143$ & $119$ & $119$ (of $428$) & $0$ & none \\
+    $1/13 \approx 0.07692$ & $122$ & $125$ (of $423$) & $3$ & $[0.183, 0.185]$ \\
+    $1/12 \approx 0.08333$ & $143$ & $167$ (of $416$) & $24$ & $[0.186, 0.236]$ \\
+    $1/10 = 0.10000$ & $178$ & $257$ (of $399$) & $79$ & $[0.229, 0.307]$ \\
+    $1/8 = 0.12500$ & $237$ & $326$ (of $374$) & $89$ & $[0.301, 0.437]$ \\
+    $1/7 \approx 0.14286$ & $243$ & $357$ (of $357$) & $114$ & $[0.315, 0.428]$ (full closure) \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\begin{remark}[Two Missing Lemmas Blocking $\phi_{\mathrm{a.a.}} < 1/18$]
+  \label{rem:missing-lemmas}
+  Theorem~\ref{thm:GM-obstruction} proves that large-value estimates of Guth--Maynard type cannot by themselves lower Grimmelt's inner threshold $\phi_{\mathrm{a.a.}} = 1/18$. Pushing $\phi_{\mathrm{a.a.}} < 1/18$ requires two distinct fixed-$q$ analytic advances at power-level moduli $q \le Y^{\phi}$:
+  \begin{enumerate}
+    \item \emph{Fixed-$q$ Deshouillers--Iwaniec fourth moment without $q$-degradation:} In Jia \cite{Jia1996a}, dropping from $\phi_{\mathrm{a.a.}} = 1/18$ to $1/20$ at $q = 1$ came from Kloosterman-sum bounds on twisted fourth moments $\int |L(\frac{1}{2}+it,\chi)|^4 |D(\frac{1}{2}+it,\chi)|^2\dd t$, whereas Harman--Watt--Wong \cite{HarmanWattWong2004} incurs $q$-level losses at $q \le Y^\phi$.
+    \item \emph{Power-level-$q$ trilinear mean values and inner Buchstab re-optimization:} Extending the $q = 1$ trilinear improvements of \cite{MatomakiPandeyPliegoTeravainenWang2026,RunboLi2026} to $q \le Y^\phi$ (where the polylogarithmic residue-splitting cost of Theorem~\ref{thm:transfer} is unavailable), coupled with full numerical re-optimization of Grimmelt's inner Buchstab polytope $\rho_2^-$.
+  \end{enumerate}
+\end{remark}
+
+\section{Proof of the Polylogarithmic-$q$ Transfer Lemma}
+\label{sec:transfer}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer} and Corollary~\ref{cor:transfer-13-225}]
+  Fix $A, B > 0$, $\delta > 0$, $1 \le q \le (\log X)^B$, and a character $\chi \bmod q$.
+  \begin{itemize}
+    \item \emph{Principal character $\chi = \chi_0$:} Because $\rho_1^-$ is supported on $z_0$-rough integers with $z_0 > (\log X)^B \ge q$, every integer $n \in \operatorname{supp}(\rho_1^-)$ satisfies $(n, q) = 1$. Hence $\rho_1^-(n)\chi_0(n) = \rho_1^-(n)$ identically.
+    \item \emph{Non-principal characters $\chi \neq \chi_0$:} Every Harman-sieve minorant $\rho_1^-(n)$ on $(X - 2Y, X]$ ($Y = X^{\theta_1 + \delta}$) is a finite signed combination of fundamental-lemma and Buchstab-iterated multilinear convolutions whose error terms are controlled by Perron integrals over $|t| \le T := \frac{X}{Y} X^{\varepsilon_1}$:
+    \begin{enumerate}
+      \item \emph{Small-$|t|$ regime ($|t| \le T_0 = \exp(c(\log X)^{1/3})$):} By Khale's explicit Vinogradov--Korobov zero-free region \cite{Khale2024} and Siegel's theorem (exactly as in Lemma~\ref{lem:short-pnt}), $L(s, \chi)$ is zero-free in $1 - \sigma \le c_0'(\log X)^{-2/3}(\log\log X)^{-1/3}$ uniformly for all $q \le (\log X)^B$ and has no pole at $s = 1$, contributing $O(\exp(-c'(\log X)^{1/3}(\log\log X)^{-1/3})) \ll_{A,B} (\log X)^{-A-10}$ verbatim.
+      \item \emph{Large-$|t|$ regime ($T_0 < |t| \le T$):} Every constituent Dirichlet polynomial $D(s, \chi) = \sum_{n \sim N} a_n \chi(n) n^{-s}$ transfers modulo $q \le (\log X)^B$ at cost at most $q^{O(1)} = (\log X)^{O(B)}$:
+      \begin{itemize}
+        \item For arbitrary bounded coefficients ($|a_n| \le N^{o(1)}$), the twisted sequence $b_n := a_n \chi(n)$ still satisfies $|b_n| \le N^{o(1)}$, so every general Dirichlet-polynomial large-value bound---including Hal\'asz--Montgomery, Huxley, Heath-Brown, and Guth--Maynard \cite[Theorem~1.1]{GuthMaynard2026}---applies verbatim with zero $q$-loss for fixed $\chi \bmod q$.
+        \item For Watt fourth-moment factors $|L(\frac{1}{2}+it, \chi)|^4 |M(\frac{1}{2}+it, \chi)|^2$, Harman, Watt, and Wong \cite{HarmanWattWong2004} already establish the character extension of Watt's theorem with multiplicative loss at most $q^{O(1)}$.
+        \item For smooth Type-I or trilinear variables $\sum_{n \sim N} \chi(n) n^{-it}$, splitting into residue classes $n = qm + r$ ($1 \le r \le q$) gives $\sum_{r=1}^q \chi(r)\sum_{m \sim N/q}(qm + r)^{-it}$. Each inner phase $f_r(m) = -\frac{t}{2\pi}\log(qm + r)$ satisfies $f_r^{(k)}(m) = \frac{(-1)^k(k-1)! t}{2\pi} \frac{q^k}{(qm+r)^k} \asymp \frac{t}{(N/q)^k}$, matching the untwisted phase up to $q^{O(1)}$. By the triangle inequality over $r \bmod q$, every exponential-sum and trilinear bound transfers at total multiplicative cost $q^{O(1)} = (\log X)^{O(B)}$.
+      \end{itemize}
+    \end{enumerate}
+    Because the open-margin shift $\theta_1 \to \theta_1 + \delta$ provides a strict power saving $O_\delta(Y X^{-\eta(\delta)})$ in the large-$|t|$ regime, the polylogarithmic cost $(\log X)^{O(B)} \ll_{\delta,B} X^{\eta(\delta)/2}$ is completely absorbed, yielding $O_{A,B,\delta}(Y(\log X)^{-A})$.
+  \end{itemize}
+  Finally, Grimmelt \cite[Section~2]{Grimmelt2022} constructs the nonnegative model $\tilde{\rho}_1$ canonically from any Harman-sieve prime minorant $\rho_1^-$ satisfying major-arc equidistribution modulo $q \le (\log X)^B$, yielding $E(X, H) \ll_{A,\varepsilon} H(\log X)^{-A}$ for all $H > Y^{1/9 + \varepsilon} = X^{\theta_1/9 + \varepsilon}$.
+
+  For Corollary~\ref{cor:transfer-13-225}, Runbo Li \cite{RunboLi2023} constructs a $z_0$-rough Harman-sieve minorant ($z_0 \ge X^{\varepsilon_0}$) on $(X - 2Y, X]$ down to $\theta_1 = 0.52 = 13/25$ using the Baker--Harman--Pintz \cite{BakerHarmanPintz2001} and Watt analytic framework paired with refined Buchstab decompositions and numerical quadrature (with trilinear refinements in \cite{RunboLi2026,MatomakiPandeyPliegoTeravainenWang2026}). Conditional on the validity of those unrefereed preprints at $\theta_1 = 13/25$, Theorem~\ref{thm:transfer} immediately yields $H > X^{(13/25)/9 + \varepsilon} = X^{13/225 + \varepsilon}$.
+\end{proof}
+
+\section{Concluding Remarks}
+\label{sec:conclusion}
+
+Our results reveal a sharp structural bifurcation in how Guth--Maynard large-value estimates interact with short-interval Goldbach problems:
+\begin{enumerate}
+  \item In the \emph{pure asymptotic} regime (Theorem~\ref{thm:fixed-q-gallagher}, Corollary~\ref{cor:tier12}, Theorem~\ref{thm:qgrh}), fixed-modulus zero-density estimates alone suffice via Gevrey-$2$ Gallagher duality and Gallagher's log-free density separation, upgrading Perelli--Pintz from $(1/3, 7/36)$ to $(2/7, 8/49)$ at Tier~1 and $(4/15, 34/225)$ at Tier~2, and sharpening Quasi-GRH short-interval thresholds by a factor of~$3$ on $(1/2, 3/4]$.
+  \item In the \emph{sieve-existence} regime, the outer polylogarithmic-$q$ factor transfers cleanly (Theorem~\ref{thm:transfer}, giving $7/120 \to 13/225$ conditionally on \cite{RunboLi2023,RunboLi2026}), whereas the inner power-level-$q$ factor $\phi_{\mathrm{a.a.}} = 1/18$ is unconditionally insulated from Guth--Maynard large values by the four-branch dominance identity \eqref{eq:4branch} and exact bilinear pinch at $\alpha = 16/135$ (Theorem~\ref{thm:GM-obstruction}).
+  \item Extending Theorem~\ref{thm:fixed-q-gallagher} to a power-saving exceptional set $E(X, H) \ll H^{1-\delta}$ (below Matom\"aki's $1/5$ \cite{Matomaki2008}) remains open and requires a $q$-averaged, log-free character extension of Guth--Maynard's theorem.
+\end{enumerate}
+
+\section*{Declarations}
+
+\paragraph{Code and Data Availability:} Complete standalone Python verification scripts independently certifying the four-branch dominance identity~\eqref{eq:4branch}, the closed-form rational endpoints $8/93$ and $16/135$, the exact piecewise-linear LP solver reproducing every entry of Table~\ref{tab:typeII-phase}, and all rational exponents in Tables~\ref{tab:records} and~\ref{tab:qgrh} are archived in the accompanying reproducibility package alongside the author's GitHub profile (\href{https://github.com/canoir}{\texttt{https://github.com/canoir}}).
+
+\paragraph{Funding:} This work was conducted as self-funded independent research with no external grant support.
+
+\paragraph{Competing Interests:} The author declares no competing financial or non-financial interests.
+
+\paragraph{AI-Assisted Research and Software Disclosure:} AI mathematical and coding assistants were utilized to help survey recent literature, stress-test analytic derivations, write exact piecewise-linear verification scripts, and format the manuscript in AMS-\LaTeX. The author directed the research inquiry, inspected all proofs, rational identities, and computational outputs, and takes full scientific responsibility for every claim in this manuscript.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

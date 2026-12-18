@@ -1,0 +1,36 @@
+{
+  "status": "ALL_CHECKS_PASSED",
+  "asymptotic_tiers": {
+    "Perelli_Pintz": {
+      "beta_0": "7/12",
+      "gamma_0": "1/3",
+      "localized": "7/36",
+      "kappa_0": "1/4"
+    },
+    "Tier_1": {
+      "beta_0": "4/7",
+      "gamma_0": "2/7",
+      "localized": "8/49",
+      "kappa_0": "1/5"
+    },
+    "Tier_2": {
+      "beta_0": "17/30",
+      "gamma_0": "4/15",
+      "localized": "34/225",
+      "kappa_0": "2/11"
+    }
+  },
+  "polylog_transfer_theta": "13/225",
+  "four_branch_zeros": [
+    "1/2",
+    "3/4",
+    "4/5",
+    "1"
+  ],
+  "phi_1_18_endpoints": {
+    "HLS": "8/93",
+    "Huxley_and_GM": "16/135"
+  },
+  "phase_transition_onset_phi": "1/13",
+  "full_closure_phi": "1/7"
+}
