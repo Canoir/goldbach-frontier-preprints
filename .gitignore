@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 *.pyo
+.lake/
 *.out
 paper1/char3_congruence_and_monomials
 paper1/fq_goldbach_and_cosets

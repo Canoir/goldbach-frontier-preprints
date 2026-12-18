@@ -1,0 +1,14 @@
+import CartierCollapse
+
+#print axioms CartierCollapse.im_deriv_iff_cartier_zero
+#print axioms CartierCollapse.cartier_shift_pow
+#print axioms CartierCollapse.cartierMat_eq_cartier_polyMul
+#print axioms CartierCollapse.rect_kernel_deg_le
+#print axioms CartierCollapse.rect_kernel_mem
+#print axioms CartierCollapse.strict_deg_lin_indep
+#print axioms CartierCollapse.pigeonhole_lin_dep
+#print axioms CartierCollapse.rank_collapse_image_dep
+#print axioms CartierCollapse.theorem_1_1_rank_collapse
+#print axioms CartierCollapse.theorem_1_5_boundary_rank_collapse
+#print axioms CartierCollapse.theorem_1_2_nilpotency
+#print axioms CartierCollapse.theorem_1_2_semilinear_vanishing

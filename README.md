@@ -48,6 +48,7 @@ Four self-contained open-access preprints and two certified v2 follow-up addenda
 - **Complete Affirmative Resolution of Paper 1 Question 3.1:** Applies Katz's mod-$p$ zeta congruence to $X_{f_0}: z^2 = D(u)$ over $\mathbb{F}_{3^r}$ to prove $P_{f_0/\mathbb{F}_{3^r}}(T) \equiv 1 \pmod 3$ for every $r \ge 1$, every $n \ge 2$, and every generic coset, ruling out non-trivial mod-$3$ Frobenius cubes at all degrees.
 - **Equivariant Teichmüller Kummer Theorem for Odd $p \ge 3$:** Isolates $\Psi_D^{(p)}$ in the $z^{p-3}$ eigenspace of $z^{p-1} = D(u)$, proving $L(\mathbb{A}^d_{\mathbb{F}_q}, \mathcal{L}_{\omega \circ N_{\mathbb{F}_q/\mathbb{F}_p}(D)}; T) \equiv 1 \pmod{\mathfrak{p}}$ and $S_r(f_0; \omega) \equiv 0 \pmod{\mathfrak{p}}$ for every odd $p \ge 3$, every $q = p^r$, and every $n \ge 2$, while exhibiting explicit $\mathbb{F}_5[T]$ ($n=6$) and $\mathbb{F}_7[T]$ ($n=8$) counterexamples for $\chi_2$.
 - **Sharp Boundary Factorization at $M = pd$:** Even at the threshold $M = pd$, strictly sub-diagonal blocks ($k_1 > k_2$) collapse below $d-1$, forcing $\det(1 - T\Psi_D^{(p)}) = \prod_{k \ge 0} \det(1 - T\Psi_D^{(p)}|_{U_k \to U_k})$.
+- **Machine-Verified Lean 4 Formalization ([`paper4/lean4/`](paper4/lean4/)):** Pure Lean 4 (`v4.37.1`, `Init`-only, zero external dependencies, zero `sorry`, standard axioms only) machine-verifies 12 core theorems over arbitrary commutative fields, including Lemma 2.1, rectangular matrix-polynomial identification, kernel degree cancellation & linear independence, field-general pigeonhole rank collapse, **Theorem 1.1(2)**, **Theorem 1.5(1)**, and **Theorem 1.2**.
 
 ---
 
@@ -74,6 +75,9 @@ cd ../paper3 && bash reproduce.sh
 
 # Paper 4 (requires python3)
 cd ../paper4 && bash reproduce.sh
+
+# Paper 4 Lean 4 proof (requires Lean 4 v4.37.1, Init-only, zero Mathlib)
+cd lean4 && lake build && lake env lean VerifyAxioms.lean && cd ..
 
 # Paper 2 v2 Weighted Mobius Addendum (requires python3)
 cd ../followups/paper2_weighted_mobius_existence && bash reproduce.sh

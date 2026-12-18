@@ -1,0 +1,6 @@
+name = "cartier_collapse"
+version = "0.1.0"
+defaultTargets = ["CartierCollapse"]
+
+[[lean_lib]]
+name = "CartierCollapse"

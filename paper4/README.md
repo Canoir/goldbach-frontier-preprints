@@ -14,3 +14,11 @@ bash reproduce.sh
 ```
 
 Pure Python 3 standard library (`json`, `random`, `time`, `itertools`, `pathlib`) — no external packages or compilers required. Outputs are written to `tables/paper4_verification.json`.
+
+## Machine-Verified Lean 4 Proof (`lean4/`)
+
+Core algebraic theorems (Lemma 2.1, Frobenius shift equivariance, rectangular matrix-polynomial identification, kernel degree cancellation & linear independence, field-general pigeonhole rank collapse, **Theorem 1.1(2)**, **Theorem 1.5(1)**, and **Theorem 1.2** nilpotency/semilinear vanishing) are formally verified in standalone Lean 4 (`v4.37.1`, `Init`-only, zero Mathlib, zero `sorry`, standard axioms only):
+
+```bash
+cd lean4 && lake build && lake env lean VerifyAxioms.lean
+```
