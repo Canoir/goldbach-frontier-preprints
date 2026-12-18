@@ -1,0 +1,599 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Rectangular Exterior-Power Cartier Rank Collapse, Universal Nilpotency, and Global Zero Unit-Root Slopes for F_{p^r}[T^p]-Cosets},
+  pdfauthor={Amir Hossein Vahedi}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\pfrak}{\mathfrak{p}}
+
+\begin{document}
+
+\title[Rectangular Cartier Rank Collapse and Zero Unit-Root Slopes]{Rectangular Exterior-Power Cartier Rank Collapse, Universal Nilpotency, and Global Zero Unit-Root Slopes for $\F_{p^r}[T^p]$-Cosets}
+
+\author{Amir Hossein Vahedi}
+\address{Independent Researcher; ORCID: \href{https://orcid.org/0009-0006-4036-7052}{\texttt{0009-0006-4036-7052}}; GitHub: \href{https://github.com/canoir}{\texttt{https://github.com/canoir}}}
+\email{work.vahedi@gmail.com}
+\date{\today}
+
+\subjclass[2020]{Primary 11T55; Secondary 11T06, 11L40, 14F20, 14G15}
+\keywords{Polynomial rings over finite fields, Cartier--Manin operator, Hasse--Witt matrix, Frobenius slopes, Teichm\"uller character, derivative-constant cosets}
+
+\begin{abstract}
+Let $p$ be a prime, $q = p^r$ ($r \ge 1$), $d \ge 1$, and $M \le p d$. Along any derivative-constant coset $\mathcal{C}_{f_0} = \{f_0 + g^p : g \in \F_q[T],\, \deg g < d\}$ of degree $n \ge 2$ ($d = \lceil n/p \rceil$), the discriminant polynomial $D(u) = \disc(f_0 + g^p)$ takes the resultant form $\varepsilon_0 \Res_Y(B + G, Q)$ with $Q \in \im(d/dY)$ of degree $M \le p d - 2$. In earlier work~\cite{Vahedi2026Paper1}, diagonal-block vanishing of the Hasse--Witt operator $\Psi_D^{(3)}$ forced $P_{f_0}(T) \equiv 1 \pmod{3}$ for generic $\F_3[T]$-cosets of degrees $2 \le n \le 16$, leaving open Question~3.1 for $n \ge 17$, where non-zero coupling between homogeneous layers $U_0, U_1, U_2, \dots$ becomes degree-admissible.
+
+In the present paper we resolve Question~3.1 unconditionally and establish five general theorems valid in all characteristics. First, we prove a rectangular exterior-power Anderson--Cartier commutation identity for $\Psi_{\Res_Y(G, Q_S)}^{(p)} : U_{k_2} \to U_{k_1}$ and exhibit an explicit $(k_1 + 1)$-dimensional kernel $\{Y^{pa} R_S(Y) : 0 \le a \le k_1\}$ whenever $Q = Q_S R_S \in \im(d/dY)$ with $M \le p d - 2$, collapsing $\rk(C_{d+k_1, d+k_2}^{(p)}(Q_S)) \le d - 2 - (k_1 - k_2) \le d - 2 < d - 1$ and annihilating every diagonal and sub-diagonal block ($k_1 \ge k_2$) for every prime $p \ge 2$, with zero squarefree or genericity hypotheses. Second, we deduce universal strict block upper-triangularity and nilpotency of $\Psi_D^{(p)}$ on $\F_q[u]_{\le L_{\mathrm{tight}}}$ ($L_{\mathrm{tight}} = \max(0, \lfloor (M - (p-1)d)/(p-1) \rfloor)$) together with exact semilinear vanishing $\Psi_D^{(q)} = (\Psi_D^{(p)})^r = \mathbf{0}$ for $r > L_{\mathrm{tight}}$. Third, applying Katz's mod-$p$ zeta congruence to the possibly singular cover $X_{f_0}: z^2 = D(u)$ resolves Question~3.1 affirmatively for every $r \ge 1$, every $n \ge 2$, and every monic $f_0 \in \F_{3^r}[T]$: $Z(X_{f_0}/\F_{3^r}; T) \equiv 1 \pmod{3}$, $L(\A^d_{\F_{3^r}}, \mathcal{L}_{\chi_2(D)}; T) \equiv 1 \pmod{3}$, and $P_{f_0}(T) \equiv 1 \pmod{3}$ for every generic coset. Fourth, via a $\mu_{p-1}$-equivariant Katz--Dwork decomposition on $z^{p-1} = D(u)$ isolating $\Psi_D^{(p)}$ inside the $z^{p-3}$-eigenspace, we prove for every odd prime $p \ge 3$ and every $q = p^r$ that the Teichm\"uller Kummer $L$-function satisfies $L(\A^d_{\F_q}, \mathcal{L}_{\omega \circ N_{\F_q/\F_p}(D)}; T) \equiv 1 \pmod{\pfrak}$ universally, whereas the quadratic Kummer sheaf and the conjugate prime $\pfrak'$ remain non-trivial for $p \ge 5$. Fifth, at the sharp boundary $M = p d$ ($Q \in \im(d/dY)$), strictly sub-diagonal blocks ($k_1 > k_2$) still vanish identically, factoring $\det(1 - T\Psi_D^{(p)}) = \prod_{k \ge 0} \det(1 - T\Psi_D^{(p)}|_{U_k \to U_k})$. All results are 100\% unconditional and verified across explicit exact computations in $\F_2, \F_3, \F_5, \F_7$, and $\F_9$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+Understanding the arithmetic of polynomials over small finite fields $\F_q[T]$---particularly $\F_3[T]$ and $\F_5[T]$, outside the large-$q$ regime of Sawin and Shusterman~\cite{SawinShusterman2022}---led in~\cite{Vahedi2026Paper1} to the study of derivative-constant cosets
+\begin{equation}
+  \label{eq:coset-def}
+  \mathcal{C}_{f_0} := \bigl\{ f_0(T) + g(T)^p : g \in \F_q[T],\; \deg g < d \bigr\},
+  \qquad d = d(n) := \left\lceil \frac{n}{p} \right\rceil,
+\end{equation}
+where $q = p^r$ ($r \ge 1$) and $f_0 \in \F_q[T]$ is monic of degree $n \ge 2$. Parameterizing $g(T)^p = \sum_{j=0}^{d-1} u_j T^{p j}$ over $\A^d_{\F_q}$, the discriminant $\disc(f_0 + g^p) = (-1)^{n(n-1)/2} \Res_T(f_0 + g^p, f_0')$ defines a polynomial $D(u) \in \F_q[u_0, \dots, u_{d-1}]$ of total degree at most $M = \deg f_0' \le M_{\max}(n) \le p d - 2$ (unless $f_0' = 0$, in which case $p \mid n$ and $D \equiv 0$). When $p$ is odd, Pellet's formula~\cite{Pellet1878,Swan1962} expresses the polynomial M\"obius sum along $\mathcal{C}_{f_0}$ over every extension $\F_{q^m}$ as
+\begin{equation}
+  \label{eq:mobius-pellet}
+  S_m(f_0) := \sum_{\substack{g \in \F_{q^m}[T] \\ \deg g < d}} \mu(f_0 + g^p)
+  = (-1)^n \sum_{u \in \F_{q^m}^d} \chi_2\!\bigl(N_{\F_{q^m}/\F_p}(D(u))\bigr) \qquad (p = 3),
+\end{equation}
+where $\chi_2$ is the quadratic character ($\chi_2(0) = 0$).
+
+In~\cite{Vahedi2026Paper1}, the author introduced the characteristic-$p$ Hasse--Witt / Cartier operator
+\[
+  \Psi_D^{(p)} := \Lambda_p^{(u)} \circ M_D : \F_q[u] \longrightarrow \F_q[u],
+\]
+where $M_D$ denotes multiplication by $D(u)$ and $\Lambda_p^{(u)}(\sum_e c_e u^e) := \sum_a c_{p a + (p-1)\mathbf{1}}^{1/p} u^a$ is the $p$-Cartier contraction (which is $\F_p$-linear, and $p^{-1}$-semilinear over $\F_q$). On the space $U_k := \Span\{u^a : |a| = k\}$ of homogeneous polynomials of total degree $k$, the $(a, b)$-matrix entry of the block $\Psi_D^{(p)}|_{U_{k_2} \to U_{k_1}}$ ($|a| = k_1$, $|b| = k_2$) extracts the coefficient
+\[
+  \bigl[u^{p a + (p-1)\mathbf{1} - b}\bigr]\, D(u),
+\]
+which requires a monomial of total degree $p k_1 + (p - 1) d - k_2$.
+
+In~\cite{Vahedi2026Paper1}, Anderson's Cartier commutation~\cite{Anderson2000} was proved at $p = 3$ for \emph{square} diagonal blocks $k_1 = k_2 = k$, showing $\Psi_D^{(3)}|_{U_k \to U_k} = \mathbf{0}$ for every $k \ge 0$. For $2 \le n \le 16$ ($M \le 2 d + 3$), simple degree bounds forced all strictly sub-diagonal blocks ($k_1 > k_2$) to vanish as well (with the single $(1, 0)$ block for $n \in \{14, 15, 16\}$ killed by trace pairing with Corollary~1.2 of~\cite{Vahedi2026Paper1}), yielding $P_{f_0}(T) \equiv 1 \pmod{3}$ for generic $\F_3[T]$-cosets of degree $n \le 16$. However, as soon as $n \ge 17$, $M - 2 d \ge 4$ opens non-zero off-diagonal matrix entries among layers $U_0, U_1, U_2, \dots$; in particular, at $n = 20$ ($d = 7, M = 19$) the sub-diagonal block $(k_1, k_2) = (2, 1)$ hits total degree $3(2) + 2(7) - 1 = 19 = M$ directly. Question~3.1 of~\cite{Vahedi2026Paper1} therefore asked whether $\Psi_D^{(3)}$ remains nilpotent (forcing $P_{f_0}(T) \equiv 1 \pmod{3}$) for all $n \ge 17$, or whether non-trivial mod-$3$ Frobenius cubes $P_{f_0}(T) \equiv R(T)^3 \pmod{3}$ with $\deg R \ge 1$ can arise at larger degrees.
+
+The purpose of this paper is to prove five unconditional theorems that settle Question~3.1 completely, remove all squarefree and genericity assumptions, extend zero unit-root slopes to Teichm\"uller Kummer sheaves in every odd characteristic $p \ge 3$, and determine the exact block structure at the sharp boundary $M = p d$.
+
+\subsection{Statement of Main Results}
+
+Throughout, for any prime $p$ and integers $L_1, L_2 \ge 1$, let $V_L := \Span\{1, Y, \dots, Y^{L-1}\} \subset \overline{\F}_p[Y]$, and for $Q_S(Y) \in \overline{\F}_p[Y]$ let
+\begin{equation}
+  \label{eq:rect-cartier}
+  C_{L_1, L_2}^{(p)}(Q_S) : V_{L_2 - 1} \longrightarrow V_{L_1 - 1},
+  \qquad
+  \bigl(C_{L_1, L_2}^{(p)}(Q_S)\bigr)_{i, j} := \bigl[Y^{p i + p - 1 - j}\bigr]\, Q_S(Y)
+\end{equation}
+($0 \le i \le L_1 - 2$, $0 \le j \le L_2 - 2$) denote the $(L_1 - 1) \times (L_2 - 1)$ rectangular Cartier--multiplication matrix representing $\Lambda_p^{(Y)} \circ M_{Q_S}$ whenever $\deg(Q_S f) \le p(L_1 - 1) - 2$ for all $f \in V_{L_2 - 1}$. Set
+\[
+  \im(d/dY) := \bigl\{ Q(Y) = \sum_{m=0}^M q_m Y^m : q_{p t + p - 1} = 0 \text{ for all } t \ge 0 \bigr\}.
+\]
+
+\begin{theorem}[Rectangular exterior-power Cartier rank collapse]
+  \label{thm:rect-rank}
+  Let $p \ge 2$ be any prime, $d \ge 1$, and $Q(Y) \in \im(d/dY) \subset \overline{\F}_p[Y]$ be monic of degree $M \le p d - 2$. Fix integers $k_1, k_2 \ge 0$ such that $N := p k_1 + (p - 1) d - k_2 \le M$, and let $Q = Q_S R_S$ be any monic factorization with $\deg Q_S = N$ and $\deg R_S = M - N$. Write $G(Y) := \sum_{j=0}^{d-1} u_j Y^j$.
+  \begin{enumerate}
+    \item \textup{(Rectangular Anderson--Cartier conjugacy.)} On homogeneous layers $U_{k_2} \to U_{k_1}$ in $\overline{\F}_p[u_0, \dots, u_{d-1}]$, the Hasse--Witt block $\Psi_{\Res_Y(G, Q_S)}^{(p)}|_{U_{k_2} \to U_{k_1}}$ is diagonally sign-conjugate to the $(d - 1)$-st exterior power
+    \[
+      \bigwedge^{d-1} C_{d+k_1,\, d+k_2}^{(p)}(Q_S) : \bigwedge^{d-1} V_{d - 1 + k_2} \longrightarrow \bigwedge^{d-1} V_{d - 1 + k_1}.
+    \]
+    \item \textup{(Rectangular rank collapse and sub-diagonal annihilation.)} For every $k_1 \ge k_2 \ge 0$, the explicit polynomials $\{Y^{p a} R_S(Y) : 0 \le a \le k_1\}$ lie in $V_{d - 1 + k_2}$ and span a $(k_1 + 1)$-dimensional subspace of $\ker C_{d+k_1,\, d+k_2}^{(p)}(Q_S)$, whence
+    \[
+      \rk\bigl(C_{d+k_1,\, d+k_2}^{(p)}(Q_S)\bigr) \le d - 2 - (k_1 - k_2) \le d - 2 < d - 1.
+    \]
+    Consequently $\bigwedge^{d-1} C_{d+k_1,\, d+k_2}^{(p)}(Q_S) = \mathbf{0}$ and $\Psi_{\Res_Y(B + G, Q)}^{(p)}|_{U_{k_2} \to U_{k_1}} = \mathbf{0}$ for every polynomial $B(Y) \in \overline{\F}_p[Y]$ (with zero squarefree or genericity assumptions on $Q$ or $B$).
+  \end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:rect-rank} immediately converts $\Psi_D^{(p)}$ into a globally strictly block upper-triangular operator across all degrees and all field extensions $\F_{p^r}$.
+
+\begin{theorem}[Universal strict block upper-triangularity and semilinear nilpotency]
+  \label{thm:nilpotency}
+  Let $p$ be any prime, $q = p^r$ ($r \ge 1$), and $D(u) = \varepsilon_0 \Res_Y(B + G, Q) \in \F_q[u_0, \dots, u_{d-1}]$ with $Q \in \im(d/dY)$ of degree $M \le p d - 2$ and arbitrary $B(Y) \in \F_q[Y]$ (in particular, $D(u) = \disc(f_0 + g^p)$ for any monic $f_0 \in \F_q[T]$ of degree $n \ge 2$ with $d = \lceil n/p \rceil$). Define the tight invariant degree
+  \[
+    L_{\mathrm{tight}} := \max\!\left(0,\; \left\lfloor \frac{M - (p - 1) d}{p - 1} \right\rfloor\right) \le \left\lfloor \frac{d - 2}{p - 1} \right\rfloor.
+  \]
+  Then:
+  \begin{enumerate}
+    \item \textup{(Strict block upper-triangularity.)} The subspace $\F_q[u]_{\le L_{\mathrm{tight}}}$ is $\Psi_D^{(p)}$-invariant, every polynomial of degree $|b| \ge L_{\mathrm{tight}} + 1$ maps strictly to degree $\le |b| - 1$, and every diagonal and sub-diagonal block ($k_1 \ge k_2$) of $\Psi_D^{(p)}$ vanishes identically.
+    \item \textup{(Nilpotency and $\F_q$-semilinear vanishing.)} $(\Psi_D^{(p)})^{L_{\mathrm{tight}} + 1} = \mathbf{0}$ on $\F_q[u]_{\le L_{\mathrm{tight}}}$, and $\det(1 - T\,\Psi_D^{(p)}) = 1$ in $\F_q[T]$ (identifying $\Psi_D^{(p)}$ via its $\F_q$-basis matrix or over $\overline{\F}_p$, and noting $\Psi_D^{(q)} = (\Psi_D^{(p)})^r = \Lambda_q^{(u)} \circ M_{D^{(q-1)/(p-1)}}$ is $\F_q$-linear of nilpotency index at most $\lceil (L_{\mathrm{tight}} + 1)/r \rceil$; in particular $\Psi_D^{(q)} = \mathbf{0}$ whenever $r > L_{\mathrm{tight}}$).
+  \end{enumerate}
+\end{theorem}
+
+Specializing Theorem~\ref{thm:nilpotency} to $p = 3$ and applying Katz's mod-$p$ zeta congruence~\cite{Katz1973} directly to the affine double cover $X_{f_0} : z^2 = D(u)$ over $\F_{3^r}$ resolves Question~3.1 of~\cite{Vahedi2026Paper1} affirmatively in complete generality, even for non-generic and non-squarefree-derivative cosets.
+
+\begin{theorem}[Complete affirmative resolution of Question~3.1 of~\cite{Vahedi2026Paper1}]
+  \label{thm:q31-resolved}
+  For every integer $r \ge 1$, every degree $n \ge 2$, and every monic polynomial $f_0 \in \F_{3^r}[T]$ of degree $n$ (without any genericity or squarefree-derivative assumption), let $X_{f_0} \subset \A^{d+1}_{\F_{3^r}}$ be the affine hypersurface $z^2 - D(u) = 0$ where $D(u) = \disc(f_0 + g^3)$ and $d = \lceil n/3 \rceil$, and let $U_{f_0} := \{u \in \A^d_{\F_{3^r}} : D(u) \neq 0\}$. Then:
+  \begin{enumerate}
+    \item \textup{(Mod-$3$ zeta and Kummer $L$-function triviality.)}
+    \[
+      Z(X_{f_0}/\F_{3^r}; T) \equiv 1 \pmod{3}
+      \qquad\text{and}\qquad
+      L\bigl(U_{f_0}/\F_{3^r}, \mathcal{L}_{\chi_2(D)}; T\bigr) \equiv 1 \pmod{3}
+    \]
+    in $1 + T\Z[[T]]$. Equivalently, all $3$-adic unit-root reciprocal zeros and poles of $L(U_{f_0}/\F_{3^r}, \mathcal{L}_{\chi_2(D)}; T)$ cancel modulo~$3$.
+    \item \textup{(Global zero unit-root slopes on generic cosets.)} Whenever $\mathcal{C}_{f_0}$ is generic (or more generally whenever $H_c^i(U_{f_0, \overline{\F}_3}, \mathcal{L}_{\chi_2}) = 0$ for all $i \neq d$), the Frobenius characteristic polynomial $P_{f_0/\F_{3^r}}(T) = \det(1 - T\,\Frob_{3^r} \mid H_c^d(U_{f_0, \overline{\F}_3}, \mathcal{L}_{\chi_2})) \in \Z[T]$ satisfies
+    \[
+      P_{f_0/\F_{3^r}}(T) \equiv 1 \pmod{3},
+    \]
+    so every Frobenius eigenvalue $\alpha_j$ has strictly positive $3$-adic valuation $v_3(\alpha_j) > 0$. Non-trivial mod-$3$ cubes $P_{f_0}(T) \equiv R(T)^3 \pmod{3}$ with $\deg R \ge 1$ never occur at any degree $n \ge 2$.
+  \end{enumerate}
+\end{theorem}
+
+For odd primes $p \ge 5$, the quadratic character $\chi_2$ on $\F_q$ no longer agrees modulo~$p$ with the field norm, and $S_m(f_0; \chi_2)$ generally does not vanish modulo~$p$~\cite{Vahedi2026Paper1}. However, replacing the quadratic cover by the cyclic degree-$(p - 1)$ Kummer cover $z^{p-1} = D(u)$ and extracting the $\mu_{p-1}$-eigenspace via $\Z_p$-integral idempotents reveals that $\Psi_D^{(p)}$ controls the \emph{Teichm\"uller character} $\omega : \F_p^\times \to \mu_{p-1}(\Z_p^\times)$ satisfying $\omega(x) \equiv x \pmod{\pfrak}$. Let $\mathcal{O} = \Z[\zeta_{p-1}]$ and let $\pfrak \subset \mathcal{O}$ be the unique prime ideal above $p$ such that $\omega(x) \equiv x \pmod{\pfrak}$ for all $x \in \F_p$ (with $\omega(0) = 0$).
+
+\begin{theorem}[Equivariant Teichm\"uller Kummer theorem for all odd primes]
+  \label{thm:teichmuller}
+  Let $p \ge 3$ be any odd prime, $q = p^r$ ($r \ge 1$), $n \ge 2$, and let $f_0 \in \F_q[T]$ be any monic degree-$n$ polynomial. Set $D(u) = \disc(f_0 + g^p)$ and define the $\mathcal{O}$-valued Kummer character sums
+  \[
+    S_m(f_0; \omega) := \sum_{u \in \F_{q^m}^d} \omega\!\left(N_{\F_{q^m}/\F_p}\bigl(D(u)\bigr)\right)
+    \qquad (m \ge 1).
+  \]
+  Then:
+  \begin{enumerate}
+    \item The Katz--Dwork operator $\widetilde{\Psi} = \Lambda_p^{(z, u)} \circ M_{(z^{p-1} - D(u))^{p-1}}$ preserves the $\mu_{p-1}$-character eigenspaces on $\F_p[z, u]$; on the $z$-degree residue class $a \equiv p - 3 \pmod{p - 1}$ (corresponding to the $z^{p-3}$-eigenspace dual to $\omega^{+1}$), the unique diagonal block at $z^{p-3}$ is $\Psi_D^{(p)}$ (when $r=1$) and all remaining $z$-blocks drop strictly below degree $p - 3$ on powers $m \ge 2$ of $D$.
+    \item Consequently, across all extensions $q = p^r$ and all degrees $n \ge 2$,
+    \[
+      L\bigl(U_{f_0}/\F_q,\; \mathcal{L}_{\omega \circ N_{\F_q/\F_p}(D)}; T\bigr) \equiv 1 \pmod{\pfrak}
+      \qquad\text{in } \mathcal{O}_{\pfrak}[[T]],
+    \]
+    and in particular $S_m(f_0; \omega) \equiv 0 \pmod{\pfrak}$ for every $m \ge 1$. On generic cosets, every Frobenius eigenvalue of the Teichm\"uller Kummer sheaf $\mathcal{L}_{\omega \circ N(D)}$ has strictly positive $\pfrak$-adic valuation $v_{\pfrak}(\alpha_j) > 0$.
+    \item When $p \ge 5$, this $\pfrak$-adic rigidity is strictly eigenspace-selective: neither conjugate primes $\pfrak' \neq \pfrak$ over $p$ nor the quadratic character $\chi_2 = \omega^{(p-1)/2}$ inherit mod-$p$ triviality in general (as witnessed explicitly for asymmetric $\F_5[T]$ and $\F_7[T]$ cosets in Section~\ref{sec:comp}).
+  \end{enumerate}
+\end{theorem}
+
+Finally, we determine the exact transition at the sharp boundary $M = p d$ of Theorem~\ref{thm:rect-rank}, extending Part~(4) of Theorem~1.3 in~\cite{Vahedi2026Paper1}.
+
+\begin{theorem}[Sharp boundary factorization at $M = p d$]
+  \label{thm:boundary-factor}
+  Let $p \ge 2$ be any prime, $q = p^r$, $d \ge 1$, and let $Q(Y) \in \im(d/dY) \subset \F_q[Y]$ be monic of degree $M = p d$. Fix any $B(Y) \in \F_q[Y]$ and set $D(u) := \Res_Y(B + G, Q)$. Then:
+  \begin{enumerate}
+    \item For every strictly sub-diagonal pair $k_1 > k_2 \ge 0$ with $N = p k_1 + (p - 1) d - k_2 \le p d$, any factorization $Q = Q_S R_S$ ($\deg Q_S = N$, $\deg R_S = p d - N$) still satisfies
+    \[
+      \rk\bigl(C_{d+k_1,\, d+k_2}^{(p)}(Q_S)\bigr) \le d - 1 - (k_1 - k_2) \le d - 2 < d - 1.
+    \]
+    \item Consequently, while diagonal blocks ($k_1 = k_2$) can now have rank up to $d - 1$ and be non-zero, every strictly sub-diagonal block ($k_1 > k_2$) of $\Psi_D^{(p)}$ still vanishes identically. Thus $\Psi_D^{(p)}$ remains block upper-triangular on $\F_q[u]_{\le L_{\mathrm{tight}}}$ ($L_{\mathrm{tight}} = \lfloor d / (p - 1) \rfloor$), and its characteristic determinant factors cleanly layer-by-layer:
+    \[
+      \det\bigl(1 - T\,\Psi_D^{(p)}\bigr) = \prod_{k=0}^{L_{\mathrm{tight}}} \det\bigl(1 - T\,\Psi_D^{(p)}|_{U_k \to U_k}\bigr).
+    \]
+  \end{enumerate}
+\end{theorem}
+
+\section{Rectangular Anderson--Cartier Commutation and Proof of Theorem~\ref{thm:rect-rank}}
+\label{sec:rect-anderson}
+
+To establish Theorem~\ref{thm:rect-rank} without any squarefree or genericity hypotheses, we first record a one-line Frobenius verification showing that derivative-image polynomials $f_0' \in \im(d/dT)$ always yield resultant factors $Q(Y) \in \im(d/dY)$.
+
+\begin{lemma}[Derivative-image preservation without squarefreeness]
+  \label{lem:imderiv-nosf}
+  Let $p$ be any prime, $q = p^r$, and $f_0 \in \F_q[T]$ be monic of degree $n \ge 2$ with $f_0' \neq 0$, say $f_0'(T) = c \prod_{i=1}^M (T - \alpha_i)$ ($c \in \F_q^\times$, roots $\alpha_i \in \overline{\F}_p$ counted with multiplicity). Set $y_i := \alpha_i^p$ and $Q(Y) := \prod_{i=1}^M (Y - y_i) \in \F_q[Y]$. Then $Q(Y) \in \im(d/dY)$, and $D(u) = \disc(f_0 + g^p) = \varepsilon_0 \Res_Y(B + G, Q)$ where $B(\alpha_i^p) = f_0(\alpha_i)$ is understood via the multi-root resultant $\prod_{i=1}^M (f_0(\alpha_i) + G(\alpha_i^p))$.
+\end{lemma}
+
+\begin{proof}
+  Write $f_0'(T) = \sum_{j=0}^{p-2} T^j A_j(T^p)$, noting the $T^{p m + p - 1}$ coefficients of $f_0'$ vanish automatically because $f_0'$ is a derivative in characteristic~$p$. Raising to the $p$-th power in characteristic~$p$ yields
+  \[
+    f_0'(T)^p = \sum_{j=0}^{p-2} T^{p j} A_j(T^p)^p = c^p \prod_{i=1}^M (T^p - \alpha_i^p) = c^p Q(T^p).
+  \]
+  Replacing $T^p$ by $Y$ gives $Q(Y) = c^{-p} \sum_{j=0}^{p-2} Y^j A_j(Y)^p$. Since every term in $Y^j A_j(Y)^p$ has $Y$-degree congruent to $j \pmod{p}$ with $0 \le j \le p - 2$, no exponent congruent to $p - 1 \pmod{p}$ occurs in $Q(Y)$; hence $Q(Y) \in \im(d/dY)$ identically, regardless of any repeated roots among $\alpha_1, \dots, \alpha_M$. Writing $f_0(T) + g(T)^p = f_0(T) + G(T^p)$ ($G(Y) = \sum_{j=0}^{d-1} u_j Y^j$) gives $\Res_T(f_0 + g^p, f_0') = c^n \prod_{i=1}^M (f_0(\alpha_i) + G(y_i))$. Notice further that if $\alpha_i$ is a repeated root of $f_0'$ of multiplicity $m_i \ge 2$, then $(Y - y_i)^{m_i} \mid Q(Y)$, and the corresponding polynomial factor $(f_0(\alpha_i) + G(y_i))^{m_i}$ equals $\prod_{s=1}^{m_i}(b_s + G(y_s))$ with $b_s = f_0(\alpha_i)$ and $y_s = \alpha_i^p$ counted with multiplicity.
+\end{proof}
+
+Recall next the elementary polynomial Anderson commutation identity proved in~\cite[Lemma~2.1]{Vahedi2026Paper1}. For $m \ge 1$ and $L \ge m$, let $W_{m, L} \subset \F_p[e_1, \dots, e_m]$ be the subspace of polynomials of total degree at most $L - m$, and let $\Delta(Y_1, \dots, Y_m) := \prod_{1 \le r < s \le m} (Y_r - Y_s)$. Under the elementary symmetric parameterization $\prod_{r=1}^m (Y - Y_r) = Y^m - e_1 Y^{m-1} + \dots + (-1)^m e_m$, multiplication by $\Delta$ is an isomorphism onto the alternating subspace $\bigl(\bigwedge^m V_L\bigr) \cong \mathrm{Alt}_m \subset \F_p[Y_1, \dots, Y_m]_{< L \text{ each}}$, and Anderson's trace identity~\cite[Lemma~2.1]{Anderson2000,Vahedi2026Paper1} reads
+\begin{equation}
+  \label{eq:anderson-comm}
+  \Delta(Y_1, \dots, Y_m)\, \Lambda_p^{(e)}\!\bigl(F_Q(e)\, S(e)\bigr)
+  = \left(\bigwedge^m \bigl(\Lambda_p^{(Y)} \circ M_Q\bigr)\right)\!\bigl(\Delta(Y_1, \dots, Y_m)\, S(e)\bigr)
+\end{equation}
+for every $Q(Y) \in \overline{\F}_p[Y]$, where $F_Q(e) := \Res_Y(Y^m - e_1 Y^{m-1} + \dots + (-1)^m e_m, Q(Y)) = \prod_{r=1}^m Q(Y_r)$. Crucially, \eqref{eq:anderson-comm} does not require $\Lambda_p^{(e)} \circ M_{F_Q}$ to map $W_{m, L}$ back into the \emph{same} $W_{m, L}$: whenever $L_1, L_2 \ge m$ satisfy $\deg(Q f) \le p(L_1 - 1) - 2$ for all $f \in V_{L_2 - 1}$ (or simply $\Lambda_p^{(Y)}(Q \cdot V_{L_2 - 1}) \subseteq V_{L_1 - 1}$), the right-hand side maps $\bigwedge^m V_{L_2 - 1}$ into $\bigwedge^m V_{L_1 - 1}$, so the left-hand side maps $W_{m, L_2 - 1}$ into $W_{m, L_1 - 1}$ and intertwines $\Lambda_p^{(e)} \circ M_{F_Q} : W_{m, L_2 - 1} \to W_{m, L_1 - 1}$ with $\bigwedge^m (\Lambda_p^{(Y)} \circ M_Q)|_{V_{L_2 - 1} \to V_{L_1 - 1}}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rect-rank}]
+  \textup{(1)} Fix $k_1, k_2 \ge 0$ with $N = p k_1 + (p - 1) d - k_2 \le M$, and let $Q_S(Y)$ be monic of degree $N$. Parameterize $G(Y) = \sum_{j=0}^{d-1} u_j Y^j = u_{d-1}\,\widetilde{G}_e(Y)$ with $\widetilde{G}_e(Y) = Y^{d-1} - e_1 Y^{d-2} + \dots + (-1)^{d-1} e_{d-1}$ and $e_{d-1-j} := (-1)^{d-1-j} u_j / u_{d-1}$ ($0 \le j \le d - 2$). Then $\Res_Y(G, Q_S) = u_{d-1}^N F(e_1, \dots, e_{d-1})$, where $F(e) := \Res_Y(\widetilde{G}_e, Q_S)$.
+
+  For any multi-indices $a \in \Z_{\ge 0}^d$ with $|a| = k_1$ and $b \in \Z_{\ge 0}^d$ with $|b| = k_2$, the multi-index $p a + (p - 1)\mathbf{1} - b$ has total degree $p k_1 + (p - 1) d - k_2 = N$. Therefore the $u_{d-1}$-exponent is fixed identically by the first $d - 1$ exponents:
+  \[
+    N - \sum_{j=0}^{d-2} \bigl(p a_j + (p - 1) - b_j\bigr) = p a_{d-1} + (p - 1) - b_{d-1}.
+  \]
+  Consequently,
+  \begin{equation}
+    \label{eq:rect-entry-id}
+    \bigl[u^{p a + (p - 1)\mathbf{1} - b}\bigr]\,\Res_Y(G, Q_S)
+    = \epsilon_a \epsilon_b^{-1}
+      \bigl[e_{d-1}^{p a_0 + p - 1 - b_0} \cdots e_1^{p a_{d-2} + p - 1 - b_{d-2}}\bigr]\, F(e_1, \dots, e_{d-1}),
+  \end{equation}
+  where $\epsilon_a := \prod_{j=0}^{d-2} (-1)^{(d - 1 - j)(p a_j + p - 1)} \in \{\pm 1\}$ absorbs the signs from $u_j / u_{d-1} = (-1)^{d-1-j} e_{d-1-j}$ (for $p = 2$, $\epsilon_a = 1$; for odd $p$, $(-1)^{(d-1-j)(p-1)} = 1$ and $(-1)^p = -1$). Because tuples $(a_0, \dots, a_{d-2}) \in \Z_{\ge 0}^{d-1}$ with $\sum_{j=0}^{d-2} a_j \le k_1$ biject with $|a| = k_1$ (and likewise $b$ with $|b| = k_2$), \eqref{eq:rect-entry-id} identifies $\Psi_{\Res_Y(G, Q_S)}^{(p)}|_{U_{k_2} \to U_{k_1}}$ up to diagonal sign matrices (and Frobenius-twist conjugation $x \mapsto x^p$ if coefficients lie outside $\F_p$) with
+  \[
+    \Theta_{d-1}^{(k_1, k_2)} : W_{d - 1,\, d - 1 + k_2} \longrightarrow W_{d - 1,\, d - 1 + k_1},
+    \qquad S(e) \longmapsto \Lambda_p^{(e)}\!\bigl(F(e)\, S(e)\bigr).
+  \]
+  For any $f \in V_{d - 1 + k_2}$ ($\deg f \le d - 2 + k_2$),
+  \begin{equation}
+    \label{eq:rect-deg-cancel}
+    \deg(Q_S f) \le N + (d - 2 + k_2)
+    = \bigl(p k_1 + (p - 1) d - k_2\bigr) + (d - 2 + k_2)
+    = p(d - 1 + k_1) + (p - 2) - p.
+  \end{equation}
+  Notice the exact cancellation of $k_2$ in \eqref{eq:rect-deg-cancel}: since $\deg(Q_S f) < p(d - 1 + k_1) - 1$, applying $\Lambda_p^{(Y)}$ maps $Q_S f$ strictly into $V_{d - 1 + k_1}$ via the $(d - 1 + k_1) \times (d - 1 + k_2)$ matrix $C_{d+k_1,\, d+k_2}^{(p)}(Q_S)$ of \eqref{eq:rect-cartier}. Applying \eqref{eq:anderson-comm} with $m = d - 1$, $L_2 = d + k_2$, and $L_1 = d + k_1$ therefore conjugates $\Psi_{\Res_Y(G, Q_S)}^{(p)}|_{U_{k_2} \to U_{k_1}}$ directly to $\bigwedge^{d-1} C_{d+k_1,\, d+k_2}^{(p)}(Q_S)$.
+
+  \medskip
+  \noindent\textup{(2)} Write $Q = Q_S R_S$ with $\deg Q_S = N$ and $\deg R_S = M - N$. Assume $M \le p d - 2$ and $k_1 \ge k_2 \ge 0$. For each integer $0 \le a \le k_1$, consider the polynomial
+  \[
+    v_a(Y) := Y^{p a} R_S(Y) \in \overline{\F}_p[Y].
+  \]
+  We verify its degree in $V_{d - 1 + k_2}$:
+  \begin{align*}
+    \deg v_a
+    &= p a + (M - N)
+    \le p k_1 + M - \bigl(p k_1 + (p - 1) d - k_2\bigr) \\
+    &= M - (p - 1) d + k_2
+    \le (p d - 2) - (p - 1) d + k_2
+    = d - 2 + k_2.
+  \end{align*}
+  Notice again the exact cancellation of $p k_1$. Thus $v_0, v_1, \dots, v_{k_1} \in V_{d - 1 + k_2}$. Moreover, their degrees $\deg v_a = p a + M - N$ are strictly increasing with $a$, so $\{v_0, \dots, v_{k_1}\}$ is linearly independent of dimension $k_1 + 1$. Finally, using $Q \in \im(d/dY)$,
+  \[
+    \Lambda_p^{(Y)}\bigl(Q_S(Y)\, v_a(Y)\bigr)
+    = \Lambda_p^{(Y)}\bigl(Y^{p a} Q(Y)\bigr)
+    = Y^a\,\Lambda_p^{(Y)}\bigl(Q(Y)\bigr)
+    = 0
+    \qquad (0 \le a \le k_1).
+  \]
+  Hence $\{v_0, \dots, v_{k_1}\} \subseteq \ker C_{d+k_1,\, d+k_2}^{(p)}(Q_S) \subseteq V_{d - 1 + k_2}$. By rank--nullity,
+  \[
+    \rk\bigl(C_{d+k_1,\, d+k_2}^{(p)}(Q_S)\bigr)
+    \le \dim V_{d - 1 + k_2} - (k_1 + 1)
+    = (d - 1 + k_2) - (k_1 + 1)
+    = d - 2 - (k_1 - k_2).
+  \]
+  Whenever $k_1 \ge k_2 \ge 0$, this gives $\rk(C_{d+k_1,\, d+k_2}^{(p)}(Q_S)) \le d - 2 < d - 1$, so every $(d - 1) \times (d - 1)$ minor of $C_{d+k_1,\, d+k_2}^{(p)}(Q_S)$ vanishes and $\bigwedge^{d-1} C_{d+k_1,\, d+k_2}^{(p)}(Q_S) = \mathbf{0}$.
+
+  Now expand $D(u) = \varepsilon_0 \Res_Y(B + G, Q) = \varepsilon_0 \prod_{i=1}^M (b_i + G(y_i))$ into its homogeneous components of degree $N = p k_1 + (p - 1) d - k_2$:
+  \[
+    \Psi_D^{(p)}\big|_{U_{k_2} \to U_{k_1}}
+    = \varepsilon_0 \sum_{\substack{S \subset \{1, \dots, M\} \\ |S| = M - N}}
+      \left(\prod_{i \in S} b_i^{1/p}\right)
+      \Psi_{\Res_Y(G, Q_S)}^{(p)}\big|_{U_{k_2} \to U_{k_1}}
+  \]
+  (if $N > M$, the degree-$N$ component of $D$ is $0$ trivially; if $N < 0$, no monomial of degree $N$ exists). For every subset $S$ of size $M - N$, the monic polynomials $Q_S(Y) := \prod_{i \notin S}(Y - y_i)$ and $R_S(Y) := \prod_{i \in S}(Y - y_i)$ satisfy $Q = Q_S R_S$, so every summand vanishes identically by Part~(1) and the rank collapse above. Therefore $\Psi_D^{(p)}|_{U_{k_2} \to U_{k_1}} = \mathbf{0}$ for every $k_1 \ge k_2 \ge 0$.
+\end{proof}
+
+As an immediate byproduct of Theorem~\ref{thm:rect-rank}(1)--(2), we record a clean translation-invariance law on the lowest super-diagonal layer $U_1 \to U_0$ over $\overline{\F}_p$ (observed directly in Section~\ref{sec:comp} over $\F_9$).
+
+\begin{corollary}[Translation invariance of $U_1 \to U_0$ near $M = (p-1)d + p - 2$]
+  \label{cor:trans-invariance}
+  Suppose $D(u) = \varepsilon_0 \Res_Y(B + G, Q)$ with $Q \in \im(d/dY)$ of degree $M = (p - 1)d + p - 2$ (for example, $p = 3$ and $n = 3d - 1 \equiv 2 \pmod{3}$ such as $n = 14$, where $M = 13 = 2d + 3$). Then for every shift vector $s \in \overline{\F}_p^d$, replacing $u \mapsto u + s$ leaves the entire $U_1 \to U_0$ block $\Psi_D^{(p)}|_{U_1 \to U_0}$ unchanged up to Frobenius twist: $\Psi_{D(u+s)}^{(p)}|_{U_1 \to U_0} = \Psi_{D(u)}^{(p)}|_{U_1 \to U_0}$.
+\end{corollary}
+
+\begin{proof}
+  Write $D_s(u) := D(u + s)$. For any $s \in \overline{\F}_p^d$, Taylor's expansion gives
+  \[
+    D(u + s) - D(u) = \sum_{1 \le |\beta| \le M} \bigl(\partial_u^{(\beta)} D\bigr)(u)\, s^\beta,
+  \]
+  where $\partial_u^{(\beta)}$ is the Hasse derivative of order $\beta \in \Z_{\ge 0}^d$. Extracting the $(0, k)$-entry of $\Psi_{D_s - D}^{(p)}|_{U_1 \to U_0}$ ($0 \le k \le d - 1$) extracts the coefficient $[u^{(p-1)\mathbf{1} - e_k}](D_s - D)$, which is a linear combination over $|\beta| \ge 1$ of
+  \[
+    \binom{(p - 1)\mathbf{1} - e_k + \beta}{\beta}
+    \bigl[u^{(p - 1)\mathbf{1} - e_k + \beta}\bigr]\, D(u).
+  \]
+  Consider any multi-index $\beta \neq \mathbf{0}$ for which the binomial product $\prod_{j=0}^{d-1} \binom{(p-1) - \delta_{j,k} + \beta_j}{\beta_j}$ is non-zero modulo~$p$:
+  \begin{itemize}
+    \item For every coordinate $j \neq k$, Lucas's theorem applied to $\binom{p - 1 + \beta_j}{\beta_j} \not\equiv 0 \pmod{p}$ forces either $\beta_j = 0$ or $\beta_j \ge p$, since $\binom{p - 1 + m}{m} = \frac{(p + m - 1)\cdots p}{m!} \equiv 0 \pmod{p}$ for every $1 \le m \le p - 1$ (as $p$ divides the numerator while $p \nmid m!$).
+    \item For coordinate $j = k$, Lucas's theorem on $\binom{p - 2 + \beta_k}{\beta_k}$ gives $\frac{(p-2+\beta_k)\cdots (p-1)}{\beta_k!}$, which vanishes modulo~$p$ for every $2 \le \beta_k \le p - 1$ (since $p$ divides the numerator factor $p$ whenever $p - 2 + \beta_k \ge p$, i.e., $\beta_k \ge 2$, while $p \nmid \beta_k!$).
+  \end{itemize}
+  Thus any $\beta \neq \mathbf{0}$ with non-zero binomial coefficient modulo~$p$ must either satisfy $\beta = e_k$, or satisfy $\beta_j \ge p$ for some $j \in \{0, \dots, d - 1\}$. In the latter case, the total degree of $u^{(p-1)\mathbf{1} - e_k + \beta}$ is at least $(p - 1)d - 1 + p = (p - 1)d + p - 1 > M$, exceeding $\deg D \le M$, so $[u^{(p-1)\mathbf{1} - e_k + \beta}]\, D(u) = 0$. In the remaining case $\beta = e_k$, the coefficient is $[u^{(p-1)\mathbf{1}}]\, D(u)$---which is the unique entry of the $(0, 0)$ diagonal block of $\Psi_D^{(p)}$ and vanishes identically by Theorem~\ref{thm:rect-rank}. Therefore $\Psi_{D_s}^{(p)}|_{U_1 \to U_0} = \Psi_D^{(p)}|_{U_1 \to U_0}$.
+\end{proof}
+
+Notice how clean Corollary~\ref{cor:trans-invariance} is: the entire proof reduces to $\binom{p}{m} \equiv 0 \pmod{p}$ for $1 \le m \le p - 1$ plus $(0, 0)$ diagonal-block vanishing from Theorem~\ref{thm:rect-rank}.
+
+\section{Universal Nilpotency and Sharp Boundary $M = p d$ Factorization}
+\label{sec:nilp-boundary}
+
+We now prove Theorems~\ref{thm:nilpotency} and~\ref{thm:boundary-factor}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:nilpotency}]
+  \textup{(1)} Set $L_{\mathrm{tight}} := \max(0, \lfloor (M - (p - 1)d)/(p - 1) \rfloor)$. Since $M \le p d - 2$, $(M - (p - 1)d)/(p - 1) \le (d - 2)/(p - 1)$, giving $L_{\mathrm{tight}} \le \lfloor (d - 2)/(p - 1) \rfloor$.
+
+  Suppose a monomial $u^b$ ($|b| = k_2$) maps under $\Psi_D^{(p)}$ to a monomial $u^a$ ($|a| = k_1$). Since $u^{p a + (p-1)\mathbf{1} - b}$ must appear in $D(u)$ of total degree at most $M$, we have
+  \[
+    p k_1 + (p - 1) d - k_2 \le M
+    \qquad\Longleftrightarrow\qquad
+    k_1 \le \left\lfloor \frac{M - (p - 1)d + k_2}{p} \right\rfloor.
+  \]
+  We verify two regimes for $k_2$:
+  \begin{itemize}
+    \item If $k_2 \le L_{\mathrm{tight}}$, then since $L_{\mathrm{tight}} = \lfloor (M - (p-1)d)/(p-1) \rfloor \ge (M - (p-1)d - (p-2))/(p-1)$, we have $(p - 1) L_{\mathrm{tight}} \ge M - (p - 1) d - (p - 2)$, i.e., $M - (p - 1) d + L_{\mathrm{tight}} \le p L_{\mathrm{tight}} + p - 2 < p(L_{\mathrm{tight}} + 1)$. Hence $k_1 \le \lfloor (M - (p - 1)d + L_{\mathrm{tight}})/p \rfloor \le L_{\mathrm{tight}}$, proving that $\F_q[u]_{\le L_{\mathrm{tight}}}$ is $\Psi_D^{(p)}$-invariant.
+    \item If $k_2 \ge L_{\mathrm{tight}} + 1$, then $k_2 > (M - (p - 1)d)/(p - 1)$, so $(p - 1) k_2 \ge M - (p - 1)d + 1$, i.e., $M - (p - 1) d + k_2 \le p k_2 - 1$. Consequently $k_1 \le k_2 - 1$: every homogeneous degree $k_2 \ge L_{\mathrm{tight}} + 1$ maps strictly downward to degree at most $k_2 - 1$.
+  \end{itemize}
+  Combined with Lemma~\ref{lem:imderiv-nosf} and Theorem~\ref{thm:rect-rank}(2)---which guarantees that $\Psi_D^{(p)}|_{U_{k_2} \to U_{k_1}} = \mathbf{0}$ for every $k_1 \ge k_2 \ge 0$---this proves that $\Psi_D^{(p)}$ is strictly block upper-triangular with respect to the grading $U_0 \oplus U_1 \oplus \dots \oplus U_{L_{\mathrm{tight}}}$ (and strictly degree-decreasing on $U_{\ge L_{\mathrm{tight}} + 1}$).
+
+  \medskip
+  \noindent\textup{(2)} Because $\Psi_D^{(p)}$ maps $U_{k_2}$ into $\bigoplus_{k_1 < k_2} U_{k_1}$ for all $k_2 \ge 0$, iterating $\Psi_D^{(p)}$ $L_{\mathrm{tight}} + 1$ times on $\F_q[u]_{\le L_{\mathrm{tight}}}$ strictly lowers degree at every step from at most $L_{\mathrm{tight}}$ down below $0$, forcing $(\Psi_D^{(p)})^{L_{\mathrm{tight}} + 1} = \mathbf{0}$. When viewed over $\F_p$ (regarding $\F_q[u]_{\le L_{\mathrm{tight}}}$ as a finite-dimensional $\F_p$-vector space, on which $\Psi_D^{(p)}$ is $\F_p$-linear), $\Psi_D^{(p)}$ is nilpotent and strictly block upper-triangular, so $\det_{\F_p}(1 - T\,\Psi_D^{(p)}) = 1$ (and for $q = p$, $\det_{\F_p}(1 - T\,\Psi_D^{(p)}) = 1$ in $\F_p[T]$). Moreover, because $\Lambda_p^{(u)} \circ M_D$ is $p^{-1}$-semilinear over $\F_q$ with $\Lambda_p^{(u)}(c\, h) = c^{1/p} \Lambda_p^{(u)}(h)$, iterating $r$ times gives the $\F_q$-linear $q$-Cartier operator
+  \[
+    (\Psi_D^{(p)})^r = \Lambda_{p^r}^{(u)} \circ M_{D^{1 + p + \dots + p^{r-1}}} = \Lambda_q^{(u)} \circ M_{D^{(q-1)/(p-1)}} =: \Psi_D^{(q)}.
+  \]
+  Hence $(\Psi_D^{(q)})^m = (\Psi_D^{(p)})^{rm} = \mathbf{0}$ whenever $r m \ge L_{\mathrm{tight}} + 1$, giving nilpotency index at most $\lceil (L_{\mathrm{tight}} + 1)/r \rceil$, and $\Psi_D^{(q)} = \mathbf{0}$ identically whenever $r > L_{\mathrm{tight}}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:boundary-factor}]
+  \textup{(1)} Repeat the proof of Theorem~\ref{thm:rect-rank}(2) with $M = p d$ in place of $M \le p d - 2$. For $k_1 > k_2 \ge 0$ (so $k_1 \ge 1$) and every integer $0 \le a \le k_1 - 1$, the kernel polynomial $v_a(Y) = Y^{pa} R_S(Y)$ satisfies
+  \[
+    \deg v_a
+    = p a + (p d - N)
+    \le p(k_1 - 1) + p d - \bigl(p k_1 + (p - 1)d - k_2\bigr)
+    = d + k_2 - p
+    \le d - 2 + k_2,
+  \]
+  since $p \ge 2$. Hence $\{v_0, v_1, \dots, v_{k_1 - 1}\} \subset V_{d - 1 + k_2}$ spans a $k_1$-dimensional subspace of $\ker C_{d+k_1,\, d+k_2}^{(p)}(Q_S)$, yielding
+  \[
+    \rk\bigl(C_{d+k_1,\, d+k_2}^{(p)}(Q_S)\bigr)
+    \le (d - 1 + k_2) - k_1
+    = d - 1 - (k_1 - k_2)
+    \le d - 2
+    < d - 1.
+  \]
+
+  \medskip
+  \noindent\textup{(2)} By Theorem~\ref{thm:rect-rank}(1) and Part~(1), $\Psi_{\Res_Y(G, Q_S)}^{(p)}|_{U_{k_2} \to U_{k_1}} = \mathbf{0}$ for every $k_1 > k_2 \ge 0$, so summing over subsets $|S| = p d - N$ gives $\Psi_D^{(p)}|_{U_{k_2} \to U_{k_1}} = \mathbf{0}$ for all $k_1 > k_2$. Using $M = p d$, the tight invariance threshold $L_{\mathrm{tight}} = \lfloor (M - (p - 1)d)/(p - 1) \rfloor = \lfloor d / (p - 1) \rfloor$ holds by the identical degree check from Theorem~\ref{thm:nilpotency}(1), making $\Psi_D^{(p)}$ block upper-triangular on $\bigoplus_{k=0}^{L_{\mathrm{tight}}} U_k$. The determinant of a block upper-triangular matrix equals the product of the determinants of its diagonal blocks, yielding $\det(1 - T\,\Psi_D^{(p)}) = \prod_{k=0}^{L_{\mathrm{tight}}} \det(1 - T\,\Psi_D^{(p)}|_{U_k \to U_k})$. (Notice that at $k_1 = k_2 = k$, $\deg(Y^{pk} R_S) = d + k$, so only $\{v_0, \dots, v_{k-1}\}$ of dimension $k$ survives in $V_{d-1+k}$, lowering the upper bound on $\rk C_{d+k, d+k}^{(p)}(Q_S)$ only to $d - 1$, which explains why diagonal blocks can indeed be non-zero at $M = p d$ while strictly sub-diagonal blocks vanish.)
+\end{proof}
+
+\section{Equivariant Katz--Dwork Cohomology and Zero Unit-Root Slopes}
+\label{sec:katz-dwork}
+
+We now connect Theorem~\ref{thm:nilpotency} to zeta and Kummer $L$-functions via Katz's mod-$p$ zeta congruence~\cite[Expos\'e~XXII]{Katz1973}, proving Theorems~\ref{thm:q31-resolved} and~\ref{thm:teichmuller} simultaneously in a unified framework. First we settle Question~3.1 at $p = 3$ in full generality.
+
+\begin{proof}[Proof of Theorem~\ref{thm:q31-resolved}]
+  \textup{(1)} Let $q = 3^r$ ($r \ge 1$) and $f_0 \in \F_q[T]$ be any monic polynomial of degree $n \ge 2$. If $f_0' = 0$ (possible only when $3 \mid n$), then $D(u) \equiv 0$, so $U_{f_0} = \emptyset$, $X_{f_0} \cong \A^d_{\F_q}$ has $\#X_{f_0}(\F_{q^m}) = q^{m d}$, $Z(X_{f_0}/\F_q; T) = (1 - q^d T)^{-1} \equiv 1 \pmod{3}$, and $L(U_{f_0}/\F_q, \mathcal{L}_{\chi_2(D)}; T) = 1$.
+
+  Assume now $f_0' \neq 0$, so $D(u) = \varepsilon_0 \Res_Y(B + G, Q)$ with $Q \in \im(d/dY)$ of degree $M \le 3 d - 2$ by Lemma~\ref{lem:imderiv-nosf}. On $\F_q[z, u]$, consider the Katz--Dwork operator
+  \[
+    \widetilde{\Psi}^{(3)} := \Lambda_3^{(z, u)} \circ M_{(z^2 - D(u))^2},
+    \qquad
+    \widetilde{\Psi}^{(q)} := \bigl(\widetilde{\Psi}^{(3)}\bigr)^r = \Lambda_q^{(z, u)} \circ M_{(z^2 - D(u))^{q - 1}}.
+  \]
+  Expanding $(z^2 - D)^2 = z^4 + z^2 D + D^2$ in characteristic~$3$, for every $j \ge 0$ and $h(u) \in \F_q[u]$:
+  \begin{itemize}
+    \item on $z^0 \cdot \F_q[u]$, $\Lambda_3^{(z)}(z^2 D) = D$ (while $z^4$ and $z^0 D^2$ have $z$-exponents $\not\equiv 2 \pmod{3}$), so $\widetilde{\Psi}^{(3)}$ preserves $z^0 \cdot \F_q[u]$ and acts on it precisely as $\Psi_D^{(3)}$;
+    \item on $z^1 \cdot \F_q[u]$, $\Lambda_3^{(z)}(z^5) = z$ while $z^3 D$ and $z D^2$ vanish under $\Lambda_3^{(z)}$, so $\widetilde{\Psi}^{(3)}$ preserves $z^1 \cdot \F_q[u]$ and acts via $\Lambda_3^{(u)}$, which strictly decreases every positive $u$-degree and maps $1 \mapsto 0$, hence is nilpotent;
+    \item on $z^j \cdot \F_q[u]$ with $j \ge 2$, every term $z^{j+4}, z^{j+2}, z^j$ maps under $\Lambda_3^{(z)}$ to $z$-degree at most $\lfloor (j + 4 - 2)/3 \rfloor = \lfloor (j + 2)/3 \rfloor \le j - 1$, strictly lowering $z$-degree.
+  \end{itemize}
+  Thus $\widetilde{\Psi}^{(3)}$ is block upper-triangular in $z$-degree on $\F_q[z, u]$ (viewed over $\F_3$), with only $\Psi_D^{(3)}$ and nilpotent blocks on the diagonal. Iterating $r$ times keeps $\widetilde{\Psi}^{(q)} = (\widetilde{\Psi}^{(3)})^r$ block upper-triangular with only $(\Psi_D^{(3)})^r = \Psi_D^{(q)}$ and nilpotent blocks on the diagonal. By Theorem~\ref{thm:nilpotency}(2), $\Psi_D^{(q)}$ is itself strictly block upper-triangular and nilpotent of index at most $\lceil (L_{\mathrm{tight}} + 1)/r \rceil$, whence $\det(1 - T\,\widetilde{\Psi}^{(q)}) = 1$ in $\F_q[T]$.
+
+  By Katz's mod-$p$ zeta congruence~\cite[Expos\'e~XXII]{Katz1973} (refining Ax--Katz~\cite{Ax1964,Katz1971}) applied to the affine hypersurface $X_{f_0} : z^2 - D(u) = 0$ in $\A^{d+1}_{\F_q}$---which holds unconditionally for \emph{any} affine polynomial $F(z, u) \in \F_q[z, u]$, with zero smoothness or normal-crossings hypotheses---we obtain
+  \[
+    Z(X_{f_0}/\F_q; T) \equiv \det\bigl(1 - T\,\widetilde{\Psi}^{(q)}\bigr)^{(-1)^{d+1}} \equiv 1 \pmod{3}
+  \]
+  in $1 + T\Z[[T]]$ (and notice the $p$-adic congruence for $Z$ itself eliminates any mod-$3$ cancellation ambiguity between $r$-power sums at $r \ge 3$). On the other hand, for every $m \ge 1$, the fiber count above $u \in \F_{q^m}^d$ of $z^2 = D(u)$ equals $1 + \chi_{2, q^m}(D(u))$, where $\chi_{2, q^m}(x) = x^{(q^m - 1)/2} = \chi_2(N_{\F_{q^m}/\F_q}(x))$ on $\F_{q^m}$. Therefore
+  \[
+    \#X_{f_0}(\F_{q^m}) = q^{m d} + \sum_{u \in U_{f_0}(\F_{q^m})} \chi_{2, q^m}\bigl(D(u)\bigr),
+  \]
+  so taking exponentials of generating series gives the exact identity
+  \[
+    Z(X_{f_0}/\F_q; T) = (1 - q^d T)^{-1}\, L\bigl(U_{f_0}/\F_q,\, \mathcal{L}_{\chi_2(D)}; T\bigr).
+  \]
+  Since $(1 - q^d T)^{-1} \equiv 1 \pmod{3}$ for $q = 3^r$, it follows immediately that
+  \[
+    L\bigl(U_{f_0}/\F_q,\, \mathcal{L}_{\chi_2(D)}; T\bigr) \equiv 1 \pmod{3}.
+  \]
+
+  \medskip
+  \noindent\textup{(2)} When $\mathcal{C}_{f_0}$ is generic (or whenever $H_c^i(U_{f_0, \overline{\F}_3}, \mathcal{L}_{\chi_2}) = 0$ for all $i \neq d$), the Grothendieck--Lefschetz trace formula combined with Orlik--Solomon / cleanliness cohomology~\cite{OrlikSolomon1980,Deligne1980,Vahedi2026Paper1} yields $L(U_{f_0}/\F_q, \mathcal{L}_{\chi_2(D)}; T) = P_{f_0/\F_q}(T)^{(-1)^{d+1}}$ where $P_{f_0/\F_q}(T) = \prod_{j=1}^B (1 - \alpha_j T) \in \Z[T]$ is a polynomial with $\alpha_j$ algebraic integers. Part~(1) forces $P_{f_0/\F_q}(T) \equiv 1 \pmod{3}$ identically in $\Z[T]$, so no root $\alpha_j^{-1}$ of $P_{f_0/\F_q}$ can be a $3$-adic unit; i.e., $v_3(\alpha_j) > 0$ for every $j$.
+\end{proof}
+
+We now generalize the Katz--Dwork mechanism to every odd prime $p \ge 3$ and prove Theorem~\ref{thm:teichmuller}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:teichmuller}]
+  \textup{(1)--(2)} Let $p \ge 3$ be an odd prime, $q = p^r$ ($r \ge 1$), and $f_0 \in \F_q[T]$ be monic of degree $n \ge 2$ with $d = \lceil n/p \rceil$. Again, if $f_0' = 0$ then $D \equiv 0$, $U_{f_0} = \emptyset$, and $L = 1$ trivially, so assume $f_0' \neq 0$, whence $D(u) = \varepsilon_0 \Res_Y(B + G, Q)$ with $Q \in \im(d/dY)$ of degree $M \le p d - 2$ by Lemma~\ref{lem:imderiv-nosf}.
+
+  Consider the cyclic degree-$(p - 1)$ Kummer hypersurface
+  \[
+    X_{p-1} : F(z, u) := z^{p-1} - D(u) = 0 \quad\subset\quad \A^{d+1}_{\F_q}.
+  \]
+  Because $p \nmid (p - 1)$, the finite cyclic group $\mu_{p-1}(\F_p) = \F_p^\times$ acts linearly on $X_{p-1}$ via $\zeta \cdot (z, u) := (\zeta z, u)$, and $\Z_p$ contains all $(p - 1)$-st roots of unity via the Teichm\"uller lift $\omega : \F_p^\times \xrightarrow{\sim} \mu_{p-1}(\Z_p^\times)$ satisfying $\omega(\zeta) \equiv \zeta \pmod{p}$ (with $\mathcal{O}_{\pfrak} = \Z_p$ at the prime ideal $\pfrak \subset \Z[\zeta_{p-1}]$ induced by $\omega$). Let $\pi : X_{p-1} \to \A^d_{\F_q}$ be the projection $(z, u) \mapsto u$, on which $\mu_{p-1}$ acts fiberwise.
+
+  Over $\overline{\F}_p$, for every $u \in U_{f_0}(\F_{q^m})$ choose $z_0 \in \overline{\F}_p^\times$ with $z_0^{p-1} = D(u)$. Then
+  \[
+    z_0^{q^m} = \bigl(z_0^{p-1}\bigr)^{(q^m - 1)/(p - 1)} z_0 = D(u)^{(q^m - 1)/(p - 1)} z_0 = N_{\F_{q^m}/\F_p}\bigl(D(u)\bigr)\, z_0.
+  \]
+  Thus every point $z$ in the fiber $\pi^{-1}(u)(\overline{\F}_p)$ satisfies $(z^{q^m}, u^{q^m}) = (\zeta z, u)$ for the unique element $\zeta = N_{\F_{q^m}/\F_p}(D(u)) \in \F_p^\times$, whereas above $D(u) = 0$ the single point $z = 0$ is fixed for all $\zeta \in \F_p^\times$. For every integer $k \not\equiv 0 \pmod{p - 1}$, since $\sum_{\zeta \in \F_p^\times} \omega(\zeta)^k = 0$, the zero fiber $D(u) = 0$ cancels out and we obtain the exact identity
+  \begin{equation}
+    \label{eq:equivariant-exact}
+    \begin{aligned}
+      \frac{1}{p - 1} \sum_{\zeta \in \F_p^\times} \omega(\zeta)^k\,
+      \#\bigl\{(z, u) \in X_{p-1}(\overline{\F}_p) : (z^{q^m}, u^{q^m}) = (\zeta z, u)\bigr\} \\
+      = \sum_{u \in U_{f_0}(\F_{q^m})} \omega\!\left(N_{\F_{q^m}/\F_p}\bigl(D(u)\bigr)\right)^k
+      = S_m(f_0; \omega^k).
+    \end{aligned}
+  \end{equation}
+
+  Now consider the Katz--Dwork operator $\widetilde{\Psi}^{(p)} := \Lambda_p^{(z, u)} \circ M_{(z^{p-1} - D(u))^{p-1}}$ on $\F_q[z, u]$. Expanding via $\binom{p-1}{j} \equiv (-1)^j \pmod{p}$ gives
+  \begin{equation}
+    \label{eq:binom-kd}
+    \bigl(z^{p-1} - D(u)\bigr)^{p-1}
+    = \sum_{j=0}^{p-1} \binom{p-1}{j} (-1)^j\, z^{(p-1)(p - 1 - j)} D(u)^j
+    \equiv \sum_{j=0}^{p-1} z^{(p-1)(p - 1 - j)} D(u)^j \pmod{p}.
+  \end{equation}
+  Applying $\Lambda_p^{(z)}$ to $z^a$ multiplied by the $j$-th term maps $z^a \mapsto z^b$ only when $(p - 1)(p - 1 - j) + a = p b + (p - 1)$, which immediately forces $a \equiv b \pmod{p - 1}$: thus $\widetilde{\Psi}^{(p)}$ preserves each residue-class eigenspace $\bigoplus_{m \ge 0} z^{a_0 + m(p-1)} \cdot \F_q[u]$ ($0 \le a_0 \le p - 2$). Setting $a_0 = p - 3$ (the residue class of $z^{p-3}$):
+  \begin{itemize}
+    \item For every $m \ge 1$ and $a = (p - 3) + m(p - 1) \ge p - 1$, every term $0 \le j \le p - 1$ satisfies
+    \[
+      b = \frac{(p - 1)(p - 1 - j) + a - (p - 1)}{p}
+      \le \frac{(p - 1)(p - 2) + a}{p}
+      < a
+    \]
+    since $(p - 1) a > (p - 1)(p - 2)$; thus every higher $z$-degree block drops strictly toward $z^{p-3}$.
+    \item On $z^{p-3} \cdot \F_q[u]$ ($m = 0$), reducing $(p - 1)(p - 2 - j) + (p - 3) = p(p - 2 - j) + (j - 1)$ shows that $p b = (p - 1)(p - 2 - j) + (p - 3)$ is divisible by $p$ for $0 \le j \le p - 1$ \emph{if and only if} $j = 1$, which maps $z^{p-3} \mapsto z^{p-3}$ and acts on $\F_q[u]$ via $\Lambda_p^{(u)} \circ M_D = \Psi_D^{(p)}$.
+  \end{itemize}
+  Hence on the entire $a \equiv p - 3 \pmod{p - 1}$ eigenspace, $\widetilde{\Psi}^{(p)}$ is block upper-triangular in $z$-degree with unique non-nilpotent diagonal block $\Psi_D^{(p)}$, and its $r$-th iterate $\widetilde{\Psi}^{(q)} = (\widetilde{\Psi}^{(p)})^r$ has unique non-nilpotent diagonal block $\Psi_D^{(q)}$. By equivariant Katz mod-$p$ congruence~\cite[Expos\'e~XXII, Sections~1--3]{Katz1973} using the $\Z_p$-integral $\mu_{p-1}$-projector $e_1 = \frac{1}{p-1}\sum_{\zeta \in \F_p^\times} \omega(\zeta)[\zeta]$---where $z^{p-3} dz/z$ pairs with $\omega^{+1} \equiv \mathrm{id} \pmod{\pfrak}$ on $z^{p-3}$ (check: for constant $D \equiv c \in \F_p^\times$, $\Lambda_p^{(z)}(z^{p-3}(z^{p-1}-c)^{p-1}) = c\,z^{p-3} \equiv \omega(c) z^{p-3} \pmod{\pfrak}$)---we obtain
+  \begin{align*}
+    L\bigl(U_{f_0}/\F_q,\, \mathcal{L}_{\omega \circ N_{\F_q/\F_p}(D)}; T\bigr)^{(-1)^{d+1}}
+    &\equiv \det\bigl(1 - T\,\widetilde{\Psi}^{(q)}\big|_{a \equiv p - 3 \pmod{p-1}}\bigr) \\
+    &= \det\bigl(1 - T\,\Psi_D^{(q)}\bigr)
+    \pmod{\pfrak}.
+  \end{align*}
+  Here the $r$-th iterate $\widetilde{\Psi}^{(q)} = (\widetilde{\Psi}^{(p)})^r$ acts on the $z^{p-3}$ eigenspace as $(\Psi_D^{(p)})^r = \Psi_D^{(q)}$ modulo nilpotent $z$-blocks, because $p - 3 < p - 1$ is the minimal nonnegative representative in its mod-$(p-1)$ residue class and every $z^{p - 3 + m(p-1)}$ with $m \ge 1$ drops strictly in $z$-degree. By Theorem~\ref{thm:nilpotency}, $\det(1 - T\,\Psi_D^{(q)}) = 1$ in $\F_q[T]$, which proves
+  \[
+    L\bigl(U_{f_0}/\F_q,\, \mathcal{L}_{\omega \circ N_{\F_q/\F_p}(D)}; T\bigr) \equiv 1 \pmod{\pfrak}
+  \]
+  in $\mathcal{O}_{\pfrak}[[T]]$, and taking logarithmic derivatives yields $S_m(f_0; \omega) \equiv 0 \pmod{\pfrak}$ for all $m \ge 1$. On generic cosets (where the Orlik--Solomon hyperplane cohomology of $U_{f_0}$ concentrates cleanly in middle degree $H_c^d(U_{f_0, \overline{\F}_p}, \mathcal{L}_{\omega \circ N(D)})$ by Artin vanishing and Poincar\'e duality, exactly as in~\cite{Vahedi2026Paper1}), this forces the Frobenius characteristic polynomial to satisfy $P_{f_0}(T) \equiv 1 \pmod{\pfrak}$ and hence $v_{\pfrak}(\alpha_j) > 0$ for every eigenvalue.
+
+  \medskip
+  \noindent\textup{(3)} For $p \ge 5$, the quadratic character $\chi_2 = \omega^{(p-1)/2}$ corresponds to exponent $k = (p - 1)/2 > 1$ (e.g., $k = 2$ at $p = 5$, corresponding to $D^2$ rather than $D^1$ on the $z$-diagonal), and conjugate primes $\pfrak' \neq \pfrak$ correspond via Galois automorphisms to $\omega^k$ with $k \not\equiv 1 \pmod{p - 1}$ (e.g., $\omega^3$ at $\pfrak' = (2 + i)$ for $p = 5$). Because $D^k$ has degree $k M$ ($k \ge 2$), $k M > p d - 2$ whenever $M$ is close to $p d - 2$, so Theorem~\ref{thm:rect-rank} does not apply to $\Psi_{D^k}^{(p)}$ and neither $S_m(f_0; \chi_2)$ nor $S_m(f_0; \omega) \bmod \pfrak'$ need vanish; explicit counterexamples appear in Table~\ref{tab:teichmuller}.
+\end{proof}
+
+\section{Computational Verification and Sharpness Witnesses}
+\label{sec:comp}
+
+All theorems and algebraic identities above are verified end-to-end by the pure Python~3 suite \texttt{verify\_paper4.py} (\texttt{bash reproduce.sh}, runtime $45.6\text{ s}$ with zero external dependencies), storing exact outputs in \texttt{tables/paper4\_verification.json}.
+
+\subsection{Rectangular Cartier rank bounds and Anderson--Cartier conjugacy}
+
+Table~\ref{tab:rect-ranks} summarizes our verification of Theorem~\ref{thm:rect-rank} across primes $p \in \{2, 3, 5, 7\}$ for monic $Q = Q_S R_S \in \im(d/dY)$ of degree $M \le p d - 2$ (12 random factorizations per $(k_1, k_2)$ block) alongside negative controls $Q \notin \im(d/dY)$. In every test with $Q \in \im(d/dY)$ and $k_1 \ge k_2$, we observed $0$ violations of $\rk(C_{d+k_1, d+k_2}^{(p)}(Q_S)) \le d - 2 - (k_1 - k_2)$ and $0$ kernel basis failures for $\{Y^{pa} R_S(Y) : 0 \le a \le k_1\}$, whereas without $Q \in \im(d/dY)$ ranks jump immediately to $\ge d - 1$ on diagonal and sub-diagonal blocks. At $(p, d) = (3, 4)$ and $(3, 5)$, direct symbolic evaluation of $\Psi_{\Res_Y(G, Q_S)}^{(3)}|_{U_{k_2} \to U_{k_1}}$ matched $\bigwedge^{d-1} C_{d+k_1, d+k_2}^{(3)}(Q_S)$ entry-for-entry up to the exact $\pm 1$ signs of~\eqref{eq:rect-entry-id} on general $Q_S$ (with non-zero ranks $1, 4, 1, 1, 1$) and vanished identically on $Q \in \im(d/dY)$ for $k_1 \ge k_2$.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Observed maximum rectangular Cartier matrix ranks $\max \rk C_{d+k_1, d+k_2}^{(p)}(Q_S)$ across $(k_1, k_2)$ blocks ($12$ trials each when $Q \in \im(d/dY)$; $10$ control trials when $Q \notin \im(d/dY)$) and Theorem~\ref{thm:boundary-factor} boundary checks at $M = p d$.}
+  \label{tab:rect-ranks}
+  \small
+  \begin{tabular}{@{}cccccc@{}}
+    \toprule
+    $(p, d, M)$ & Class & $(0, 0)$ & $(1, 0)$ & $(1, 1)$ & $(2, 1)$ / $(2, 2)$ \\
+    \midrule
+    $(2, 6, 10)$ & $Q \in \im(d/dY)$ & $4 \le 4$ & $3 \le 3$ & $4 \le 4$ & $(2,1): 3 \le 3$, $(2,2): 4 \le 4$ \\
+    $(3, 5, 13)$ & $Q \in \im(d/dY)$ & $3 \le 3$ & $2 \le 2$ & $3 \le 3$ & --- \\
+    $(3, 6, 16)$ & $Q \in \im(d/dY)$ & $4 \le 4$ & $3 \le 3$ & $4 \le 4$ & $(2,2): 4 \le 4$ \\
+    $(3, 7, 19)$ & $Q \in \im(d/dY)$ & $5 \le 5$ & $4 \le 4$ & $5 \le 5$ & $(2,1): 4 \le 4$, $(2,2): 5 \le 5$ \\
+    $(3, 7, 19)$ & Control $\notin \im(d/dY)$ & $6$ & $6$ & $7$ & $(2,1): 7$, $(2,2): 8$ \\
+    $(5, 6, 28)$ & $Q \in \im(d/dY)$ & $4 \le 4$ & --- & $4 \le 4$ & --- \\
+    $(5, 6, 28)$ & Control $\notin \im(d/dY)$ & $5$ & --- & $6$ & --- \\
+    $(7, 5, 33)$ & $Q \in \im(d/dY)$ & $3 \le 3$ & --- & --- & --- \\
+    \midrule
+    $(3, 4, 12)$ & Boundary $M = 3d$ & $3 \le 3$ & $2 \le 2$ & $3 \le 3$ & $(2,2): 3 \le 3$ \\
+    $(3, 5, 15)$ & Boundary $M = 3d$ & $4 \le 4$ & $3 \le 3$ & $4 \le 4$ & $(2,1): 3 \le 3$, $(2,2): 4 \le 4$ \\
+    $(5, 6, 30)$ & Boundary $M = 5d$ & $5 \le 5$ & $4 \le 4$ & $5 \le 5$ & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Full $\Psi_D^{(3)}$ matrices for $n \in \{14, 17, 20\}$, $\F_9[T]$ semilinearity, and $M = 3d$ factorizations}
+
+Table~\ref{tab:full-psi} reports exact pruned Berkowitz determinants $\det(1 - T\,\Psi_D^{(3)})$ and nilpotency data on $\F_3[u]_{\le L_{\mathrm{tight}}}$ for twelve $\F_3[T]$-cosets spanning generic squarefree derivatives ($n = 14, 17, 20$), non-squarefree derivatives ($T^2 H(T)$ at $n = 14, 17$), and Class-1 square derivatives ($h(T)^2$ at $n = 17$), plus the non-$\im(d/dT)$ control at $n = 14$. On all twelve cosets, zero diagonal or sub-diagonal entries occurred and $\det(1 - T\,\Psi_D^{(3)}) = 1$ identically. Notice also an intriguing empirical phenomenon at $n = 17$ and $n = 20$: although the super-diagonal blocks $(0, 1)$, $(0, 2)$, and $(1, 2)$ are all non-zero (for instance $6$, $23$, and $115$ non-zero entries at $n = 20$), their product $(0, 1)\cdot(1, 2)$ vanished modulo~$3$ on every tested sample, giving observed nilpotency index~$2$ strictly below the theorem bound $L_{\mathrm{tight}} + 1 = 3$.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Full pruned $\Psi_D^{(3)}$ matrices on $\F_3[u]_{\le L_{\mathrm{tight}}}$ ($2$ cosets per category) and control outside $\im(d/dT)$.}
+  \label{tab:full-psi}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    Deg. & Coset class & $d, M$ & $L_{\mathrm{t}}$ & $\dim$ & Non-zero superdiag.\ blocks (2 samples) & Sub/d. & $\det(1{-}T\Psi_D^{(3)})$ \\
+    \midrule
+    $n{=}14$ & Generic SF & $5,13$ & $1$ & $6$ & $(0,1){:} 4;\; 2$ & $0$ & $1$ (idx $2$) \\
+    $n{=}14$ & Non-SF ($T^2 H$) & $5,13$ & $1$ & $6$ & identically $0$ & $0$ & $1$ (idx $1$) \\
+    $n{=}17$ & Generic SF & $6,16$ & $2$ & $28$ & $(0,1),(0,2),(1,2){:} 4,20,55;\; 5,16,59$ & $0$ & $1$ (idx $2$) \\
+    $n{=}17$ & Non-SF ($T^2 H$) & $6,16$ & $2$ & $28$ & identically $0$ & $0$ & $1$ (idx $1$) \\
+    $n{=}17$ & Class-1 ($h^2$) & $6,16$ & $2$ & $28$ & identically $0$ & $0$ & $1$ (idx $1$) \\
+    $n{=}20$ & Generic SF & $7,19$ & $2$ & $36$ & $(0,1),(0,2),(1,2){:} 6,23,115;\; 4,20,106$ & $0$ & $1$ (idx $2$) \\
+    \midrule
+    $n{=}14$ & Control ($\notin \im$) & $5,13$ & $1$ & $6$ & $(0,0){:}1,(0,1){:}4,(1,0){:}3,(1,1){:}8$ & $12$ & $1{+}T^6$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Two additional structural checks were verified in the same suite:
+\begin{enumerate}
+  \item \emph{Over $\F_9[T]$ at $n = 14$ ($d = 5, M = 13, L_{\mathrm{tight}} = 1$):} Under an arbitrary $\F_9^5$ translation $u \mapsto u + s$ ($s_0 = 1 + w, s_1 = 2 + w, w^2 = 2$), the $6 \times 6$ matrix $A_{\F_9}$ on $U_0 \oplus U_1$ remained identically equal to the unshifted $\F_3$-matrix (confirming Corollary~\ref{cor:trans-invariance}). Rescaling $T \mapsto (1 + w) T$ produced genuine $\F_9 \setminus \F_3$ entries inside block $(0, 1)$, zero diagonal and sub-diagonal entries, and exact vanishing of the semilinear square $A_{\F_9}^{\sigma} A_{\F_9} = \mathbf{0}$ (confirming $\Psi_D^{(9)} = \mathbf{0}$ for $r = 2 > L_{\mathrm{tight}} = 1$).
+  \item \emph{At the boundary $M = 3d = 12$ ($p = 3, d = 4, L_{\mathrm{tight}} = 2, \dim = 15$):} Three random degree-$12$ coset resultants $\Res_Y(B + G, Q)$ with $Q \in \im(d/dY)$ all yielded $0$ strictly sub-diagonal entries and exact characteristic determinant factorizations $\det(1 - T\,\Psi_D^{(3)}) = \prod_{k=0}^2 \det(1 - T\,\Psi_D^{(3)}|_{U_k \to U_k})$:
+  \begin{itemize}
+    \item Sample~1 ($25$ diagonal entries): $(1 + T)(1 + 2T + 2T^3)(1 + T) = 1 + T + 2T^2 + T^3 + T^4 + 2T^5$;
+    \item Sample~2 ($21$ diagonal entries): $(1 + 2T)(1)(1 + T) = 1 + 2T^2$;
+    \item Sample~3 ($21$ diagonal entries): $(1 + T)(1 + T + T^2)(1 + T) = 1 + T^2 + T^4$.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Teichm\"uller versus quadratic character sums over $\F_{5^r}$ and $\F_7$}
+
+Table~\ref{tab:teichmuller} displays exact character sums verifying Theorem~\ref{thm:teichmuller} over $\F_{5^r}$ ($r = 1, 2, 3$) at $n = 6$ ($d = 2, M = 5$) using the Gaussian integer embedding $\omega(2) = i$, $\pfrak = (2 - i)$ ($i \equiv 2 \pmod{\pfrak}$), $\pfrak' = (2 + i)$ ($i \equiv 3 \pmod{\pfrak'}$), and over $\F_7$ at $n = 8$ ($d = 2, M = 7$) using Eisenstein integers $\omega(3) = 1 + \zeta_3$, $\pfrak_7 = (2 - \zeta_3)$ ($\zeta_3 \equiv 2 \pmod{\pfrak_7}$), $\pfrak_7' = (4 - \zeta_3)$ ($\zeta_3 \equiv 4 \pmod{\pfrak_7'}$). Every single coset obeys $S_r(f_0; \omega) \equiv 0 \pmod{\pfrak}$ identically while breaking congruence both modulo~$\pfrak'$ and for the quadratic character $\chi_2$.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exact Teichm\"uller Kummer vanishing $S_m(f_0; \omega) \equiv 0 \pmod{\pfrak}$ versus non-vanishing modulo~$\pfrak'$ and for $\chi_2$ at $p = 5$ ($n = 6$) and $p = 7$ ($n = 8$).}
+  \label{tab:teichmuller}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    Field & Base $f_0(T)$ & $m$ & $S_m(\omega)$ & $\bmod\,\pfrak$ & $\bmod\,\pfrak'$ & $S_m(\chi_2)$ & $\bmod\,p$ \\
+    \midrule
+    $\F_{5^m}$ & $T^6 + 4T^4 + T^3 + T^2 + 2T + 1$ & $1$ & $4 - 2i$ & $0$ & $3$ & $-4$ & $1$ \\
+               &                                   & $2$ & $-8 - 6i$ & $0$ & $4$ & $-14$ & $1$ \\
+               &                                   & $3$ & $58 + 56i$ & $0$ & $1$ & $116$ & $1$ \\
+    $\F_{5^m}$ & $T^6 + 3T^4 + T^3 + T^2 + 2T$     & $1$ & $-1 + 3i$ & $0$ & $3$ & $2$ & $2$ \\
+               &                                   & $2$ & $-10 - 20i$ & $0$ & $0$ & $64$ & $4$ \\
+               &                                   & $3$ & $11 - 123i$ & $0$ & $2$ & $188$ & $3$ \\
+    $\F_{5^m}$ & $T^6 + 2T^4 + T^3 + 4T^2 + 3T + 1$ & $1$ & $-4 + 7i$ & $0$ & $2$ & $7$ & $2$ \\
+               &                                   & $2$ & $3 - 4i$ & $0$ & $1$ & $9$ & $4$ \\
+               &                                   & $3$ & $-202 - 139i$ & $0$ & $1$ & $223$ & $3$ \\
+    \midrule
+    $\F_7$ & $T^8 + 6T^6 + 2T^5 + 4T^4 + 2T^3 + 3T^2 + 3T + 1$ & $1$ & $4 - 2\zeta_3$ & $0$ & $3$ & $5$ & $5$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{remark}[Remaining nilpotency-index question]
+  While Theorem~\ref{thm:nilpotency} proves $(\Psi_D^{(3)})^{L_{\mathrm{tight}} + 1} = \mathbf{0}$ for every degree $n \ge 2$ (and every tested $n = 14, 17, 20$ sample gave $\det(1 - T\,\Psi_D^{(3)}) = 1$ with observed nilpotency index at most~$2$), it remains an intriguing combinatorial curiosity whether $L_{\mathrm{tight}} + 1 = 3$ is ever attained at $n = 20$ or larger degrees, or whether extra cancellations among off-diagonal Cartier matrices force sublinear nilpotency index $o(n)$ asymptotically.
+\end{remark}
+
+\section*{Declarations}
+
+\paragraph{Code and Data Availability:} Complete Python~3 verification source code (\texttt{verify\_\allowbreak paper4.py}), the one-command audit script (\texttt{reproduce.sh}), and the certified JSON data (\texttt{tables/\allowbreak paper4\_\allowbreak verification.json}) are archived in \texttt{reproducibility\_\allowbreak bundle.zip} alongside the preprint record and \href{https://github.com/canoir}{\texttt{https://github.com/canoir}}.
+
+\paragraph{Funding:} This work was conducted as self-funded independent research with no external grant support.
+
+\paragraph{Competing Interests:} The author declares no competing financial or non-financial interests.
+
+\paragraph{AI-Assisted Research and Software Disclosure:} AI mathematical and coding assistants were utilized to help check rectangular Cartier algebraic derivations, implement the standalone Python~3 matrix and finite-field verification script, and format the manuscript in AMS-\LaTeX. The author originated and directed the research program, audited every proof and computational table, and takes full scientific responsibility for every claim in this manuscript.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

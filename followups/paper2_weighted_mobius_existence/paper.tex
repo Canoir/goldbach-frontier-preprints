@@ -1,0 +1,187 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Addendum: Algebraic Admissibility and Deterministic Lower Bounds for the Weighted Mobius Sieve g_{3/2} on (2/5, 4/9)},
+  pdfauthor={Amir Hossein Vahedi}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+
+\begin{document}
+
+\title[Weighted M\"obius Sieve $g_{3/2}$ on $(2/5, 4/9)$]{Addendum: Algebraic Admissibility and Deterministic Lower Bounds for the Weighted M\"obius Sieve $g_{3/2}$ on $(2/5, 4/9)$}
+
+\author{Amir Hossein Vahedi}
+\address{Independent Researcher; ORCID: \href{https://orcid.org/0009-0006-4036-7052}{\texttt{0009-0006-4036-7052}}; GitHub: \href{https://github.com/canoir}{\texttt{https://github.com/canoir}}}
+\email{work.vahedi@gmail.com}
+\date{\today}
+
+\subjclass[2020]{Primary 11N36; Secondary 11P32, 11N35}
+\keywords{Ford--Maynard sieve, weighted M\"obius lower bound, polytope geometry, binary Goldbach problem, deterministic interval enclosure}
+
+\begin{abstract}
+In earlier work~\cite{Vahedi2026Paper2}, evaluating the anchored Ford--Maynard existence functional $C^-(\gamma, \theta, 1 - 2\theta)$ via a pure combinatorial lower-bound envelope yielded certified positivity $C^-(\gamma, 0.440, 0.120) \ge 0.00348$ (and $0.01775$ refined) uniformly for $\gamma \ge 1/2$, while noting that a linearly weighted M\"obius sieve depending on $|\mathbf{y}|_1$ rather than only $|\mathbf{y}|$ should extend the admissible threshold substantially. Here we give a complete, closed-form algebraic proof that the one-parameter linearly weighted M\"obius sieve $g_\lambda(\varnothing) = 1$, $g_\lambda(x) = -\mathbf{1}_{x < \theta}$, $g_\lambda(\mathbf{y}) = (-1)^{|\mathbf{y}|}(1 - \lambda |\mathbf{y}|_1)\mathbf{1}_{|\mathbf{y}|_1 < \theta}$ ($|\mathbf{y}| \ge 2$) attains unique sharp admissibility precisely at slope $\lambda = 3/2$ across the entire open interval $\theta \in (2/5, 4/9)$. Combining this exact identity with $100\%$ deterministic interval enclosures (with zero Monte Carlo sampling), we boost the certified lower bound at $\theta = 0.4400$ by $38.5\times$ to $C^-_{\mathrm{det}} \ge 0.134210$ and extend certified positivity uniformly for all $\gamma \ge 1/2$ through $\theta = 0.4435$ ($\nu = 0.1130$, half-width $0.0565$, $C^-_{\mathrm{det}} \ge 0.003224 > 0$).
+\end{abstract}
+
+\maketitle
+
+\section{Context and Main Theorem}
+\label{sec:context}
+
+We retain the notation of~\cite{FordMaynard2024,Vahedi2026Paper2} for the anchored Ford--Maynard minorant functional $C^-(\gamma, \theta, \nu)$ evaluated at the symmetric cutoff $\nu := 1 - 2\theta$. Whenever $\theta \in (2/5, 4/9)$, one has $\nu = 1 - 2\theta \in (1/9, 1/5)$ and therefore the structural inequality
+\begin{equation}
+  \label{eq:key-ineq}
+  4\nu = 4 - 8\theta > \theta,
+  \qquad
+  1 - \theta > \frac{1}{2}.
+\end{equation}
+A real-valued symmetric weight $g$ on unordered sub-tuples of an ordered $k$-tuple $\mathbf{x} = (x_1, \dots, x_k) \in H_{\mathrm{sup}}(\theta) \cap \R^k$ is \emph{algebraically admissible} in dimension $k$ if
+\[
+  (\mathbf{1} \star g)(\mathbf{x}) := \sum_{S \subseteq [k]} g(\mathbf{x}_S) \le 0
+\]
+for every $\mathbf{x} = (x_1, \dots, x_k)$ satisfying $\nu \le x_1 \le \dots \le x_k$, $\sum_{j=1}^k x_j = 1$, and $\sum_{j \in S} x_j \notin [\theta, 1 - \theta]$ for every nonempty $S \subseteq [k]$.
+
+\begin{theorem}[Algebraic admissibility and sharp optimality of $g_{3/2}$ on $(2/5, 4/9)$]
+\label{thm:fm-g32}
+Let $\theta \in (\frac{2}{5}, \frac{4}{9})$ and $\nu := 1 - 2\theta \in (\frac{1}{9}, \frac{1}{5})$. For $\lambda \in \R$, define the symmetric linear-sum M\"obius weight on unordered tuples $\mathbf{y} = (y_1, \dots, y_r)$ by
+\[
+  g_\lambda(\varnothing) := 1,
+  \qquad
+  g_\lambda(x) := -\mathbf{1}_{x < \theta},
+  \qquad
+  g_\lambda(\mathbf{y}) := (-1)^{|\mathbf{y}|}\bigl(1 - \lambda |\mathbf{y}|_1\bigr)\mathbf{1}_{|\mathbf{y}|_1 < \theta}
+  \quad (|\mathbf{y}| \ge 2),
+\]
+where $|\mathbf{y}|_1 := \sum_{j=1}^r y_j$. For any ordered $k$-tuple $\mathbf{x} = (x_1, \dots, x_k) \in H_{\mathrm{sup}}(\theta) \cap \R^k$:
+\begin{enumerate}
+  \item[\textup{(1)}] \emph{(Automatic truncation and emptiness for $k \ge 8$.)} Every $r$-tuple $\mathbf{y}$ with $r \ge 4$ has $|\mathbf{y}|_1 \ge 4\nu > \theta$, so $g_\lambda(\mathbf{y}) = 0$ identically whenever $|\mathbf{y}| \ge 4$. Moreover, for every $k \ge 8$,
+  \[
+    x_1 + x_2 + x_3 + x_4 \in \Bigl[4\nu,\; \frac{4}{k}\Bigr] \subseteq \Bigl(\theta,\; \frac{1}{2}\Bigr] \subset (\theta, 1 - \theta),
+  \]
+  and therefore $H_{\mathrm{sup}}(\theta) \cap \R^k = \varnothing$ identically for all $k \ge 8$.
+
+  \item[\textup{(2)}] \emph{(Unique sharpness $\lambda = \frac{3}{2}$ and exact pointwise non-positivity for $2 \le k \le 7$.)} Any slope $\lambda$ satisfying $(\mathbf{1} \star g_\lambda)(\mathbf{x}) \le 0$ at $\mathbf{x} = (\frac{1}{5}, \frac{1}{5}, \frac{1}{5}, \frac{1}{5}, \frac{1}{5}) \in H_{\mathrm{sup}}(\theta)$ must satisfy $\lambda \ge \frac{3}{2}$. At $\lambda = \frac{3}{2}$, $g_{3/2}$ is algebraically admissible across all $\theta \in (\frac{2}{5}, \frac{4}{9})$:
+  \begin{enumerate}
+    \item[\textup{($k = 2$)}] $x_1 < \theta < 1 - \theta < x_2$, so $m := \#\{j : x_j < \theta\} = 1$ and $(\mathbf{1} \star g_{3/2})(\mathbf{x}) = 1 - 1 = 0$.
+    \item[\textup{($k = 3$)}] Either $x_3 < \theta$ ($m = 3$, with no pair sum $< \theta$ because $x_1 + x_2 = 1 - x_3 > 1 - \theta > \theta$), giving $(\mathbf{1} \star g_{3/2})(\mathbf{x}) = -2$; or $x_3 > 1 - \theta$ ($m = 2$, $S := x_1 + x_2 = 1 - x_3 < \theta$), giving $(\mathbf{1} \star g_{3/2})(\mathbf{x}) = 1 - 2 + (1 - \frac{3}{2}S) = -\frac{3}{2}S < 0$.
+    \item[\textup{($k = 4$)}] Either $x_4 > 1 - \theta$ ($m = 3$, $S := 1 - x_4 < \theta$, so all $3$ pairs and the unique triple have sum $\le S < \theta$), giving
+    \[
+      (\mathbf{1} \star g_{3/2})(\mathbf{x}) = 1 - 3 + (3 - 3S) - \Bigl(1 - \frac{3}{2}S\Bigr) = -\frac{3}{2}S < 0;
+    \]
+    or $m = 4$ (every triple sum satisfies $s(F) \ge 1 - x_4 > 1 - \theta > \theta$, so $0$ triples lie below $\theta$; partitioning the $6$ pairs into $3$ complementary couples $\{E, E^c\}$ of sum $1$ leaves at most one pair $< \theta$ per couple, hence $p \le 3$ pairs $< \theta$), giving
+    \[
+      (\mathbf{1} \star g_{3/2})(\mathbf{x}) = 1 - 4 + \sum_{\substack{E \in \binom{[4]}{2} \\ s(E) < \theta}} \Bigl(1 - \frac{3}{2}s(E)\Bigr) \le -3 + 3(1 - 3\nu) = -9\nu < 0.
+    \]
+    \item[\textup{($k = 5$)}] Since $4\nu > \theta$, one has $x_5 = 1 - (x_1 + \dots + x_4) < 1 - \theta$, forcing $m = 5$ and $s(E) \notin [\theta, 1-\theta]$ for every subset $E \subseteq [5]$. Because $s(E) + s(E^c) = 1$, the complementation bijection $E \leftrightarrow E^c$ between $P := \{E \in \binom{[5]}{2} : s(E) < \theta\}$ and $T := \{F \in \binom{[5]}{3} : s(F) < \theta\}$ gives $|P| + |T| = 10$ and
+    \[
+      \sum_{E \in P} s(E) - \sum_{F \in T} s(F)
+      = \sum_{E \in \binom{[5]}{2}} s(E) - (10 - |P|)
+      = 4 - |T|
+    \]
+    (using $\sum_{E \in \binom{[5]}{2}} s(E) = \binom{4}{1} \sum_{j=1}^5 x_j = 4$). Hence for general $\lambda$,
+    \[
+      (\mathbf{1} \star g_\lambda)(\mathbf{x})
+      = 1 - 5 + |P| - |T| - \lambda\Bigl(\sum_{E \in P} s(E) - \sum_{F \in T} s(F)\Bigr)
+      = (6 - 4\lambda) + (\lambda - 2)|T(\mathbf{x})|.
+    \]
+    At $\mathbf{x} = (\frac{1}{5}, \dots, \frac{1}{5})$, $|T| = 0$ (since $3/5 > 1 - \theta > \theta$), forcing $\lambda \ge \frac{3}{2}$; substituting $\lambda = \frac{3}{2}$ yields the exact pointwise identity
+    \[
+      (\mathbf{1} \star g_{3/2})(\mathbf{x}) = -\frac{1}{2}|T(\mathbf{x})| \le 0.
+    \]
+    \item[\textup{($k = 6$)}] Since $5\nu > 1 - \theta$, $m = 6$. Every $2$-tuple $E$ has complement $E^c$ of size $4$ with $s(E^c) \ge 4\nu > \theta$, so $s(E) < 1 - \theta$ and avoiding $[\theta, 1-\theta]$ forces $s(E) < \theta$ for all $\binom{6}{2} = 15$ pairs (total sum $\binom{5}{1} = 5$). Splitting the $\binom{6}{3} = 20$ triples into $10$ complementary couples $\{F, F^c\}$ of sum $1$ places exactly $|T| = 10$ triples below $\theta$, giving
+    \[
+      (\mathbf{1} \star g_{3/2})(\mathbf{x})
+      = 1 - 6 + \Bigl(15 - \frac{3}{2}\cdot 5\Bigr) - 10 + \frac{3}{2}\sum_{F \in T(\mathbf{x})} s(F)
+      = -\frac{15}{2} + \frac{3}{2}\sum_{F \in T(\mathbf{x})} s(F)
+      < 15\Bigl(\theta - \frac{1}{2}\Bigr) < 0.
+    \]
+    \item[\textup{($k = 7$)}] Since $6\nu > \frac{2}{3} > 1 - \theta$, $m = 7$. Every pair (complement size $5 \ge 5\nu > \theta$) and every triple (complement size $4 \ge 4\nu > \theta$) lies strictly below $1 - \theta$, hence strictly below $\theta$. Thus all $\binom{7}{2} = 21$ pairs (total sum $\binom{6}{1} = 6$) and all $\binom{7}{3} = 35$ triples (total sum $\binom{6}{2} = 15$) contribute, yielding identically
+    \[
+      (\mathbf{1} \star g_{3/2})(\mathbf{x})
+      = 1 - 7 + \Bigl(21 - \frac{3}{2}\cdot 6\Bigr) - \Bigl(35 - \frac{3}{2}\cdot 15\Bigr)
+      = -\frac{13}{2} < 0.
+    \]
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All claims in parts~(1) and~(2) follow directly from the closed-form identities established in the statement above, noting that $4\nu > \theta$ and $1 - \theta > \frac{1}{2}$ hold throughout $\theta \in (\frac{2}{5}, \frac{4}{9})$ by~\eqref{eq:key-ineq}, and that for $k=4$ with $m=4$ each pair $E$ with $s(E) < \theta$ satisfies $s(E) \ge 2\nu$ so $1 - \frac{3}{2}s(E) \le 1 - 3\nu$ (while $1 - 3\nu > 0$ since $\nu < \frac{1}{5} < \frac{1}{3}$).
+\end{proof}
+
+\section{Deterministic Interval Certification}
+\label{sec:cert}
+
+By Theorem~\ref{thm:fm-g32}, setting $w_{\mathrm{neg}}(\mathbf{x}) := -(\mathbf{1} \star g_{3/2})(\mathbf{x}) \ge 0$, every admissible configuration satisfies $(\mathbf{1} \star g_{3/2})(\mathbf{x}) = 0$ on $k = 2$, $w_{\mathrm{neg}}(\mathbf{x}) = \frac{13}{2}$ on $k = 7$, and $H_{\mathrm{sup}}(\theta) \cap \R^k = \varnothing$ for $k \ge 8$. Hence the anchored Ford--Maynard minorant simplifies uniformly for all $\gamma \ge \frac{1}{2}$ to
+\[
+  C^-(\gamma, \theta, 1 - 2\theta)
+  \ge 1 - I_{3a}(\theta) - I_{3b}(\theta) - I_4(\theta) - I_5(\theta) - I_6(\theta) - I_7(\theta),
+\]
+where $I_{3a}$ and $I_{3b}$ integrate the two $k=3$ branches ($m=3$ of weight $-2$ and $m=2$ of weight $-\frac{3}{2}(x_1 + x_2)$). In \texttt{verify\_fm\_weighted\_mobius.py} (\texttt{bash reproduce.sh}, runtime $\approx 35\text{ s}$ in pure Python~3 with zero Monte Carlo sampling), we enclose every integral rigorously from above using:
+\begin{itemize}
+  \item $4{,}000$-panel monotone upper Riemann sums of the exact $1$-dimensional closed-form antiderivatives for $I_{3a}$ and $I_{3b}$ (cross-checked against $800$-panel Simpson quadrature);
+  \item recursive axis-aligned box interval enclosures on the ordered simplex for $k \in \{4, 5, 6\}$ with forbidden-subsum pruning and the exact identity $w_{\mathrm{neg}}(\mathbf{x}) = \frac{1}{2}|T(\mathbf{x})|$ for $k = 5$;
+  \item the exact analytic simplex volume upper bound $\frac{13}{2} \cdot \frac{(1 - 7\nu)^6}{7!\,6!\,\nu^6(1 - 6\nu)}$ for $k = 7$.
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \caption{100\% deterministic upper bounds $I_k^{\mathrm{ub}}$ and rigorous minorant $C^-_{\mathrm{det}}(\gamma, \theta, \nu)$ uniformly for all $\gamma \ge \frac{1}{2}$ using $g_{3/2}$.}
+  \label{tab:fm-det-bounds}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{cccccccccc}
+    \toprule
+    $\theta$ & $\nu$ & $\frac{1}{2} - \theta$ & $I_{3a}^{\mathrm{ub}}$ & $I_{3b}^{\mathrm{ub}}$ & $I_4^{\mathrm{ub}}$ & $I_5^{\mathrm{ub}}$ & $I_6^{\mathrm{ub}}$ & $I_7^{\mathrm{ub}}$ & $C^-_{\mathrm{det}}$ \\
+    \midrule
+    $0.4400$ & $0.1200$ & $0.0600$ & $0.506196$ & $0.271824$ & $0.085937$ & $0.001670$ & $0.000127$ & $0.000036$ & $\mathbf{+0.134210}$ \\
+    $0.4410$ & $0.1180$ & $0.0590$ & $0.516819$ & $0.286717$ & $0.095098$ & $0.002187$ & $0.000213$ & $0.000063$ & $\mathbf{+0.098903}$ \\
+    $0.4420$ & $0.1160$ & $0.0580$ & $0.527593$ & $0.302102$ & $0.105128$ & $0.002791$ & $0.000255$ & $0.000107$ & $\mathbf{+0.062024}$ \\
+    $0.4430$ & $0.1140$ & $0.0570$ & $0.538520$ & $0.317990$ & $0.116110$ & $0.003627$ & $0.000339$ & $0.000175$ & $\mathbf{+0.023239}$ \\
+    $0.4435$ & $0.1130$ & $0.0565$ & $0.544041$ & $0.326126$ & $0.122031$ & $0.004025$ & $0.000330$ & $0.000223$ & $\mathbf{+0.003224}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+As Table~\ref{tab:fm-det-bounds} shows, at $\theta = 0.4400$ ($\nu = 0.1200$), $g_{3/2}$ lifts the certified lower bound from Paper~2's $0.00348$ (and $0.01775$ refined) to $C^-_{\mathrm{det}} \ge 0.134210$ ($38.5\times$ improvement) and preserves deterministic positivity through $\theta = 0.4435$ ($\nu = 0.1130$). In addition, direct pointwise evaluation at $\theta = 0.443$ across feasible simplex samples produced $0$ violations across every $k \in \{2,\dots,7\}$: $3{,}411$ samples in $k=2$ ($0.0$), $2{,}251$ in $k=3$ ($[-2.0, -0.342]$), $652$ in $k=4$ ($[-1.983733, -0.513]$), $77$ in $k=5$ ($[-2.0, \le 10^{-15}]$), $2$ in $k=6$ ($[-1.142447, -1.111948]$), and $1$ in $k=7$ ($-6.5$ identically).
+
+\section*{Declarations}
+
+\paragraph{Code and Data Availability:} Python~3 verification source (\texttt{verify\_\allowbreak fm\_\allowbreak weighted\_\allowbreak mobius.py}), \texttt{reproduce.sh}, and certified JSON (\texttt{tables/\allowbreak fm\_\allowbreak weighted\_\allowbreak mobius.json}) are archived in \texttt{reproducibility\_\allowbreak bundle.zip} alongside the Zenodo record and \href{https://github.com/canoir/goldbach-frontier-preprints}{\texttt{github.com/\allowbreak canoir/\allowbreak goldbach-frontier-preprints}}.
+
+\paragraph{Funding:} This work was conducted as self-funded independent research with no external grant support.
+
+\paragraph{Competing Interests:} The author declares no competing financial or non-financial interests.
+
+\paragraph{AI-Assisted Research and Software Disclosure:} AI mathematical and coding assistants were utilized to help check algebraic derivations, implement the deterministic interval-enclosure script, and format the manuscript in AMS-\LaTeX. The author originated and directed the research program, audited every proof and table, and takes full scientific responsibility for every claim in this addendum.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

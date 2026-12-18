@@ -1,0 +1,165 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Addendum: Two-Channel Rational Bifurcation and Re-Entrant Quantization Islands for Fixed-Modulus Guth-Maynard Type-II Admissibility},
+  pdfauthor={Amir Hossein Vahedi}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\mathcalA}{\mathcal{A}}
+\newcommand{\mathcalE}{\mathcal{E}}
+
+\begin{document}
+
+\title[Two-Channel Bifurcation for Fixed-$q$ GM Limits]{Addendum: Two-Channel Rational Bifurcation and Re-Entrant Quantization Islands for Fixed-Modulus Guth--Maynard Type-II Admissibility}
+
+\author{Amir Hossein Vahedi}
+\address{Independent Researcher; ORCID: \href{https://orcid.org/0009-0006-4036-7052}{\texttt{0009-0006-4036-7052}}; GitHub: \href{https://github.com/canoir}{\texttt{https://github.com/canoir}}}
+\email{work.vahedi@gmail.com}
+\date{\today}
+
+\subjclass[2020]{Primary 11P32; Secondary 11M06, 11N36}
+\keywords{Short-interval Goldbach problem, Guth--Maynard large-value estimate, Huxley zero-density estimate, bilinear Type-II sums, quantization islands}
+
+\begin{abstract}
+In Paper~3~\cite{Vahedi2026Paper3}, evaluating the exact piecewise-linear $2$-dimensional fixed-modulus bilinear Type-II linear program over $0.001$-grids showed that replacing Huxley's large-value estimate~\cite{Huxley1972} by the Guth--Maynard (GM) estimate~\cite{GuthMaynard2026} produces zero new admissible exponents $\alpha$ at $\phi \in \{1/18, 1/17, 1/15, 1/14\}$, while turning on by $\phi = 1/13$. Here we give an exact rational (\texttt{Fraction}) determination of the boundary separating $\mathcalA_{\mathrm{GM}}(\phi)$ from $\mathcalA_{\mathrm{Hux}}(\phi)$ across both factor channels. First, the primary $D_2$-coupled onset occurs at the exact rational cusp $\phi_c^{(D_2)} = \frac{7}{92} \approx 0.076087$, $\alpha_c = \frac{17}{92} \approx 0.184783$, above a complete dead zone $[\frac{1}{16}, \frac{7}{92})$ where zero new GM points appear across $23$ exact-LP slices. Second, contrary to naive monotonicity, integer-power quantization ($k = m - 2$) on the $D_1$-factor opens exactly four isolated, non-monotonic re-entrant pockets where $\mathcalA_{\mathrm{GM}}(\phi) \supsetneq \mathcalA_{\mathrm{Hux}}(\phi)$ strictly below $\phi = \frac{1}{2m}$ if and only if $8 \le m \le 11$---peaking at Grimmelt's exponent $\phi = \frac{1}{18}$~\cite{Grimmelt2022} with margin $+\frac{1}{45}$---while vanishing identically right at every exact $\phi = \frac{1}{2m}$ and shutting off completely at $m = 7$ ($\frac{1}{14}$) and for $m \ge 12$ ($\le \frac{1}{24}$).
+\end{abstract}
+
+\maketitle
+
+\section{Main Rational Bifurcation Theorem}
+\label{sec:theorem}
+
+We work in the exact piecewise-linear fixed-modulus bilinear Type-II model of~\cite[Theorem~1.4]{Vahedi2026Paper3}, with normalized short-interval length $T^* = Y^{1-\phi}$, factor exponents $\alpha$ ($M = Y^\alpha$, $N = M^k$) and $K = 1 - \alpha$, discrete excess functional $\mathcalE(\alpha, \phi; L)$, and closed admissible exponent sets $\mathcalA_{\mathrm{Hux}}(\phi), \mathcalA_{\mathrm{GM}}(\phi) \subseteq (\phi, \frac{1}{2})$. Here $\nu_1(k) = \frac{k\alpha}{1-\phi}$ and $\nu_2 = \frac{1-\alpha}{1-\phi}$.
+
+\begin{theorem}[Two-channel rational bifurcation for fixed-$q$ Guth--Maynard Type-II admissibility]
+\label{thm:gm-two-channel}
+In the exact fixed-modulus bilinear model~\cite{Huxley1972,GuthMaynard2026,Vahedi2026Paper3}, let $\mathcalA_{\mathrm{Hux}}(\phi), \mathcalA_{\mathrm{GM}}(\phi) \subseteq (\phi, \frac{1}{2})$ denote the closed sets of admissible exponents $\alpha$. Then:
+\begin{enumerate}
+\item[\textup{(1)}] \emph{($D_2$-channel global onset and $[\frac{1}{16}, \frac{7}{92})$ dead zone.)}
+Consider the rational $k$-cusp curve
+\[
+  \phi_c(k) := \frac{3k - 8}{5k^2 - 5k - 8},
+  \qquad
+  \alpha_k := \frac{1 - \phi_c(k)}{k}
+  \qquad (k \ge 3),
+\]
+where $\nu_1(k) = 1$, $\sigma_{1,0} = \frac{1}{2} + \frac{\phi_c(k)}{2\alpha_k}$, and $r_1(\sigma_{1,0}, k, \mathrm{HLS}) = r_2(\sigma_2, 1, \mathrm{GM}) = r_2(\sigma_2, 1, \mathrm{HLS})$ collide simultaneously on $f_{\mathrm{bilin}}(\sigma_{1,0}, \sigma_2) = 0$. At $k = 5$, this attains the critical threshold
+\[
+  \phi_c^{(D_2)} = \frac{7}{92} \approx 0.076087,
+  \qquad
+  \alpha_c = \frac{17}{92} \approx 0.184783,
+  \qquad
+  (\sigma_{1,0}, \sigma_2) = \Bigl(\frac{12}{17}, \frac{11}{15}\Bigr),
+  \qquad
+  r = \frac{25}{46}.
+\]
+Specifically:
+\begin{enumerate}
+\item[\textup{(a)}] On the entire interval $\phi \in [\frac{1}{16}, \frac{7}{92})$, $\mathcalA_{\mathrm{GM}}(\phi) = \mathcalA_{\mathrm{Hux}}(\phi)$ across all sampled exact-LP cuts ($0$ new GM points over $23$ slices); for $\phi \in [\frac{5}{71}, \frac{7}{92}]$, both envelopes share the exact $k=6$ boundary $\alpha_{\mathrm{Hux}}(\phi) = \frac{1 + 10\phi}{11}$ (where $\nu_2 = \frac{10}{11}$ and $r_1 = r_2 = \frac{6}{11}(1-\phi)$ at $\sigma_2 = \frac{3}{4}$).
+\item[\textup{(b)}] At $(\phi_c^{(D_2)}, \alpha_c) = (\frac{7}{92}, \frac{17}{92})$, one has $\mathcalE(\alpha_c, \phi_c^{(D_2)}; L_{\mathrm{GM}}) = 0$ identically, whereas Huxley's envelope fails at $(\frac{49}{68}, \frac{3}{4})$ with exact positive excess $+\frac{1}{184}$. For every small $\epsilon > 0$, $\mathcalE(\frac{1 - (\phi_c^{(D_2)} + \epsilon)}{5}, \phi_c^{(D_2)} + \epsilon; L_{\mathrm{GM}}) < 0 < \mathcalE(\cdot; L_{\mathrm{Hux}})$.
+\end{enumerate}
+
+\item[\textup{(2)}] \emph{(Exact classification of the four $D_1$-channel re-entrant quantization islands.)}
+Along the quantization curve $\phi = \frac{1}{2m}$, $\alpha = \frac{1}{m}$ ($m \ge 7$), one has $\sigma_{1,0} = \frac{3}{4}$, $r_1(\frac{3}{4}, \mathrm{Hux}) = \frac{1}{2}$ (via $k = m - 1$), and at $k = m - 2$,
+\[
+  r_1\!\left(\frac{3}{4}, k = m - 2, \mathrm{GM}\right)
+  = \max\!\left(\frac{4m + 7}{10m},\; \frac{3(m - 2)}{5m}\right)
+  < \frac{1}{2}
+  \iff 8 \le m \le 11,
+\]
+with exact ties $\frac{35}{70} = \frac{1}{2}$ at $m = 7$ ($\phi = \frac{1}{14}$) and $\frac{30}{60} = \frac{1}{2}$ at $m = 12$ ($\phi = \frac{1}{24}$), and strict peak margin $\frac{1}{45}$ at Grimmelt's exponent $m = 9$ ($\phi = \frac{1}{18}$). Consequently, at each exact value $\phi = \frac{1}{2m}$, $\mathcalA_{\mathrm{GM}}(\frac{1}{2m}) = \mathcalA_{\mathrm{Hux}}(\frac{1}{2m})$ (zero gain), whereas strictly below $\phi \in \{\frac{1}{16}, \frac{1}{18}, \frac{1}{20}, \frac{1}{22}\}$ the $k = m - 2$ $D_1$-channel opens four localized re-entrant intervals where $\mathcalA_{\mathrm{GM}}(\phi) \supsetneq \mathcalA_{\mathrm{Hux}}(\phi)$, while zero such $k = m - 2$ islands exist at $m = 7$ or for $m \ge 12$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), setting $T^* = 1 - \phi$, $\alpha = T^*/k$, and $K = 1 - \alpha$ gives $\sigma_{1,0} = \frac{1}{2} + \frac{\phi}{2\alpha}$ and $r_1(\sigma_{1,0}, k, \mathrm{HLS}) = 2T^*(1 - \sigma_{1,0}) = T^*(1 - \frac{k\phi}{1-\phi})$. Equating the second and third branches of $L_{\mathrm{GM}}(\sigma_2, \nu_2)$ (with $\nu_2 = K/T^*$) gives $K(\frac{18}{5} - 4\sigma_2) = T^* + K(1 - 2\sigma_2)$, i.e., $K(\frac{13}{5} - 2\sigma_2) = T^*$. Thus $K(2\sigma_2 - 1) = \frac{8}{5}K - T^*$ and $r_{2,\mathrm{GM}} = T^* + K(1 - 2\sigma_2) = 2T^* - \frac{8}{5}K$. Both $r_1 = r_{2,\mathrm{GM}}$ and $f_{\mathrm{bilin}}(\sigma_{1,0}, \sigma_2) = r_1 + \phi + K(2\sigma_2 - 1) - 1 = 0$ simplify to the identical equation $\frac{8}{5}K = 1 + (k - 1)\phi$, i.e., $8(k - 1 + \phi) = 5k + 5k(k - 1)\phi$, solving linearly for $\phi = \frac{3k - 8}{5k^2 - 5k - 8}$. At $k = 5$, $\phi_c = \frac{7}{92}$, $T^* = \frac{85}{92}$, $\alpha_c = \frac{17}{92}$, $K = \frac{75}{92}$, $\sigma_{1,0} = \frac{12}{17}$, $\sigma_2 = \frac{11}{15}$, and $r_1 = r_{2,\mathrm{GM}} = r_{2,\mathrm{HLS}} = \frac{25}{46}$ with $f_{\mathrm{bilin}}(\frac{12}{17}, \frac{11}{15}) = \frac{25}{46} + \frac{7}{92} + \frac{75}{92}\cdot\frac{7}{15} - 1 = 0$; meanwhile at $(\frac{49}{68}, \frac{3}{4})$, $r_1(5, \mathrm{HLS}) = r_2(1, \mathrm{HLS}) = \frac{95}{184}$ gives $f_{\mathrm{bilin}}^{\mathrm{Hux}}(\frac{49}{68}, \frac{3}{4}) = \frac{95}{184} + \frac{17}{92}\cdot\frac{30}{68} + \frac{75}{92}\cdot\frac{1}{2} - 1 = +\frac{1}{184}$. For $\phi \in [\frac{5}{71}, \frac{7}{92}]$, substituting $\alpha = \frac{1 + 10\phi}{11}$ forces $\nu_2 = \frac{1 - \alpha}{1 - \phi} = \frac{10}{11}$ and $r_1(6, \mathrm{HLS}) = r_2(\frac{3}{4}, 1, \mathrm{GM}) = r_2(\frac{3}{4}, 1, \mathrm{HLS}) = \frac{6}{11}(1-\phi)$ with $f_{\mathrm{bilin}}(\sigma_{1,0}, \frac{3}{4}) = 0$.
+
+For~(2), at $\phi = \frac{1}{2m}$, $\alpha = \frac{1}{m}$, and $\sigma_{1,0} = \frac{1}{2} + \frac{1/(2m)}{2/m} = \frac{3}{4}$, we have $\nu_1(k = m - 2) = \frac{2(m-2)}{2m-1}$. On $\sigma = \frac{3}{4}$, the active branches of $L_{\mathrm{GM}}$ give $\max(1 - \frac{3}{5}\nu_1, \frac{3}{5}\nu_1)$, which multiplies by $T^* = \frac{2m-1}{2m}$ to give $\max(\frac{4m+7}{10m}, \frac{3(m-2)}{5m})$. Since $\frac{4m+7}{10m} < \frac{1}{2} \iff m \ge 8$ and $\frac{3(m-2)}{5m} < \frac{1}{2} \iff m \le 11$, strict improvement over $r_1(\frac{3}{4}, \mathrm{Hux}) = \frac{1}{2}$ holds precisely for $8 \le m \le 11$, opening an asymmetric island for $\phi = \frac{1}{2m} - \epsilon$ ($\epsilon > 0$ small) near $\alpha = \frac{1}{m} + O(\epsilon)$.
+\end{proof}
+
+\section{Exact Rational Certification and Island Localization}
+\label{sec:tables}
+
+All rational cusps, dead-zone sweeps, landmark closures, and island witnesses are certified by \texttt{verify\_gm\_critical\_threshold.py} (\texttt{bash reproduce.sh}, runtime $\approx 51\text{ s}$) and stored in \texttt{tables/\allowbreak gm\_\allowbreak critical\_\allowbreak threshold.json}. Tables~\ref{tab:d2-cusps} and~\ref{tab:d1-islands} summarize the certified Channel~1 cusps and Channel~2 re-entrant quantization islands. At $\phi = \frac{7}{92} + 10^{-4} \approx 0.076187$, $4$ new GM points emerge on $\alpha \in [0.184563, 0.184863]$ (reaching $29$ hits by $\phi = \frac{1}{13}$), whereas across all $23$ slices in $[\frac{1}{16}, \frac{7}{92} - 10^{-5}]$ zero new GM points occur.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exact $D_2$-channel rational cusps $\phi_c(k) = \frac{3k-8}{5k^2-5k-8}$ and exact 2D-LP excess values at $(\phi_c(k), \alpha_k)$.}
+  \label{tab:d2-cusps}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{ccccccrr}
+    \toprule
+    $k$ & $\phi_c(k)$ & $\phi_c(k)$ (dec.) & $\alpha_k$ & $(\sigma_{1,0}, \sigma_2)$ & Shared $r$ & $\mathcalE_{\mathrm{Hux}}$ & $\mathcalE_{\mathrm{GM}}$ \\
+    \midrule
+    $3$ & $1/22$ & $0.045455$ & $7/22$ & $(4/7, 3/5)$ & $9/11$ & $+0.068182$ & $+0.045455$ \\
+    $4$ & $1/13$ & $0.076923$ & $3/13$ & $(2/3, 7/10)$ & $8/13$ & $+0.019231$ & $0.000000$ \\
+    $5$ & $\mathbf{7/92}$ & $\mathbf{0.076087}$ & $\mathbf{17/92}$ & $(12/17, 11/15)$ & $25/46$ & $\mathbf{+0.005435}$ & $\mathbf{0.000000}$ \\
+    $6$ & $5/71$ & $0.070423$ & $11/71$ & $(8/11, 3/4)$ & $36/71$ & $0.000000$ & $0.000000$ \\
+    $7$ & $13/202$ & $0.064356$ & $27/202$ & $(20/27, 19/25)$ & $49/101$ & $-0.011551$ & $-0.011551$ \\
+    $8$ & $1/17$ & $0.058824$ & $2/17$ & $(3/4, 23/30)$ & $8/17$ & $-0.019608$ & $-0.019608$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Channel~2 ($D_1$-factor) exact quantization margins at $\phi = \frac{1}{2m}$, landmark closure ($0$ hits right at $\frac{1}{2m}$), and certified re-entrant pockets below $\frac{1}{2m}$ for $8 \le m \le 11$.}
+  \label{tab:d1-islands}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}ccccccc@{}}
+    \toprule
+    $m$ & $\phi = \frac{1}{2m}$ & $r_1(\frac{3}{4}, m-2, \mathrm{GM})$ & Margin $\frac{1}{2} - r_1$ & Hits at $\frac{1}{2m}$ & Test $\phi < \frac{1}{2m}$ & New GM $\alpha$-band \\
+    \midrule
+    $7$ & $1/14$ & $1/2$ & $0$ & $0$ & --- & None ($m=7$ shutoff) \\
+    $8$ & $1/16$ & $39/80$ & $+1/80$ & $0$ & $0.062000$ & $[0.124600, 0.128400]$ ($20$ hits) \\
+    $9$ & $1/18$ & $43/90$ & $\mathbf{+1/45}$ & $0$ & $0.055056$ & $[0.110711, 0.113511]$ ($15$ hits) \\
+    $10$ & $1/20$ & $12/25$ & $+1/50$ & $0$ & $0.049500$ & $[0.099600, 0.101000]$ ($8$ hits) \\
+    $11$ & $1/22$ & $27/55$ & $+1/110$ & $0$ & $0.045255$ & $[0.090909, 0.091309]$ ($3$ hits) \\
+    $12$ & $1/24$ & $1/2$ & $0$ & $0$ & $0.041467$ & None ($0$ hits, shutoff) \\
+    $13$ & $1/26$ & $33/65$ & $-1/130$ & --- & $0.038262$ & None ($0$ hits, shutoff) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section*{Declarations}
+
+\paragraph{Code and Data Availability:} Python~3 verification source (\texttt{verify\_\allowbreak gm\_\allowbreak critical\_\allowbreak threshold.py}), \texttt{reproduce.sh}, and certified JSON (\texttt{tables/\allowbreak gm\_\allowbreak critical\_\allowbreak threshold.json}) are archived in \texttt{reproducibility\_\allowbreak bundle.zip} alongside the Zenodo record and \href{https://github.com/canoir/goldbach-frontier-preprints}{\texttt{github.com/canoir}}.
+
+\paragraph{Funding:} This work was conducted as self-funded independent research with no external grant support.
+
+\paragraph{Competing Interests:} The author declares no competing financial or non-financial interests.
+
+\paragraph{AI-Assisted Research and Software Disclosure:} AI mathematical and coding assistants were utilized to help check exact rational derivations, implement the 2D-LP sweep script, and format the manuscript in AMS-\LaTeX. The author originated and directed the research program, audited every proof and table, and takes full scientific responsibility for every claim in this addendum.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

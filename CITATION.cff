@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "Goldbach Frontier Preprints: Algebraic, Sieve, and Short-Interval Obstructions and Reproducibility Suites"
-message: "If you use any of these three preprints, proofs, or verification suites, please cite the corresponding Zenodo preprint DOI below."
+message: "If you use any of these four preprints, certified v2 addenda, proofs, or verification suites, please cite the corresponding Zenodo preprint DOI below."
 type: software
 authors:
   - family-names: Vahedi
@@ -9,7 +9,7 @@ authors:
     affiliation: "Independent Researcher"
     email: "work.vahedi@gmail.com"
 date-released: "2026-12-18"
-version: "v1"
+version: "v2"
 doi: "10.5281/zenodo.25382725"
 identifiers:
   - type: doi
@@ -19,17 +19,29 @@ identifiers:
     value: "10.5281/zenodo.25382724"
     description: "Paper 1 Concept DOI on Zenodo"
   - type: doi
+    value: "10.5281/zenodo.25398430"
+    description: "Paper 2 v2 DOI on Zenodo (Variational Linear-Sieve Weights & g_{3/2} Addendum)"
+  - type: doi
     value: "10.5281/zenodo.25382729"
-    description: "Paper 2 v1 DOI on Zenodo (Variational Linear-Sieve Weights & Obstructions)"
+    description: "Paper 2 v1 DOI on Zenodo"
   - type: doi
     value: "10.5281/zenodo.25382728"
     description: "Paper 2 Concept DOI on Zenodo"
   - type: doi
+    value: "10.5281/zenodo.25398574"
+    description: "Paper 3 v2 DOI on Zenodo (Fixed-Modulus Gallagher Duality & Two-Channel Bifurcation Addendum)"
+  - type: doi
     value: "10.5281/zenodo.25382731"
-    description: "Paper 3 v1 DOI on Zenodo (Fixed-Modulus Gallagher Duality & Guth-Maynard Limits)"
+    description: "Paper 3 v1 DOI on Zenodo"
   - type: doi
     value: "10.5281/zenodo.25382730"
     description: "Paper 3 Concept DOI on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.25397950"
+    description: "Paper 4 v1 DOI on Zenodo (Rectangular Exterior-Power Cartier Rank Collapse)"
+  - type: doi
+    value: "10.5281/zenodo.25397949"
+    description: "Paper 4 Concept DOI on Zenodo"
 url: "https://orcid.org/0009-0006-4036-7052"
 repository-code: "https://github.com/Canoir/goldbach-frontier-preprints"
 license: "MIT"
@@ -40,6 +52,7 @@ keywords:
   - Sieve theory
   - Finite fields
   - Dirichlet L-functions
+  - Cartier operator
   - Reproducibility
 references:
   - type: article
@@ -58,8 +71,8 @@ references:
         given-names: Amir Hossein
         orcid: "https://orcid.org/0009-0006-4036-7052"
     year: 2026
-    doi: "10.5281/zenodo.25382729"
-    url: "https://zenodo.org/records/25382729"
+    doi: "10.5281/zenodo.25398430"
+    url: "https://zenodo.org/records/25398430"
   - type: article
     title: "Fixed-Modulus Gallagher Duality for Short-Interval Goldbach Representations and Bilinear Type-II Limits of Guth-Maynard Large-Value Estimates"
     authors:
@@ -67,5 +80,14 @@ references:
         given-names: Amir Hossein
         orcid: "https://orcid.org/0009-0006-4036-7052"
     year: 2026
-    doi: "10.5281/zenodo.25382731"
-    url: "https://zenodo.org/records/25382731"
+    doi: "10.5281/zenodo.25398574"
+    url: "https://zenodo.org/records/25398574"
+  - type: article
+    title: "Rectangular Exterior-Power Cartier Rank Collapse, Universal Nilpotency, and Global Zero Unit-Root Slopes for F_{p^r}[T^p]-Cosets"
+    authors:
+      - family-names: Vahedi
+        given-names: Amir Hossein
+        orcid: "https://orcid.org/0009-0006-4036-7052"
+    year: 2026
+    doi: "10.5281/zenodo.25397950"
+    url: "https://zenodo.org/records/25397950"
