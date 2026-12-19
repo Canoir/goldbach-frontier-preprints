@@ -9,7 +9,7 @@ authors:
     affiliation: "Independent Researcher"
     email: "work.vahedi@gmail.com"
 date-released: "2026-12-19"
-version: "3.0.0"
+version: "3.1.0"
 doi: "10.5281/zenodo.25382725"
 identifiers:
   - type: doi
@@ -72,6 +72,8 @@ keywords:
   - Dirichlet L-functions
   - Cartier operator
   - Reproducibility
+  - Lean 4
+  - Formal verification
 references:
   - type: article
     title: "Universal Mod-p Norm-Discriminant Congruences, 3-adic Rigidity, and Conditional Squarefree Densities in F_q[T^p]-Cosets"

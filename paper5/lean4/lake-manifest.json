@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "ford_maynard_polytopes",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

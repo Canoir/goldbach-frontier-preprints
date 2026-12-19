@@ -1,0 +1,6 @@
+name = "ford_maynard_polytopes"
+version = "0.1.0"
+defaultTargets = ["FordMaynardPolytopes"]
+
+[[lean_lib]]
+name = "FordMaynardPolytopes"

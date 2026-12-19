@@ -1,0 +1,6 @@
+name = "higher_frobenius_slopes"
+version = "0.1.0"
+defaultTargets = ["HigherFrobeniusSlopes"]
+
+[[lean_lib]]
+name = "HigherFrobeniusSlopes"

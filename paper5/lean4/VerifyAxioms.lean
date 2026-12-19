@@ -1,0 +1,25 @@
+import FordMaynardPolytopes
+
+#print axioms FordMaynardPolytopes.theorem_1_1_emptiness
+#print axioms FordMaynardPolytopes.theorem_1_1_witness
+#print axioms FordMaynardPolytopes.theta_8_eq_4_9
+#print axioms FordMaynardPolytopes.theta_9_eq_4_9
+#print axioms FordMaynardPolytopes.theta_10_eq_5_11
+#print axioms FordMaynardPolytopes.theta_11_eq_5_11
+#print axioms FordMaynardPolytopes.five_nu_gt_theta
+#print axioms FordMaynardPolytopes.size_ge_5_above_one_minus_theta
+#print axioms FordMaynardPolytopes.complement_size_le_km5_below_theta
+#print axioms FordMaynardPolytopes.xStar_avoids_4_9
+#print axioms FordMaynardPolytopes.xStar_triple_sum_2169_500
+#print axioms FordMaynardPolytopes.theorem_1_3_two_slope_necessity
+#print axioms FordMaynardPolytopes.theorem_1_4_k5_t1
+#print axioms FordMaynardPolytopes.theorem_1_4_k5_t2
+#print axioms FordMaynardPolytopes.theorem_1_4_k5_t0_and_tge3
+#print axioms FordMaynardPolytopes.theorem_1_4_k6_k7_k8_k9
+#print axioms FordMaynardPolytopes.theorem_1_7_linear_invariant
+#print axioms FordMaynardPolytopes.theorem_1_7_quadratic_invariant
+#print axioms FordMaynardPolytopes.theorem_1_7_cross_pairs_cs
+#print axioms FordMaynardPolytopes.theorem_1_7_convex_quad_bound
+#print axioms FordMaynardPolytopes.theorem_1_7_AB_t1_all_rational
+#print axioms FordMaynardPolytopes.theorem_1_7_AB_t2_bound
+#print axioms FordMaynardPolytopes.lemma_1_8_r4_augmentation

@@ -10,7 +10,7 @@
 [![Paper 7 DOI](https://img.shields.io/badge/Paper_7_DOI-10.5281%2Fzenodo.25407445-blue)](https://doi.org/10.5281/zenodo.25407445)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-green)](LICENSE)
 
-Seven self-contained open-access preprints and two certified v2 follow-up addenda—together with their compiled PDFs, LaTeX sources, Lean 4 formalization, and standalone C++17 / Python verification suites—studying the active algebraic, sieve-theoretic, and short-interval frontiers surrounding the Binary Goldbach Problem.
+Seven self-contained open-access preprints and two certified v2 follow-up addenda—together with their compiled PDFs, LaTeX sources, **three standalone Lean 4 (`v4.37.1`, `Init`-only, `0`-`sorry`) formalizations**, and standalone C++17 / Python verification suites—studying the active algebraic, sieve-theoretic, and short-interval frontiers surrounding the Binary Goldbach Problem.
 
 > **Epistemic Clarity:** None of these papers claims a proof of the Binary Goldbach Conjecture. Each paper establishes rigorous unconditional theorems, explicit conditional improvements (with every unrefereed preprint or conjectural hypothesis isolated transparently), and exact mathematical obstruction proofs explaining where current methods stop.
 
@@ -60,11 +60,13 @@ Seven self-contained open-access preprints and two certified v2 follow-up addend
 - **Exact Emptiness Thresholds:** Proves for every $k \ge 2$ that the avoiding set $\mathcal{H}(\theta) \cap \mathbb{R}^k$ (closed forbidden interval $[\theta, 1-\theta]$) has exact emptiness threshold $\theta_k = \lfloor k/2 \rfloor / (2\lfloor k/2 \rfloor + 1)$, opening with positive $(k-1)$-dimensional measure for $\theta \in (\theta_k, 1/2)$ ($\theta_8 = \theta_9 = 4/9$, $\theta_{10} = \theta_{11} = 5/11$).
 - **Single-Polytope Uniqueness on $(4/9, 5/11)$:** Exact rational two-phase simplex LP across all $72$ self-dual downward-closed $4$-subset ideals on $[8]$ proves that only one ideal is feasible on $(4/9, 5/11)$, so $\mathcal{H}(\theta) \cap \mathbb{R}^8$ and $\mathbb{R}^9$ are each a single convex polytope across $(4/9, 5/11)$.
 - **Two-Slope No-Go & Breaking $\theta = 4/9$ to $\theta = 9/20$:** Proves $C^- \le -0.007074$ across the entire two-slope linear family at $\theta = 4/9$, certifies $\theta = 0.4490$ ($C^-_{\mathrm{det}} \ge +0.001508$) via two-step linear weights, and introduces pairwise constant-sum quadratic weights $\mathrm{AB}(a, b)$ on $\Delta_5$ proving universal admissibility on $(2/5, 9/20]$ and deterministically certifying **$\theta = 9/20 = 0.4500$** ($C^-_{\mathrm{det}} \ge +0.001372$, and $+0.001432$ with $g_4 = 1/3$, zero Monte Carlo).
+- **Machine-Verified Lean 4 Formalization ([`paper5/lean4/`](paper5/lean4/)):** Pure Lean 4 (`v4.37.1`, `Init`-only, zero external dependencies, zero `sorry`, standard axioms only) machine-verifies 23 core theorems including `theorem_1_1_emptiness`, `theorem_1_1_witness`, subset-size collapse on $(4/9, 5/11)$, exhaustive avoidance and triple sum `2169/500` for $\mathbf{x}^*$, two-slope linear necessity, clipped-linear admissibility, exact $\Delta_5$ linear/quadratic invariants, continuous convexity for $\mathrm{AB}(0,7)$ and $\mathrm{AB}(-1/2,15/2)$, and `lemma_1_8_r4_augmentation`.
 
 ### Paper 6 — Higher $p$-adic Frobenius Slopes & Higher Teichmüller Twists ([`paper6/`](paper6/))
 - **Universal Valuation Floor & Cyclotomic Ax–Katz:** Proves $v_{\mathfrak{p}}(S_m(f_0; \omega)) \ge 1 + v_p(m)$ for all odd $p$, $q = p^r$, $n \ge 2$, $m \ge 1$, together with $v_{\mathfrak{p}}(S(D/\mathbb{F}_q; \omega^j)) \ge r \max(0, \lceil d/M - j/(p-1) \rceil)$.
 - **Half-Slope Theorem & Extended $p = 3$ Elimination:** Proves $v_{\mathfrak{p}}(S_1(f_0/\mathbb{F}_{p^r}; \omega)) \ge \lceil r/2 \rceil$ for $M \le (p-1)d$ (all Frobenius slopes $\ge 1/2$, $27 \mid S_3$ for $p = 3, n \le 6$) and unconditionally extends $v_3(S_1(f_0/\mathbb{F}_{27})) \ge 2$ to $2 \le n \le 12$, breaking sharply at $n = 14$.
 - **Higher Twists $\omega^j$ ($2 \le j \le p-2$):** Isolates $\Psi_{D^j}^{(p)} = \Lambda_p^{(u)} \circ M_{D^j}$ in the $z^{p-2-j}$-eigenspace, proves the sharp unit-root threshold $jM < (p-1)d$ with $100\%$ unit-root non-vanishing on $d=1, jM_{\max} = p-1$ starting at $n_{\min}(p,j) = 1 + \lceil (p-1)/j \rceil$, and establishes $Q^j \in \operatorname{im}(d/dY) \iff (f_0')^j \in \operatorname{im}(d/dT)$.
+- **Machine-Verified Lean 4 Formalization ([`paper6/lean4/`](paper6/lean4/)):** Pure Lean 4 (`v4.37.1`, `Init`-only, zero external dependencies, zero `sorry`, standard axioms only) machine-verifies 17 core theorems including `theorem_1_1_logderiv_valuation_floor`, `theorem_1_2_stickelberger_ax_katz_bound`, `theorem_1_2_lt_threshold_ge_r`, `theorem_1_3_half_slope_cyclic_pigeonhole`, `theorem_1_3_digit_shift_forces_s_eq_1`, `theorem_1_3_half_slope_contradiction`, `cor_1_4_girard_waring_valuation`, `theorem_1_6_equivariant_projector`, `theorem_1_7_degree_vanishing_nilpotency`, `theorem_1_7_deriv_image_equiv`, and `theorem_1_7_n_min_bounds`.
 
 ### Paper 7 — Unified $q$-Averaged Cusp Cascades & Trilinear Shattering ([`paper7/`](paper7/))
 - **Unified $q$-Averaged LP & $k$-Cusp Cascade:** Maps all $q$-averaged normalizations onto $(\phi_{\mathrm{eff}}, \beta)$ whose $L^4$ constraint cancels $\beta$ identically; conditional on a hypothetical $q$-aspect Guth–Maynard bound, Gallagher-scaled heights ($\beta = \theta$) or volume weights ($\beta = 2\theta$) trigger an explicit $k$-cusp cascade $\phi_c(k, \beta) = ((3k-8) - (5k+8)\beta)/(5k^2 - 5k - 8)$, eliminating $[1/16, 7/92)$ and expanding the four $D_1$ islands to all $m \ge 8$.
@@ -113,6 +115,11 @@ cd ../followups/paper2_weighted_mobius_existence && bash reproduce.sh
 
 # Paper 3 v2 Two-Channel Bifurcation Addendum (requires python3)
 cd ../followups/paper3_exact_critical_threshold && bash reproduce.sh
+
+# Standalone Init-only Lean 4 (v4.37.1) formalizations (Papers 4, 5, and 6)
+(cd paper4/lean4 && lake build && lake env lean VerifyAxioms.lean)
+(cd paper5/lean4 && lake build && lake env lean VerifyAxioms.lean)
+(cd paper6/lean4 && lake build && lake env lean VerifyAxioms.lean)
 ```
 
 Each folder includes documentation (`README.md` or `ADDENDUM.md`), machine-verified JSON summary tables under `tables/`, and standalone Python verification checks matching every numerical claim in the manuscripts.
