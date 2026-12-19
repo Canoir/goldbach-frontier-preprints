@@ -1,0 +1,263 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Beyond Fixed-Modulus Bilinear Type-II Limits: Unified q-Averaged Guth-Maynard Cusp Cascades and Fixed-Modulus Trilinear Shattering of the [1/16, 7/92) Dead Zone},
+  pdfauthor={Amir Hossein Vahedi}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\re}{\operatorname{Re}}
+
+\begin{document}
+
+\title[Beyond Fixed-$q$ Bilinear Limits: $q$-Averaging and Trilinear Shattering]{%
+  Beyond Fixed-Modulus Bilinear Type-II Limits: Unified $q$-Averaged Guth--Maynard Cusp Cascades
+  and Fixed-Modulus Trilinear Shattering of the $[1/16, 7/92)$ Dead Zone}
+
+\author{Amir Hossein Vahedi}
+\address{Independent Researcher; ORCID: \href{https://orcid.org/0009-0006-4036-7052}{\texttt{0009-0006-4036-7052}}; GitHub: \href{https://github.com/canoir}{\texttt{https://github.com/canoir}}}
+\email{work.vahedi@gmail.com}
+\date{\today}
+
+\subjclass[2020]{Primary 11P32; Secondary 11M26, 11N05, 11N36, 11L07}
+\keywords{Binary Goldbach problem, short intervals, Guth--Maynard large-value estimates, bilinear and trilinear Type-III decompositions, Hal\'asz--Montgomery duality, exact rational linear programming}
+
+\begin{abstract}
+In~\cite{Vahedi2026Paper3}, exact bilinear optimization showed that replacing Montgomery--Huxley large-value estimates with the Guth--Maynard large-value theorem (\emph{Ann.\ of Math.}, 2026) yields strictly zero enlargement of the fixed-modulus bilinear Type-II range across the entire short-interval dead zone $\phi \in [1/16, 7/92)$ (and at Grimmelt's exponent $\phi = 1/18$). We analyze the two natural avenues beyond fixed-$q$ bilinear sums: modulus averaging $q \sim Q = X^\theta$ and trilinear Type-III decompositions $N_1 N_2 N_3 = X$.
+
+First, we map every $q$-averaged normalization onto a unified two-parameter linear program $(\phi_{\mathrm{eff}}, \beta)$ whose Hal\'asz--Montgomery $L^4$ constraint cancels $\beta$ identically. Conditional on a hypothetical $q$-aspect Guth--Maynard estimate with family volume $D = Q^2 T_q$, holding $T = X^{1-\phi}$ fixed strictly enlarges the dead zone ($\phi_c = 7/92 + 2\theta$ or slope $(5k^2-10k-16)/(5k^2-5k-8) > 0$), whereas Gallagher-scaled heights $T_q = X^{1-\phi}/q$ ($\beta = \theta$) or per-character volume weights ($\beta = 2\theta$) trigger an explicit $k$-cusp cascade $\phi_c(k,\beta) = \bigl((3k-8)-(5k+8)\beta\bigr)/(5k^2-5k-8)$, activating every higher cusp $k \ge 6$ across an exact rational window, eliminating the entire $[1/16, 7/92)$ dead zone, and expanding the four finite $D_1$-quantization islands ($8 \le m \le 11$) to all $m \ge 8$ with $\beta > (m-12)/(10m)$.
+
+Second, turning to unconditional fixed-$q$ envelope comparisons in trilinear Type-III decompositions ($\alpha_1 + \alpha_2 + \alpha_3 = 1$, $\alpha_i > \phi$), exact zero-discretization \texttt{Fraction} Bland-rule 3D simplex LP certification proves that under the true simultaneous intersection excess $\min(r_1, r_2, r_3)$ (both pure and pair-augmented), Guth--Maynard strictly beats Huxley across all of $[1/16, 7/92)$, at $\phi = 1/18$, and down to $\phi = 1/20$ (and $\phi = 1/22$ in T3-pure), on triples where every $\alpha_i$ is bilinearly inadmissible for both methods. Conversely, the naive literal product-set sum $r_1 + r_2 + r_3$ fails universally for all three methods across $0 < \phi < 1/5$ whenever $\alpha_i \ge 2\phi$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Attribution Framework}
+\label{sec:intro}
+
+In short-interval Goldbach sieve theory~\cite{Grimmelt2022,Harman2007,Montgomery1971,Gallagher1970,Huxley1972,Huxley1975,Jutila1977} with short interval $H = X^\phi$, our preceding paper~\cite{Vahedi2026Paper3} revealed a striking rigidity in fixed-modulus bilinear Type-II decompositions ($N_1 N_2 = X$, $N_i = X^{\alpha_i}$, $T^* = q T_q = X^{1-\phi}$): the $D_2$-cusp onset for Guth--Maynard~\cite{GuthMaynard2026} sits at $\phi_c^{(D_2)} = 7/92 \approx 0.076087$, leaving the entire interval $\phi \in [1/16, 7/92)$ (and Grimmelt's $\phi_{\mathrm{a.a.}} = 1/18$) as a bilinear ``dead zone'' where Guth--Maynard gives zero improvement over Huxley (save for four narrow $D_1$-quantization islands $\phi = \frac{1}{2m} - \delta$ for $8 \le m \le 11$).
+
+Two natural questions arise immediately:
+\begin{enumerate}
+  \item Does averaging over moduli $q \sim Q = X^\theta$ alter the dead zone $[\frac{1}{16}, \frac{7}{92})$?
+  \item Does passing from bilinear Type-II ($N_1 N_2 = X$) to trilinear Type-III decompositions ($N_1 N_2 N_3 = X$, $\alpha_1 + \alpha_2 + \alpha_3 = 1$, $\alpha_i > \phi$) still keep $\sigma_2$ trapped at the Huxley/Guth--Maynard tie $\sigma_2 = 3/4$, or can simultaneous triple constraints break the dead zone?
+\end{enumerate}
+
+We keep \emph{strict epistemic separation} between unconditional envelope/rational LP theorems and conditional hypothetical bounds:
+
+\begin{table}[htbp]
+  \centering
+  \caption{Unified $(\phi_{\mathrm{eff}}, \beta)$ $q$-averaged scaling models ($q \sim Q = X^\theta$, $H = X^\phi$, family volume $D = X^{1-\phi_{\mathrm{eff}}+\beta}$, unweighted target $X^{1+\beta}$). Part~1 GM bounds are conditional on hypothetical full $q$-aspect $L_{\mathrm{GM}}$.}
+  \label{tab:models}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llllcc@{}}
+    \toprule
+    Model & Height $T_q$ & Family Volume $D$ & Weight $w_q$ & $(\phi_{\mathrm{eff}}, \beta)$ & Range \\
+    \midrule
+    Fixed-$q$ (\cite{Vahedi2026Paper3}) & $X^{1-\phi}/q$ & $q T_q = X^{1-\phi}$ & $1$ & $(\phi, 0)$ & $q \le X^\phi$ \\
+    Model 1a & $T = X^{1-\phi}$ & $Q^2 T = X^{1-\phi+2\theta}$ & $1/\varphi(q) \asymp Q^{-1}$ & $(\phi - \theta, \theta)$ & $\theta < \phi$ \\
+    Model 1b & $T = X^{1-\phi}$ & $Q^2 T = X^{1-\phi+2\theta}$ & $1$ & $(\phi - 2\theta, 0)$ & $2\theta < \phi$ \\
+    Model 2 (Goldbach $q$-avg / hyp.\ $QT$) & $X^{1-\phi}/q$ & $Q^2 T_q = X^{1-\phi+\theta}$ & $1/\varphi(q) \asymp Q^{-1}$ & $(\phi, \theta)$ & $\theta \le \phi$ \\
+    Model 3 (per-char BV avg) & $T = X^{1-\phi}$ & $Q^2 T = X^{1-\phi+2\theta}$ & $Q^{-2}$ & $(\phi, 2\theta)$ & $2\theta \le \phi$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+In Part~1 ($\tilde{r} := r - \beta$, $T_{\mathrm{eff}} := 1 - \phi_{\mathrm{eff}}$, $\sigma_{1,0} := \frac{1}{2} + \frac{\phi_{\mathrm{eff}}}{2\alpha}$), we pair the unconditional $q$-aspect hybrid large sieve $L_{\mathrm{HLS}}$ ($\tilde{r}_{\mathrm{HLS}}(\sigma,\ell) = \max(\ell(2-2\sigma)-\beta,\; T_{\mathrm{eff}} + \ell(1-2\sigma))$), unconditional $\mathrm{HM}\text{-}L^4$ duality~\cite{Montgomery1971}, and unconditional $q$-aspect Huxley bound $L_{\mathrm{Hux}}$ ($\tilde{r}_{\mathrm{Hux}}(\sigma,\ell) = \max(\ell(2-2\sigma)-\beta,\; T_{\mathrm{eff}} + \ell(4-6\sigma))$) against a \emph{hypothetical} full $q$-aspect Guth--Maynard large-value estimate
+\[
+  R \ll D^{o(1)} \bigl(N^{2-2\sigma} + N^{18/5-4\sigma} + D N^{12/5-4\sigma}\bigr) \qquad (D = Q^2 T_q),
+\]
+noting explicitly that even the fixed-$q$ character extension in the unrefereed preprint of Chen, Gupta, and Li~\cite{ChenGuptaLi2025} carries additional $q$-dependent losses and restricts $N \ge (qT)^{2/3}$. Thus all GM gains in Part~1 are explicitly \emph{conditional}. In Part~2, we study fixed-$q$ Type-III envelopes directly comparing $L_{\mathrm{Hux}}$ against the Paper~3 target $L_{\mathrm{GM}}(\sigma, \nu)$ (cf.~\cite{RunboLi2026}; every active $D_2^2$ factor in Table~\ref{tab:trilinear} satisfies $\nu_2 \in [0.778, 0.842] \subset [2/3, 5/6]$).
+
+\subsection{Statement of Main Results}
+
+\begin{theorem}[Unified $(\phi_{\mathrm{eff}}, \beta)$ $k$-cusp cascade for $q$-averaged bilinear Type-II]
+  \label{thm:q-avg}
+  In the unified model $(\phi_{\mathrm{eff}}, \beta)$ with $\tilde{r} = r - \beta$, $T_{\mathrm{eff}} = 1 - \phi_{\mathrm{eff}}$, and hypothetical $q$-aspect $L_{\mathrm{GM}}$:
+  \begin{enumerate}
+    \item \textup{(Exact $\mathrm{HM}\text{-}L^4$ invariance.)} Substituting $r = \tilde{r} + \beta$ and $D = X^{T_{\mathrm{eff}} + \beta}$ against unweighted target $X^{1+\beta}$ cancels $\beta$ identically:
+    \[
+      \frac{3}{4}(\tilde{r} + \beta) + \frac{1-\alpha}{2} + \frac{T_{\mathrm{eff}} + \beta}{4} - (1 + \beta)
+      = \frac{3}{4}\tilde{r} + \frac{1-\alpha}{2} + \frac{T_{\mathrm{eff}}}{4} - 1.
+    \]
+    \item \textup{(Exact $k$-cusp law and activation window.)} For every integer $k \ge 4$, the simultaneous cusp collision $\nu_1(k) = \frac{k\alpha}{T_{\mathrm{eff}}+\beta} = 1$, $\sigma_1 = \sigma_{1,0}$, $\tilde{r}_1(\sigma_{1,0}, k, \mathrm{HLS}) = \tilde{r}_2(\sigma_2, 1, \mathrm{GM}) = \tilde{r}_2(\sigma_2, 1, \mathrm{HLS})$, and $f_{\mathrm{bilin}}(\sigma_{1,0}, \sigma_2) = 0$ occurs along
+    \begin{equation}
+      \label{eq:phi-c}
+      \phi_c(k, \beta) = \frac{(3k - 8) - (5k + 8)\beta}{5k^2 - 5k - 8},
+      \qquad
+      \alpha_k(\beta) = \frac{1 - \phi_c(k, \beta) + \beta}{k},
+    \end{equation}
+    with $\nu_2(k, \beta) = \frac{5(k - 2 - \beta)}{5k - 8 + 5k\beta}$ and $\sigma_2(k, \beta) = \frac{13}{10} - \frac{1}{2\nu_2(k, \beta)}$. This cusp lies strictly inside the GM-over-Huxley strip $\sigma_2 \in (\frac{7}{10}, \frac{3}{4})$ (equivalently $\nu_2 \in (\frac{5}{6}, \frac{10}{11})$) if and only if $\beta \in (\max(0, \beta_{\mathrm{on}}(k)),\, \beta_{\mathrm{off}}(k))$, where
+    \[
+      \beta_{\mathrm{on}}(k) = \frac{k - 6}{10k + 11},\; \phi_c(k, \beta_{\mathrm{on}}) = \frac{5}{10k+11},
+      \qquad
+      \beta_{\mathrm{off}}(k) = \frac{k - 4}{5k + 6},\; \phi_c(k, \beta_{\mathrm{off}}) = \frac{2}{5k+6}.
+    \]
+    In particular: $k = 5, \beta = 0$ recovers $\phi_c = 7/92$; $k = 5, 6$ cross at $(\beta, \phi) = (\frac{37}{595}, \frac{32}{595})$; for $k = 6$, $\beta_{\mathrm{on}}(6) = 0$ and $\beta_{\mathrm{off}}(6) = \phi_c(6, 1/18) = 1/18$; along Model~2's ceiling $\beta = \phi$, $\phi_c(k, \beta_{\mathrm{on}}) - \beta_{\mathrm{on}} = \frac{11-k}{10k+11}$ hits $0$ at $k = 11, \beta = \phi = 5/121$ (Model~3 $\theta = 5/242$); and Model~1a has positive slope $\frac{5k^2 - 10k - 16}{5k^2 - 5k - 8} > 0$ for all $k \ge 4$ (while Model~1b shifts upward as $\frac{7}{92} + 2\theta$).
+    \item \textup{($D_1$ quantization island expansion.)} Along $\phi_{\mathrm{eff}} = \frac{1}{2m}$, $\alpha = \frac{1}{m}$, $\sigma_{1,0} = \frac{3}{4}$, $k = m - 2$,
+    \[
+      \tilde{r}_1\!\left(\tfrac{3}{4}, m - 2, \mathrm{GM}\right) = \max\!\left(\frac{4m + 7}{10m},\; \frac{3(m - 2)}{5m} - \beta\right) < \frac{1}{2} \iff m \ge 8 \text{ and } \beta > \frac{m - 12}{10m},
+    \]
+    expanding Paper~3's finite window $8 \le m \le 11$ to all $m \ge 8$ whenever $\beta \ge 1/10$ (and $m < \frac{12}{1 - 10\beta}$ for $0 < \beta < 1/10$).
+  \end{enumerate}
+\end{theorem}
+
+On a simultaneous trilinear dyadic level set $S = \{(\chi_r, t_r) : |D_i(\frac{1}{2}+it_r, \chi_r)| \asymp N_i^{\sigma_i - 1/2},\; i = 1, 2, 3\}$ with $N_1 N_2 N_3 = X$, $\alpha_1 + \alpha_2 + \alpha_3 = 1$, $\alpha_i > \phi$, and $x_i := \alpha_i(2\sigma_i - 1) \ge \phi$ (from applying HLS to the divisor-bounded complementary product $D_j D_\ell$ of length $X^{1-\alpha_i}$), define:
+\begin{itemize}
+  \item \textbf{T3-pure:} $\Ecal_{\mathrm{pure}} := \max_{\sigma \in \prod [\sigma_{i,0}, 1]} \min(f_{\mathrm{trilin}}, f_{\mathrm{HM}, 1}, f_{\mathrm{HM}, 2}, f_{\mathrm{HM}, 3})$, where $f_{\mathrm{trilin}} = \min(r_1, r_2, r_3) + \sum_{i=1}^3 x_i - 1$ and $f_{\mathrm{HM}, i} = x_i + \frac{3}{4}r_i + \frac{1-\alpha_i}{2} + \frac{1-\phi}{4} - 1$.
+  \item \textbf{T3-paired} (strictly stronger than T3-pure): replaces $\min(r_1, r_2, r_3)$ by $\min(r_1, r_2, r_3, r_{12}, r_{13}, r_{23})$ where $r_{ij} := r(\alpha_i + \alpha_j, \frac{\alpha_i\sigma_i + \alpha_j\sigma_j}{\alpha_i + \alpha_j})$ and appends the three pairwise bounds $f_{\mathrm{HM}, ij} = x_i + x_j + \frac{3}{4}r_{ij} + \frac{\alpha_\ell}{2} + \frac{1-\phi}{4} - 1$.
+  \item \textbf{Literal sum bound ($f_{\mathrm{sum}}$):} replaces $\min(r_1, r_2, r_3)$ by $r_1 + r_2 + r_3$.
+\end{itemize}
+
+\begin{theorem}[Fixed-$q$ Type-III trilinear shatters the {$[1/16, 7/92)$} dead zone]
+  \label{thm:trilinear}
+  In the fixed-$q$ trilinear model (both T3-pure and T3-paired), exact zero-discretization \texttt{Fraction} Bland-rule 3D simplex LP certification over every piecewise-linear cell of $\prod_{i=1}^3 [\sigma_{i,0}, 1]$ proves that Guth--Maynard strictly dominates Huxley across the entire bilinear dead zone $[1/16, 7/92)$, at $\phi = 1/18$, and down to $\phi = 1/20$ paired (and $\phi = 1/22$ pure) on triples $(\alpha_1, \alpha_2, \alpha_3)$ where no $\alpha_i$ is bilinearly admissible for either Huxley or Guth--Maynard (Table~\ref{tab:trilinear}).
+\end{theorem}
+
+\begin{theorem}[Universal failure of the literal product-set bound $f_{\mathrm{sum}}$]
+  \label{thm:fsum-fail}
+  For every $\phi \in (0, 1/5)$ and every $(\alpha_1, \alpha_2, \alpha_3)$ satisfying $\alpha_1 + \alpha_2 + \alpha_3 = 1$ and $\alpha_i \ge 2\phi$ ($i = 1, 2, 3$), the point $(\frac{3}{4}, \frac{3}{4}, \frac{3}{4})$ belongs to $\prod_{i=1}^3 [\sigma_{i,0}, 1]$ and satisfies $L_{\mathrm{mode}}(3/4, \nu) \ge 1/2$ for every $\nu > 0$ and every $\mathrm{mode} \in \{\mathrm{HLS}, \mathrm{Hux}, \mathrm{GM}\}$. Hence $r_i(3/4) \ge \frac{1-\phi}{2}$, forcing simultaneously across all three methods
+  \[
+    f_{\mathrm{sum}}\!\left(\tfrac{3}{4}, \tfrac{3}{4}, \tfrac{3}{4}\right) \ge 1 - \frac{3}{2}\phi > 0,
+    \qquad
+    f_{\mathrm{HM}, i}\!\left(\tfrac{3}{4}\right) \ge \frac{1 - 5\phi}{8} > 0 \quad (i = 1, 2, 3).
+  \]
+\end{theorem}
+
+\section{Proofs of Unified \texorpdfstring{$q$}{q}-Averaging, Trilinear Mechanism, and \texorpdfstring{$f_{\mathrm{sum}}$}{f\_sum} Failure}
+\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:q-avg}]
+(1) Substituting $r = \tilde{r} + \beta$ and $D = X^{T_{\mathrm{eff}} + \beta}$ directly into the $\mathrm{HM}\text{-}L^4$ exponent $\frac{3}{4}r + \frac{1-\alpha}{2} + \frac{1}{4}\log_X D - (1 + \beta)$ yields $\frac{3}{4}\tilde{r} + \frac{1-\alpha}{2} + \frac{T_{\mathrm{eff}}}{4} - 1$, canceling $\beta$ identically.
+
+(2) Set $\ell_1 = k\alpha = T_{\mathrm{eff}} + \beta$ ($\nu_1 = 1$) and $\sigma_1 = \sigma_{1,0} = \frac{1}{2} + \frac{\phi_{\mathrm{eff}}}{2\alpha}$, where both HLS branches meet at $\tilde{r}_1(\sigma_{1,0}, k, \mathrm{HLS}) = k\alpha(2 - 2\sigma_{1,0}) - \beta = T_{\mathrm{eff}} - k\phi_{\mathrm{eff}}$. On $D_2$ ($\ell_2 = 1 - \alpha$, $\nu_2 = \frac{1-\alpha}{T_{\mathrm{eff}}+\beta}$), the two large-value envelopes in $r = \tilde{r} + \beta$ are
+\begin{align*}
+  r_{\mathrm{HLS}}(\sigma_2, 1 - \alpha) &= \max\bigl((1 - \alpha)(2 - 2\sigma_2),\; (T_{\mathrm{eff}} + \beta) + (1 - \alpha)(1 - 2\sigma_2)\bigr), \\
+  r_{\mathrm{GM}}(\sigma_2, 1 - \alpha) &= \max\bigl((1 - \alpha)(2 - 2\sigma_2),\; (1 - \alpha)\bigl(\tfrac{18}{5} - 4\sigma_2\bigr),\; (T_{\mathrm{eff}} + \beta) + (1 - \alpha)\bigl(\tfrac{12}{5} - 4\sigma_2\bigr)\bigr).
+\end{align*}
+At the cusp collision where GM's second branch meets HLS's second branch ($r_2 = (1 - \alpha)(\frac{18}{5} - 4\sigma_2) = (T_{\mathrm{eff}} + \beta) + (1 - \alpha)(1 - 2\sigma_2)$), solving gives
+\[
+  2\sigma_2(1 - \alpha) = \frac{13}{5}(1 - \alpha) - (T_{\mathrm{eff}} + \beta) \implies \sigma_2 = \frac{13}{10} - \frac{1}{2\nu_2}.
+\]
+Equating $\tilde{r}_1 = T_{\mathrm{eff}} - k\phi_{\mathrm{eff}}$ with $\tilde{r}_2 = r_2 - \beta = T_{\mathrm{eff}} + (1 - \alpha)(1 - 2\sigma_2)$ alongside $f_{\mathrm{bilin}} = \tilde{r}_1 + k\alpha(2\sigma_{1,0} - 1) + (1 - \alpha)(2\sigma_2 - 1) - 1 = 0$ solves cleanly to~\eqref{eq:phi-c}, $\alpha_k(\beta) = \frac{1 - \phi_c + \beta}{k}$, and $\nu_2(k, \beta) = \frac{5(k - 2 - \beta)}{5k - 8 + 5k\beta}$. Restricting $\sigma_2(k,\beta) \in (\frac{7}{10}, \frac{3}{4})$ (i.e., $\nu_2(k,\beta) \in (\frac{5}{6}, \frac{10}{11})$) yields the exact window endpoints $\beta_{\mathrm{on}}(k) = \frac{k - 6}{10k + 11}$ and $\beta_{\mathrm{off}}(k) = \frac{k - 4}{5k + 6}$. In Model~1a ($\phi_{\mathrm{eff}} = \phi - \theta$, $\beta = \theta$), $\phi_c^{(1a)}(k, \theta) = \phi_c(k, \theta) + \theta$ has positive slope $\frac{5k^2 - 10k - 16}{5k^2 - 5k - 8} > 0$ for every $k \ge 4$.
+
+(3) Along $\phi_{\mathrm{eff}} = \frac{1}{2m}$, $\alpha = \frac{1}{m}$, $\sigma_{1,0} = \frac{3}{4}$, and $\ell_1 = \frac{m-2}{m}$, the three branches of $r_{\mathrm{GM}}(\frac{3}{4}, \frac{m-2}{m}) - \beta$ evaluate to $\frac{m-2}{2m} - \beta < \frac{1}{2}$, $\frac{3(m-2)}{5m} - \beta$, and $\bigl(1 - \frac{1}{2m} + \beta\bigr) + \frac{m-2}{m}\bigl(\frac{12}{5} - 3\bigr) - \beta = \frac{4m+7}{10m}$. Since $\frac{4m+7}{10m} < \frac{1}{2} \iff m \ge 8$ and $\frac{3(m-2)}{5m} - \beta < \frac{1}{2} \iff \beta > \frac{m-12}{10m}$, the equivalence follows. All identities are asserted in exact \texttt{Fraction} arithmetic for $k = 4\dots 14$ and $m = 7\dots 15$ inside \texttt{verify\_\allowbreak paper7.py}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:trilinear}]
+In \texttt{verify\_\allowbreak paper7.py}, we partition $\prod_{i=1}^3 [\sigma_{i,0}, 1]$ into exact piecewise-linear polyhedral cells on which every $\max$-branch of $r_1, r_2, r_3$ (and $r_{12}, r_{13}, r_{23}$ under T3-paired) and $\min$ term is linear. On every non-empty cell we solve the resulting linear program using exact \texttt{fractions.\allowbreak Fraction} Bland-rule two-phase simplex (asserting primal feasibility and dual reduced-cost optimality on every final tableau, with zero floating-point tolerances).
+
+To understand why Type-III breaks the fixed-$q$ bilinear tie $\sigma_2 = 3/4$: at $\phi = 1/16$ and $(\alpha_1, \alpha_2, \alpha_3) = (17/100, 19/50, 9/20)$, pairing $D_2$ ($\alpha_2 = 0.38$) with $D_{13}$ ($\alpha_{13} = 0.62$) in bilinear Type-II imposes only $x_{13} \ge \phi = 1/16$, letting $(\sigma_1, \sigma_2)$ drift to $\sigma_2 = 3/4$ where Huxley matches Guth--Maynard. Splitting $0.62 = 0.17 + 0.45$ simultaneously enforces $x_1 \ge 1/16$ and $x_3 \ge 1/16$, trapping the Guth--Maynard optimum at the triple collision vertex $r_1 = r_2 = r_3 = 5/8$ with $(\sigma_1, \sigma_2, \sigma_3) = (\frac{93}{136}, \frac{4273}{6080}, \frac{97}{144})$. Here $D_2^2$ ($\nu_2 = \frac{304}{375} \in (\frac{2}{3}, \frac{5}{6})$) lies strictly inside the Guth--Maynard advantage strip $\sigma_2 > 7/10$ while $D_1^5$ and $D_3^2$ stay on HLS, giving $\Ecal_{\mathrm{GM,pure}} = -\frac{17}{8000} < 0$. Because adding pairwise bounds only lowers the minimax excess ($\Ecal_{\mathrm{paired}} \le \Ecal_{\mathrm{pure}}$), Guth--Maynard stays $\le -\frac{17}{8000} < 0$ under T3-paired, whereas Huxley fails at the explicit witness $(\frac{18}{25}, \frac{3}{4}, \frac{71}{100})$ with all seven T3-paired constraints $\ge +\frac{113}{10000} > 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fsum-fail}]
+For $0 < \phi < 1/5$ and $\alpha_i \ge 2\phi$, we have $\sigma_{i,0} = \frac{1}{2} + \frac{\phi}{2\alpha_i} \le \frac{3}{4} < 1$, so $(\frac{3}{4}, \frac{3}{4}, \frac{3}{4}) \in \prod_{i=1}^3 [\sigma_{i,0}, 1]$. Evaluating normalized exponents at $\sigma = 3/4$ gives $L_{\mathrm{HLS}}(\frac{3}{4}, \nu) = \max(\frac{\nu}{2},\; 1 - \frac{\nu}{2}) \ge \frac{1}{2}$ for every $\nu > 0$, whence $L_{\mathrm{Hux}}(\frac{3}{4}, \nu) \ge \frac{1}{2}$ and $L_{\mathrm{GM}}(\frac{3}{4}, \nu) = \max(\frac{\nu}{2},\; \frac{3}{5}\nu,\; 1 - \frac{3}{5}\nu) \ge \frac{1}{2}$ identically for all $\nu > 0$. Taking $k = 1$ ($\nu = \frac{\alpha_i}{1-\phi}$) yields $r_i(\frac{3}{4}) = (1 - \phi) L_{\mathrm{mode}}(\frac{3}{4}, \frac{\alpha_i}{1-\phi}) \ge \frac{1-\phi}{2}$ simultaneously for HLS, Huxley, and Guth--Maynard. At $\sigma = (\frac{3}{4}, \frac{3}{4}, \frac{3}{4})$, $x_1 + x_2 + x_3 = \frac{1}{2}(\alpha_1 + \alpha_2 + \alpha_3) = \frac{1}{2}$, yielding $f_{\mathrm{sum}}(\frac{3}{4}, \frac{3}{4}, \frac{3}{4}) \ge 3\bigl(\frac{1-\phi}{2}\bigr) + \frac{1}{2} - 1 = 1 - \frac{3}{2}\phi > 0$ and $f_{\mathrm{HM}, i}(\frac{3}{4}) \ge \frac{\alpha_i}{2} + \frac{3(1-\phi)}{8} + \frac{1-\alpha_i}{2} + \frac{1-\phi}{4} - 1 = \frac{1 - 5\phi}{8} > 0$.
+\end{proof}
+
+\section{Certified Tables, Exact Obstructions, and Open Problems}
+\label{sec:tables}
+
+Every rational value in Tables~\ref{tab:cusps}--\ref{tab:trilinear} is certified in exact \texttt{fractions.\allowbreak Fraction} arithmetic by \texttt{bash reproduce.sh} (\texttt{verify\_\allowbreak paper7.py}, \texttt{tables/\allowbreak frontier7\_\allowbreak results.json}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Part~1 (conditional on $q$-aspect $L_{\mathrm{GM}}$): exact \texttt{Fraction} 2D-LP verification of $k$-cusp onset ($k = 6\dots 11$) and dead-zone elimination witnesses in Model~2 ($\beta = \theta$) / Model~3 ($\beta = 2\theta$).}
+  \label{tab:cusps}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}cccccc|ccccc@{}}
+    \toprule
+    $k$ & $\beta$ & $\phi_c(k,\beta)$ & $\mathrm{Hux}(\phi_c)$ & $\mathrm{GM}(\phi_c)$ & $\mathrm{GM}(\phi_c + 2\cdot 10^{-4})$ & DZ $\phi$ & $\beta$ & $\alpha$ & $\mathrm{Hux}$ & $\mathrm{GM}$ \\
+    \midrule
+    6 & $1/200$ & $981/14200$ ($0.0691$) & $+1/800$ & $0$ & $-71/150000$ & $1/16$ & $3/100$ & $129/800$ & $+71/9600$ & $-1/4000$ \\
+    7 & $3/200$ & $2471/40400$ ($0.0612$) & $+43/80800$ & $0$ & $-101/175000$ & $1/16$ & $3/100$ & $7/50$ & $+1/1400$ & $-33/4000$ \\
+    8 & $1/40$ & $37/680$ ($0.0544$) & $+11/21760$ & $0$ & $-17/25000$ & $1/18$ & $1/30$ & $1/8$ & $+11/5760$ & $0$ \\
+    9 & $4/125$ & $2163/44000$ ($0.0492$) & $+29/88000$ & $0$ & $-22/28125$ & $1/18$ & $5/132$ & $1/8$ & $+17/12672$ & $-1/220$ \\
+    10 & $19/500$ & $4949/110500$ ($0.0448$) & $+109/442000$ & $0$ & $-221/250000$ & $1/18$ & $1/20$ & $7/50$ & $+37/6300$ & $-11/3000$ \\
+    11 & $43/1000$ & $22291/542000$ ($0.0411$) & $+203/1084000$ & $0$ & $-271/275000$ & & & & & \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Part~2 (fixed-$q$ Type-III): exact zero-discretization \texttt{Fraction} 3D simplex LP winners across the entire $[1/16, 7/92)$ dead zone and down to $1/20$ paired / $1/22$ pure.}
+  \label{tab:trilinear}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llllllc@{}}
+    \toprule
+    $\phi$ & $(\alpha_1, \alpha_2, \alpha_3)$ & Pure Hux $\max$ & Pure GM $\max$ & Paired Hux witness $\ge$ & Active GM $D_2$ ($k=2$) & Pure / Paired Win \\
+    \midrule
+    $1/16$ & $(17/100, 19/50, 9/20)$ & $+27/2000$ ($+0.0135$) & $-17/8000$ ($-0.0021$) & $+113/10000$ ($+0.0113$) & $\sigma_2=\frac{4273}{6080}, \nu_2=\frac{304}{375}$ & Yes / Yes \\
+    $1/15$ & $(17/100, 39/100, 11/25)$ & $+17/1500$ ($+0.0113$) & $-7/1500$ ($-0.0047$) & $+353/37500$ ($+0.0094$) & $\sigma_2=\frac{46}{65}, \nu_2=\frac{117}{140}$ & Yes / Yes \\
+    $1/14$ & $(19/100, 39/100, 21/50)$ & $+19/1750$ ($+0.0109$) & $-57/14000$ ($-0.0041$) & $+23/3500$ ($+0.0066$) & $\sigma_2=\frac{7753}{10920}, \nu_2=\frac{21}{25}$ & Yes / Yes \\
+    $3/40$ & $(21/100, 9/25, 43/100)$ & $+13/1200$ ($+0.0108$) & $-3/1000$ ($-0.0030$) & $+11/2500$ ($+0.0044$) & $\sigma_2=\frac{169}{240}, \nu_2=\frac{144}{185}$ & Yes / Yes \\
+    $1/18$ & $(4/25, 39/100, 9/20)$ & $+13/1080$ ($+0.0120$) & $-13/9000$ ($-0.0014$) & $+299/45000$ ($+0.0066$) & $\sigma_2=\frac{379}{540}, \nu_2=\frac{351}{425}$ & Yes / Yes \\
+    $1/20$ & $(13/100, 2/5, 47/100)$ & $+1/140$ ($+0.0071$) & $-1/200$ ($-0.0050$) & $+1/2500$ ($+0.0004$) & $\sigma_2=\frac{57}{80}, \nu_2=\frac{16}{19}$ & Yes / Yes \\
+    $1/10$ & $(1/5, 2/5, 2/5)$ & $0$ ($0.0000$) & $-1/50$ ($-0.0200$) & $0$ ($0.0000$) & $\sigma_2=\frac{3}{4}, \nu_2=\frac{8}{9}$ & Hux ties 0; GM $-0.02$ \\
+    \midrule
+    \multicolumn{7}{l}{Extra \textbf{T3-pure} wins in JSON: $\phi=1/16,(31/100,31/100,19/50)$ ($+1/1200$ vs $-71/6000$); $\phi=1/22,(1/5,17/50,23/50)$ ($+13/16500$ vs $-1/1980$).} \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+We record four clear obstructions and four open problems:
+\begin{itemize}
+  \item \emph{Obstructions:} (i) No unconditional full $q$-aspect $L_{\mathrm{GM}}$ bound currently exists; (ii) fixed-$T$ averaging (Models~1a/1b) pushes $\phi_c$ upward; (iii) cusp activation $\phi_c(k,\beta)$ alone does not prevent Huxley catch-up at larger $\phi$ (e.g., $\phi=1/16, \beta=1/50, \alpha=19/140$ gives $\mathrm{Hux}=-1/280, \mathrm{GM}=-17/2800$); (iv) isolated Type-III wins do not by themselves lower Grimmelt's $\phi_{\mathrm{a.a.}} = 1/18$ without re-optimizing Harman's Buchstab polytope across all remaining bilinear gaps and replacing $L_{\mathrm{GM}}$ by a proved fixed-$q$ character bound.
+  \item \emph{Open questions:} (1) Exact rational infimum $\phi_c^{(\mathrm{III,pure})}$ and $\phi_c^{(\mathrm{III,paired})}$ (certified $\le 1/20$ paired, $\le 1/22$ pure; scans at $\phi \le 1/24$ returned $0$ pure wins); (2) extending Theorem~\ref{thm:fsum-fail} to the boundary strip $\min_i \alpha_i \in (\phi, 2\phi)$; (3) proving or refuting the hypothetical $q$-aspect Guth--Maynard bound with $D = Q^2 T$; (4) integrating T3-paired triples into Grimmelt's inner Buchstab polytope $\rho_2^-$.
+\end{itemize}
+
+\section*{Funding}
+This research received no external grant support and was conducted as self-funded independent research.
+
+\section*{Declaration of Competing Interest}
+The author declares no competing financial or personal interests.
+
+\section*{Data Availability}
+Complete verification scripts (\texttt{verify\_\allowbreak paper7.py}, \texttt{reproduce.sh}) and certified JSON tables (\texttt{tables/\allowbreak frontier7\_\allowbreak results.json}) are preserved alongside this paper at \href{https://github.com/Canoir/goldbach-frontier-preprints}{\texttt{https://\allowbreak github.com/\allowbreak Canoir/\allowbreak goldbach-frontier-preprints}}.
+
+\section*{AI-Assisted Research and Software Disclosure}
+AI mathematical and coding assistants were utilized to help check piecewise-linear LP formulations, implement the exact rational Bland-rule 3D simplex solver, and format the manuscript in \LaTeX. The author originated and directed the research program, audited every proof and certified table, and takes full scientific responsibility for every claim in this manuscript.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

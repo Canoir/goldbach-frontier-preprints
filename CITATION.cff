@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "Goldbach Frontier Preprints: Algebraic, Sieve, and Short-Interval Obstructions and Reproducibility Suites"
-message: "If you use any of these four preprints, certified v2 addenda, proofs, or verification suites, please cite the corresponding Zenodo preprint DOI below."
+message: "If you use any of these seven preprints, certified v2 addenda, Lean 4 proofs, or verification suites, please cite the corresponding Zenodo preprint DOI below."
 type: software
 authors:
   - family-names: Vahedi
@@ -8,8 +8,8 @@ authors:
     orcid: "https://orcid.org/0009-0006-4036-7052"
     affiliation: "Independent Researcher"
     email: "work.vahedi@gmail.com"
-date-released: "2026-12-18"
-version: "v2"
+date-released: "2026-12-19"
+version: "3.0.0"
 doi: "10.5281/zenodo.25382725"
 identifiers:
   - type: doi
@@ -42,6 +42,24 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25397949"
     description: "Paper 4 Concept DOI on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.25407145"
+    description: "Paper 5 v1 DOI on Zenodo (Higher-Dimensional Polytopes and theta = 9/20 in Ford-Maynard Sieve)"
+  - type: doi
+    value: "10.5281/zenodo.25407144"
+    description: "Paper 5 Concept DOI on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.25407368"
+    description: "Paper 6 v1 DOI on Zenodo (Higher p-adic Frobenius Slopes and Higher Teichmuller Twists)"
+  - type: doi
+    value: "10.5281/zenodo.25407367"
+    description: "Paper 6 Concept DOI on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.25407445"
+    description: "Paper 7 v1 DOI on Zenodo (q-Averaged Guth-Maynard Cusp Cascades and Trilinear Shattering)"
+  - type: doi
+    value: "10.5281/zenodo.25407444"
+    description: "Paper 7 Concept DOI on Zenodo"
 url: "https://orcid.org/0009-0006-4036-7052"
 repository-code: "https://github.com/Canoir/goldbach-frontier-preprints"
 license: "MIT"
@@ -91,3 +109,30 @@ references:
     year: 2026
     doi: "10.5281/zenodo.25397950"
     url: "https://zenodo.org/records/25397950"
+  - type: article
+    title: "Exact Higher-Dimensional Polytopes and Breaking theta = 4/9 to theta = 9/20 in the Anchored Ford-Maynard Prime-Producing Sieve"
+    authors:
+      - family-names: Vahedi
+        given-names: Amir Hossein
+        orcid: "https://orcid.org/0009-0006-4036-7052"
+    year: 2026
+    doi: "10.5281/zenodo.25407145"
+    url: "https://zenodo.org/records/25407145"
+  - type: article
+    title: "Higher p-adic Frobenius Slopes, the Half-Slope Theorem, and Sharp Unit-Root Thresholds for Higher Teichmuller Twists on F_{p^r}[T^p]-Cosets"
+    authors:
+      - family-names: Vahedi
+        given-names: Amir Hossein
+        orcid: "https://orcid.org/0009-0006-4036-7052"
+    year: 2026
+    doi: "10.5281/zenodo.25407368"
+    url: "https://zenodo.org/records/25407368"
+  - type: article
+    title: "Beyond Fixed-Modulus Bilinear Type-II Limits: Unified q-Averaged Guth-Maynard Cusp Cascades and Fixed-Modulus Trilinear Shattering of the [1/16, 7/92) Dead Zone"
+    authors:
+      - family-names: Vahedi
+        given-names: Amir Hossein
+        orcid: "https://orcid.org/0009-0006-4036-7052"
+    year: 2026
+    doi: "10.5281/zenodo.25407445"
+    url: "https://zenodo.org/records/25407445"

@@ -1,0 +1,344 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Higher p-adic Frobenius Slopes, the Half-Slope Theorem, and Sharp Unit-Root Thresholds for Higher Teichmuller Twists on Derivative-Constant Cosets},
+  pdfauthor={Amir Hossein Vahedi}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pfrak}{\mathfrak{p}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Lcal}{\mathcal{L}}
+
+\begin{document}
+
+\title[Higher $p$-adic Slopes and Teichm\"uller Twists on {$\F_{p^r}[T^p]$}-Cosets]{%
+  Higher $p$-adic Frobenius Slopes, the Half-Slope Theorem, and Sharp Unit-Root Thresholds
+  for Higher Teichm\"uller Twists on $\F_{p^r}[T^p]$-Cosets}
+
+\author{Amir Hossein Vahedi}
+\address{Independent Researcher; ORCID: \href{https://orcid.org/0009-0006-4036-7052}{\texttt{0009-0006-4036-7052}}; GitHub: \href{https://github.com/canoir}{\texttt{https://github.com/canoir}}}
+\email{work.vahedi@gmail.com}
+\date{\today}
+
+\subjclass[2020]{Primary 11T55; Secondary 11T06, 11L40, 14F20, 14G15}
+\keywords{Polynomial rings over finite fields, Newton polygons, Frobenius slopes, Teichm\"uller character, Stickelberger theorem, Cartier--Manin operator, Hasse--Witt matrix}
+
+\begin{abstract}
+In~\cite{Vahedi2026Paper4}, rectangular exterior-power Cartier rank collapse forced universal zero unit-root slopes modulo~$\pfrak$ for Teichm\"uller character sums along derivative-constant cosets $\mathcal{C}_{f_0} = \{f_0 + g^p : \deg g < d\}$ ($d = \lceil n/p \rceil$) across all odd primes $p \ge 3$ and all degrees $n \ge 2$. We investigate the two quantitative refinements left open: (1) higher $p$-adic valuations and Newton-polygon slopes ($v_p > 0$) over $\F_{3^r}[T]$ and $\F_{p^r}[T]$, and (2) higher Teichm\"uller twists $\omega^j$ ($2 \le j \le p - 2$) for primes $p \ge 5$.
+
+We prove six unconditional theorems. First, $v_{\pfrak}(S_m(f_0; \omega)) \ge 1 + v_p(m)$ holds universally for every odd prime $p$, $q = p^r$, $n \ge 2$, and $m \ge 1$ (in particular $9 \mid S_3$ and $27 \mid S_9$ at $p = 3$). Second, an exact cyclotomic Stickelberger--Ax--Katz bound gives $v_{\pfrak}(S(D/\F_q; \omega^j)) \ge r \max(0, \lceil d/M - j/(p-1) \rceil)$ for any degree-$M$ polynomial $D$. Third, combining Stickelberger's cyclic digit shift with $[u^{(p-1)\mathbf{1}}]D = 0$ yields the Half-Slope Theorem $v_{\pfrak}(S_1(f_0/\F_{p^r}; \omega)) \ge \lceil r/2 \rceil$ whenever $M \le (p-1)d$, forcing all Frobenius slopes $\ge 1/2$ and $v_p(S_p) \ge \lceil p/2 \rceil + 1$ via Girard--Waring ($27 \mid S_3$ unconditionally for $p = 3, n \le 6$). Fourth, extending Stickelberger--Cartier elimination at $p = 3, r = 3$ proves $v_3(S_1(f_0/\F_{27})) \ge 2$ unconditionally for all $2 \le n \le 12$, breaking sharply at $d = 5, M = 13$ ($n = 14$). Fifth, an equivariant Katz--Dwork projector isolates $\Psi_{D^j}^{(p)} = \Lambda_p^{(u)} \circ M_{D^j}$ in the $z^{p-2-j}$-eigenspace for all $1 \le j \le p - 2$. Sixth, we prove the sharp degree-vanishing threshold $jM < (p-1)d$, establish $100\%$ unit-root non-vanishing on $d = 1, j M_{\max} = p - 1$ starting at $n_{\min}(p,j) = 1 + \lceil (p-1)/j \rceil$ (first triple $(5,3,2)$; first non-quadratic $(5,3,3)$), and show $Q^j \in \im(d/dY) \iff (f_0')^j \in \im(d/dT)$, explaining generic loss of Cartier rank collapse when $j \ge 2$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+In~\cite{Vahedi2026Paper1,Vahedi2026Paper4}, inspired by small-$q$ limitations of the large-$q$ polynomial Chowla--M\"obius machinery~\cite{SawinShusterman2022}, derivative-constant cosets
+\[
+  \mathcal{C}_{f_0} := \bigl\{ f_0(T) + g(T)^p : g \in \F_q[T],\; \deg g < d \bigr\},
+  \qquad d = d(n) := \left\lceil \frac{n}{p} \right\rceil,
+\]
+were analyzed via the discriminant polynomial $D(u) := \disc(f_0 + g^p) \in \F_q[u_0, \dots, u_{d-1}]$ of total degree at most $M = \deg f_0' \le M_{\max}(n)$ ($M_{\max}(n) = n - 2$ when $p \mid n$, $M_{\max}(n) = n - 1$ otherwise, and always $M \le p d - 2$ whenever $f_0' \neq 0$). Let $p \ge 3$ be an odd prime, $q = p^r$ ($r \ge 1$), $\Ocal := \Z[\zeta_{p-1}]$, $\omega : \F_p^\times \xrightarrow{\sim} \mu_{p-1}(\Z_p^\times)$ the Teichm\"uller character ($\omega(0) = 0$), and $\pfrak \subset \Ocal$ the unique prime ideal above $p$ with $\omega(x) \equiv x \pmod{\pfrak}$ (note $\Ocal_\pfrak = \Z_p$ is unramified, so $v_\pfrak = v_p$). For $1 \le j \le p - 2$ and $m \ge 1$, define
+\begin{equation}
+  \label{eq:Sm-def}
+  S_m(f_0; \omega^j) := \sum_{u \in \F_{q^m}^d} \omega\!\bigl(N_{\F_{q^m}/\F_p}(D(u))\bigr)^j \in \Ocal,
+\end{equation}
+with $L$-function $L(U_{f_0}/\F_q, \Lcal_{\omega^j \circ N_{\F_q/\F_p}(D)}; T) = \exp\bigl(\sum_{m \ge 1} S_m(f_0; \omega^j)\frac{T^m}{m}\bigr)$ on $U_{f_0} := \{D(u) \neq 0\} \subset \A^d_{\F_q}$ (complement convention: affine sum; notice in~\cite{Pellet1878,Swan1962} for $p = 3$ and $j = 1$, $\omega = \chi_2$ and $S_m(f_0) = \sum_{\deg g < d} \mu(f_0 + g^3) = (-1)^n S_m(f_0; \omega)$).
+
+Theorem~1.4 of~\cite{Vahedi2026Paper4} proved $L(U_{f_0}/\F_q, \Lcal_{\omega \circ N(D)}; T) \equiv 1 \pmod{\pfrak}$ unconditionally for all odd $p \ge 3$, $r \ge 1$, and $n \ge 2$ (zero unit-root slopes, i.e., $v_\pfrak(S_m(f_0; \omega)) \ge 1$). Two natural frontiers remain:
+\begin{enumerate}
+  \item \emph{Higher $p$-adic slopes ($v_p > 0$):} For $j = 1$ (especially $p = 3$), does the minimal valuation $\kappa(n) := \min_{f_0} v_3(S_1(f_0))$ grow with $n$, and do all Newton polygon slopes obey a positive universal lower bound (e.g., $\ge 1/2$)? Notice naive Ax--Katz~\cite{Ax1964,Katz1971} on $z^2 - D(u) = 0$ gives $0$ for all $n \ge 4$.
+  \item \emph{Higher Teichm\"uller twists $\omega^j$ ($2 \le j \le p - 2$):} For $p \ge 5$, when does $L(\omega^j; T) \equiv 1 \pmod{\pfrak}$ hold universally, what happens to Anderson--Cartier rank collapse~\cite{Anderson2000,Vahedi2026Paper4} for $D^j$, and where are the minimal counterexamples with unit-root slope $v_\pfrak = 0$?
+\end{enumerate}
+
+\subsection{Statement of Main Theorems}
+
+\begin{theorem}[Logarithmic-derivative divisibility for all odd primes]
+  \label{thm:logderiv}
+  For every odd prime $p \ge 3$, every $q = p^r$ ($r \ge 1$), every integer $n \ge 2$, every monic $f_0 \in \F_q[T]$ of degree $n$, and every integer $m \ge 1$,
+  \[
+    v_\pfrak\bigl(S_m(f_0; \omega)\bigr) \ge 1 + v_p(m).
+  \]
+  In particular, for $p = 3$ and every monic $f_0 \in \F_{3^r}[T]$, $v_3(S_m(f_0)) \ge 1 + v_3(m)$, so $9 \mid S_3(f_0)$ and $27 \mid S_9(f_0)$ unconditionally.
+\end{theorem}
+
+\begin{theorem}[Exact Stickelberger--Ax--Katz bound for $\omega^j$ over $\F_{p^r}$]
+  \label{thm:stickelberger-ak}
+  Let $p \ge 3$ be an odd prime, $q = p^r$ ($r \ge 1$), $d \ge 1$, $j \in \{1, \dots, p - 2\}$, and let $D(u) \in \F_q[u_1, \dots, u_d]$ be any polynomial of total degree $M \ge 1$. Then
+  \[
+    v_\pfrak\bigl(S(D/\F_q; \omega^j)\bigr) \ge r \cdot \max\!\left(0,\; \left\lceil \frac{d}{M} - \frac{j}{p - 1} \right\rceil\right).
+  \]
+  In particular, whenever $j M < (p - 1) d$, we have $v_\pfrak(S(D/\F_q; \omega^j)) \ge r$ (i.e., $q \mid S(D/\F_q; \omega^j)$ in $\Ocal_\pfrak = \Z_p$).
+\end{theorem}
+
+\begin{theorem}[Half-Slope Theorem at $M \le (p - 1)d$ via Stickelberger + Cartier]
+  \label{thm:half-slope}
+  Let $p \ge 3$ be odd, $q = p^r$ ($r \ge 1$), $d \ge 1$, and let $D(u) \in \F_q[u_1, \dots, u_d]$ be any polynomial of total degree $M \le (p - 1) d$ satisfying $[u^{(p-1)\mathbf{1}}] D(u) = 0$. Then
+  \[
+    v_\pfrak\bigl(S(D/\F_q; \omega)\bigr) \ge \left\lceil \frac{r}{2} \right\rceil.
+  \]
+\end{theorem}
+
+\begin{corollary}[Global slopes $\ge 1/2$ and exact $v_p(S_p) \ge \lceil p/2 \rceil + 1$ for small degrees]
+  \label{cor:half-slope}
+  For every odd prime $p \ge 3$, every $r \ge 1$, and every monic $f_0 \in \F_{p^r}[T]$ of degree $n \ge 2$ with $\deg f_0' \le (p - 1)\lceil n/p \rceil$ (all $2 \le n \le 6$ for $p = 3$ and all $2 \le n \le 2p$ for $p \ge 5$), without genericity assumptions:
+  \begin{enumerate}
+    \item $v_\pfrak(S_1(f_0/\F_{p^r}; \omega)) \ge \lceil r/2 \rceil$.
+    \item Over $\F_p[T]$, every uncancelled reciprocal zero or pole $\alpha_i$ of $L(U_{f_0}/\F_p, \Lcal_{\omega(D)}; T)$ has Newton-polygon slope $v_\pfrak(\alpha_i) \ge 1/2$.
+    \item Over $\F_p[T]$, $v_\pfrak(S_p(f_0; \omega)) \ge \lceil p/2 \rceil + 1$; in particular, $27 \mid S_3(f_0)$ unconditionally for $p = 3$ and all $2 \le n \le 6$.
+  \end{enumerate}
+\end{corollary}
+
+\begin{theorem}[Extended $r = 3$ Stickelberger--Cartier theorem for $p = 3$, $2 \le n \le 12$]
+  \label{thm:r3-ext}
+  For every degree $2 \le n \le 12$ and every monic $f_0 \in \F_{27}[T]$ of degree $n$ (with no squarefree or genericity hypotheses),
+  \[
+    v_3\bigl(S_1(f_0/\F_{27})\bigr) \ge 2.
+  \]
+\end{theorem}
+
+\begin{theorem}[Equivariant Katz--Dwork operator $\Psi_{D^j}^{(p)}$ for $1 \le j \le p - 2$]
+  \label{thm:psi-Dj}
+  Let $p \ge 5$ be prime, $q = p^r$, $n \ge 2$, $f_0 \in \F_q[T]$ monic of degree $n$, $D(u) = \disc(f_0 + g^p)$, and $j \in \{1, \dots, p - 2\}$. On the cyclic cover $z^{p-1} - D(u) = 0$ over $\F_q$, the Katz--Dwork operator $\widetilde{\Psi}^{(p)} := \Lambda_p^{(z,u)} \circ M_{(z^{p-1} - D(u))^{p-1}}$ preserves the residue class $a \equiv a_0 := p - 2 - j \pmod{p - 1}$ (dual to $\omega^j$). On this eigenspace:
+  \begin{enumerate}
+    \item Every higher layer $z^{a_0 + m(p-1)} \F_q[u]$ ($m \ge 1$) maps strictly downward in $z$-degree.
+    \item On $z^{a_0}\F_q[u]$ ($m = 0$), the unique surviving term of $(z^{p-1} - D)^{p-1} \equiv \sum_{t=0}^{p-1} z^{(p-1)(p-1-t)} D^t \pmod{p}$ is $t = j$, acting on $\F_q[u]$ via $\Psi_{D^j}^{(p)} := \Lambda_p^{(u)} \circ M_{D^j}$.
+    \item Consequently,
+    \[
+      L\bigl(U_{f_0}/\F_q,\, \Lcal_{\omega^j \circ N_{\F_q/\F_p}(D)}; T\bigr)^{(-1)^{d+1}}
+      \equiv \det\bigl(1 - T\,(\Psi_{D^j}^{(p)})^r\bigr) \pmod{\pfrak},
+    \]
+    and at $q = p$, $S_1(f_0; \omega^j) \equiv (-1)^d \Tr(\Psi_{D^j}^{(p)}) \pmod{\pfrak}$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Degree-vanishing threshold, derivative-image equivalence, and $d = 1$ sharpness]
+  \label{thm:higher-j}
+  Let $p \ge 5$ be prime, $q = p^r$, $n \ge 2$, $f_0 \in \F_q[T]$ monic of degree $n$ with $f_0' \neq 0$ of degree $M \le M_{\max}(n)$, $d = \lceil n/p \rceil$, and $j \in \{1, \dots, p - 2\}$.
+  \begin{enumerate}
+    \item \textup{(Degree-vanishing threshold.)} If $j M < (p - 1) d$, then $\Psi_{D^j}^{(p)}|_{U_0 \to U_0} = \mathbf{0}$, every $U_{k_2}$ ($k_2 \ge 1$) maps strictly into $\bigoplus_{k_1 < k_2} U_{k_1}$, $\det(1 - T\Psi_{D^j}^{(p)}) = 1$, $L(U_{f_0}/\F_q, \Lcal_{\omega^j \circ N(D)}; T) \equiv 1 \pmod{\pfrak}$, and $v_\pfrak(S_1(f_0/\F_{p^r}; \omega^j)) \ge r$.
+    \item \textup{(Derivative-image equivalence and conditional rank collapse.)} With $Q(Y) \in \im(d/dY)$ defined by $f_0'(T)^p = c^p Q(T^p)$ as in~\cite{Vahedi2026Paper4},
+    \[
+      Q(Y)^j \in \im(d/dY) \iff (f_0'(T))^j \in \im(d/dT).
+    \]
+    Whenever $(f_0')^j \in \im(d/dT)$ and $jM \le p d - 2$, rectangular exterior-power rank collapse applies to $D^j$, forcing $\rk C_{d+k_1, d+k_2}^{(p)}((Q^j)_S) \le d - 2 - (k_1 - k_2)$ ($k_1 \ge k_2$), nilpotency of $\Psi_{D^j}^{(p)}$, and $L(U_{f_0}/\F_q, \Lcal_{\omega^j \circ N(D)}; T) \equiv 1 \pmod{\pfrak}$.
+    \item \textup{(Exact $d = 1$ boundary sharpness.)} For $2 \le j \le p - 2$, the least degree $n$ with $j M_{\max}(n) \ge (p - 1) d(n)$ is
+    \[
+      n_{\min}(p, j) = 1 + \left\lceil \frac{p - 1}{j} \right\rceil \in \left[3,\; \frac{p + 1}{2}\right]
+    \]
+    (having $d = 1$ and $p \nmid n_{\min}$). Whenever $d = 1$ and $j M_{\max} = p - 1$, every monic $f_0 \in \F_p[T]$ with $\deg f_0' = M_{\max}$ satisfies $S_1(f_0; \omega^j) \equiv -(\lc D)^j \not\equiv 0 \pmod{\pfrak}$, hence has unit-root slope $v_\pfrak = 0$.
+  \end{enumerate}
+\end{theorem}
+
+\section{Proofs of the \texorpdfstring{$p$-adic}{p-adic} Valuation and Half-Slope Theorems}
+\label{sec:padic-proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:logderiv}]
+By Theorem~1.4(2) of~\cite{Vahedi2026Paper4}, $L(T) := L(U_{f_0}/\F_q, \Lcal_{\omega \circ N(D)}; T) \equiv 1 \pmod{\pfrak}$ inside $1 + T\Ocal_\pfrak[[T]]$. Because $p \nmid (p - 1)$, $\Ocal_\pfrak = \Z_p$ is unramified over $\Z_p$ with $\pfrak \Ocal_\pfrak = p\Z_p$, so $L(T) = 1 + p R(T)$ with $R(T) \in T\Z_p[[T]]$. Taking logarithmic derivatives yields
+\[
+  \sum_{m \ge 1} S_m(f_0; \omega)\, T^m = T\frac{d}{dT}\log\bigl(1 + p R(T)\bigr) = \sum_{t \ge 1} \frac{(-1)^{t-1} p^t}{t}\, T\frac{d}{dT}\bigl(R(T)^t\bigr).
+\]
+Extracting $[T^m]$ gives $S_m(f_0; \omega) = m \sum_{t \ge 1} (-1)^{t-1}\frac{p^t}{t}[T^m](R(T)^t)$. For $t = 1$, $t - v_p(t) = 1$; for $t \ge 2$, either $v_p(t) = 0$ (giving $t \ge 2$) or $a := v_p(t) \ge 1$, in which case $t \ge p^a \ge 3^a \ge a + 2$ by induction ($3^1 = 3$ and $3^{a+1} \ge 3(a+2) > a + 3$), giving $t - v_p(t) \ge 2$. Since $[T^m](R(T)^t) \in \Z_p$, every term has valuation $\ge 1 + v_p(m)$ (with $S_m(f_0; \omega) \equiv p m [T^m] R(T) \pmod{p^{2 + v_p(m)}}$). At $p = 3$, $S_m(f_0) = (-1)^n S_m(f_0; \omega)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stickelberger-ak}]
+Write $D(u) = \sum_{e \in \supp D} c_e u^e \in \F_q[u_1, \dots, u_d]$. Let $\tau : \F_q^\times \to \mu_{q-1}(\Z_q^\times)$ be the Teichm\"uller lift ($\tau(0) = 0$) and put $a := j\frac{q-1}{p-1} = \sum_{u=0}^{r-1} j p^u \in \{1, \dots, q - 2\}$, so $\omega(N_{\F_q/\F_p}(x))^j = \tau(x)^a$ and base-$p$ digit sum $s_p(a) = j r$. Using $\psi_q(x) = \zeta_p^{\Tr_{\F_q/\F_p}(x)}$ and Gauss sums $G(\tau^{-k}) := \sum_{x \in \F_q^\times} \tau(x)^{-k}\psi_q(x)$, with convention $\tau(y)^0 := 1$ for all $y \in \F_q$ (including $y = 0$) and $\tau(0)^k := 0$ for $1 \le k \le q - 1$, orthogonality gives
+\[
+  \psi_q(y) = \sum_{k=0}^{q-1} w(k)\tau(y)^k, \qquad w(k) := \begin{cases} 1, & k = 0, \\ G(\tau^{-k})/(q - 1), & 1 \le k \le q - 2, \\ -q/(q - 1), & k = q - 1. \end{cases}
+\]
+By Stickelberger's theorem~\cite{Stickelberger1890} in $\Q_p(\zeta_{q-1}, \zeta_p)$ together with $s_p(0) = 0$, $s_p(q-1) = r(p-1)$, and $v_p(q-1) = 0$, we have $v_p(w(k)) = \frac{s_p(k)}{p-1}$ for all $0 \le k \le q - 1$. Since $a \not\equiv 0 \pmod{q - 1}$, $\tau(D(u))^a = G(\tau^{-a})^{-1}\sum_{t \in \F_q^\times}\tau(t)^{-a}\psi_q(t D(u))$ everywhere on $\F_q^d$. Expanding $\psi_q(t D(u)) = \prod_e \psi_q(t c_e u^e)$ produces
+\[
+  S(D/\F_q; \omega^j) = \frac{1}{G(\tau^{-a})} \sum_{(k_e) \in \{0, \dots, q-1\}^{\supp D}} \left(\prod_e w(k_e)\tau(c_e)^{k_e}\right) \left(\sum_{t \in \F_q^\times} \tau(t)^{\sum k_e - a}\right) \prod_{i=1}^d \left(\sum_{u_i \in \F_q} \tau(u_i)^{\sum k_e e_i}\right).
+\]
+In any non-zero term $(k_e)$, let $Z := \{i : \sum_e k_e e_i = 0\}$ and $d' := d - |Z|$; each $i \in Z$ gives $q$ ($v_p = r$) while each $i \notin Z$ satisfies $(q - 1) \mid \sum_e k_e e_i > 0$ (giving $q - 1$, $v_p = 0$). Writing $k_e = \sum_{u=0}^{r-1} k_e^{(u)} p^u$ ($0 \le k_e^{(u)} \le p - 1$), define the cyclic digit shift $b_e^{(t)} := \sum_{u=0}^{r-1} k_e^{(u)} p^{(u+t)\bmod r}$ ($0 \le t \le r - 1$) and $B_t := \sum_e b_e^{(t)}$. Then $B_t \equiv p^t a \equiv a \pmod{q - 1}$ and $B_t \ge 0$, so $B_t = a + m_t(q - 1)$ with $m_t \in \Z_{\ge 0}$, while $\sum_{t=0}^{r-1} B_t = \frac{q-1}{p-1}\sum_e s_p(k_e)$. Hence
+\begin{equation}
+  \label{eq:stick-val}
+  v_p(\text{term}) = r(d - d') + \frac{\sum_e s_p(k_e) - s_p(a)}{p - 1} = r(d - d') + \sum_{t=0}^{r-1} m_t.
+\end{equation}
+For every $i \notin Z$ and every $t$, $\sum_e b_e^{(t)} e_i$ is a positive multiple of $q - 1$, hence $\ge q - 1$. Summing over $i \notin Z$ gives
+\[
+  M B_t \ge \sum_e b_e^{(t)} |e| \ge d'(q - 1) \implies j + m_t(p - 1) \ge \frac{d'(p - 1)}{M} \implies m_t \ge \max\!\left(0, \left\lceil \frac{d'}{M} - \frac{j}{p - 1}\right\rceil\right).
+\]
+Since $d - d' + \max(0, \lceil d'/M - j/(p-1) \rceil) \ge \max(0, \lceil d/M - j/(p-1) \rceil)$ for all $0 \le d' \le d$ and $M \ge 1$ (check both signs of $d'/M - j/(p-1)$, noting $(d - d')/M \le d - d' \in \Z$),~\eqref{eq:stick-val} yields $v_\pfrak(S(D/\F_q; \omega^j)) \ge r \max(0, \lceil d/M - j/(p-1) \rceil)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:half-slope} and Corollary~\ref{cor:half-slope}]
+With $j = 1$ in Theorem~\ref{thm:stickelberger-ak}, $a = \frac{q-1}{p-1} = \sum_{u=0}^{r-1} p^u$; if $M < (p-1)d$, Theorem~\ref{thm:stickelberger-ak} already gives $v_\pfrak \ge r \ge \lceil r/2 \rceil$, so assume $M = (p-1)d$ and $|Z| = 0$ ($d' = d$, as $|Z| \ge 1$ gives $v_p \ge r$). Suppose $\sum_{t=0}^{r-1} m_t < r/2$. Arranged cyclically on $\Z/r\Z$, strictly fewer than $r/2$ entries $m_t$ are positive, so some adjacent pair satisfies $m_{t_0} = m_{t_0+1} = 0$, i.e., $B_{t_0} = B_{t_0+1} = a$. Put $s_u := \sum_e k_e^{(u)} \in \Z_{\ge 0}$. Since $B_t = \sum_{u=0}^{r-1} s_u p^{(u+t)\bmod r}$, the difference $p B_{t_0} - B_{t_0+1}$ cancels every index except $u^* := (r - 1 - t_0) \bmod r$:
+\[
+  (p^r - 1)\, s_{u^*} = p B_{t_0} - B_{t_0+1} = (p - 1) a = p^r - 1 \implies s_{u^*} = 1.
+\]
+Hence there exists a unique $e^* \in \supp D$ with $k_{e^*}^{(u^*)} = 1$, and $k_e^{(u^*)} = 0$ for all $e \neq e^*$. In $\sum_e b_e^{(t_0)} e_i \ge p^r - 1$ ($1 \le i \le d$), $u^*$ contributes $p^{r-1} e_i^*$ while the remaining $u \neq u^*$ terms have total coefficient $B_{t_0} - p^{r-1} = \frac{p^{r-1}-1}{p-1}$. Summing over $i = 1, \dots, d$ and using $|e| \le (p-1)d$ yields
+\[
+  p^{r-1}|e^*| + (p-1)d\cdot\frac{p^{r-1}-1}{p-1} \ge \sum_{i=1}^d \sum_e b_e^{(t_0)} e_i \ge d(p^r - 1) \implies |e^*| \ge (p - 1)d.
+\]
+Therefore every inequality is tight: $|e^*| = (p-1)d$ and $\sum_e b_e^{(t_0)} e_i = p^r - 1$ for every $i$, forcing $p^{r-1} e_i^* \le p^r - 1$, i.e., $e_i^* \le p - 1$ for each $i$, so $e^* = (p-1)\mathbf{1} \in \supp D$, contradicting $[u^{(p-1)\mathbf{1}}] D(u) = 0$. Thus $v_\pfrak(S) \ge \lceil r/2 \rceil$.
+
+For Corollary~\ref{cor:half-slope}: Theorem~1.1 of~\cite{Vahedi2026Paper4} gives $[u^{(p-1)\mathbf{1}}]D(u) = 0$ unconditionally, giving (1). Over $\F_p[T]$, applying (1) over $\F_{p^m}$ shows $\limsup_{m \to \infty} |S_m(f_0; \omega)|_p^{1/m} \le p^{-1/2}$, so $T L'(T)/L(T) = \sum_{m \ge 1} S_m T^m$ converges on $\{|T|_p < p^{1/2}\}$ without poles. Writing $L(T) = A(T)/B(T)$ in lowest terms with $A, B \in 1 + T\Z_p[T]$ (since $S_m \in \Z_p$ and the reciprocal roots/poles $\alpha_i$ are algebraic integers), every $\alpha_i$ satisfies $|\alpha_i^{-1}|_p \ge p^{1/2}$, i.e., $v_p(\alpha_i) \ge 1/2$, proving (2) and forcing $[T^k]A, [T^k]B \in p^{\lceil k/2 \rceil}\Z_p$. Expanding the $p$-th power sum $p_p(A)$ by Girard--Waring gives
+\[
+  p_p(A) = \sum_{\lambda \vdash p} (-1)^{p - \ell(\lambda)} \frac{p}{\ell(\lambda)}\binom{\ell(\lambda)}{m_1,\dots,m_p} \prod_{i=1}^p c_i^{m_i}.
+\]
+Every partition with $\ell(\lambda) < p$ has $p \nmid \ell(\lambda)$, giving an extra factor $p$ alongside $v_p(\prod c_i^{m_i}) \ge \sum m_i \lceil i/2 \rceil \ge \lceil p/2 \rceil$, while $\lambda = (1^p)$ gives $-c_1^p$ of valuation $\ge p \ge \lceil p/2 \rceil + 1$ (odd $p \ge 3$). Doing the same for $B$ proves $v_p(S_p) = v_p(p_p(A) - p_p(B)) \ge \lceil p/2 \rceil + 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:r3-ext}]
+At $p = 3, r = 3$ ($q = 27, a = 13$), any non-zero term in Theorem~\ref{thm:stickelberger-ak} with $|Z| \ge 1$ has $v_3 \ge 3$, and any term with $\sum m_t \ge 2$ has $v_3 \ge 2$. Up to cyclic shift on $\Z/3\Z$, the sole remaining cases are $m = (0,0,0)$ and $m = (1,0,0)$. Solving $s_{(2-t)\bmod 3} = 1 + 3 m_t - m_{t+1}$ gives:
+\begin{itemize}
+  \item $m = (0,0,0)$: $(s_0, s_1, s_2) = (1, 1, 1)$, involving three exponents $e^{(0)}, e^{(1)}, e^{(2)} \in \supp D$ satisfying $e_i^{(0)} + 3e_i^{(1)} + 9e_i^{(2)} \in 26\Z_{\ge 1}$ and cyclic shifts for every $1 \le i \le d$.
+  \item $m = (1,0,0)$: $(s_0, s_1, s_2) = (0, 1, 4)$, involving a unique $e^* \in \supp D$ ($k_{e^*}^{(1)} = 1$) and $S_2 = \sum_e k_e^{(2)} e$ ($|S_2| \le 4M$) with $e_i^* + 3S_{2,i},\; 9e_i^* + S_{2,i},\; 3e_i^* + 9S_{2,i} \in 26\Z_{\ge 1}$ for all $1 \le i \le d$.
+\end{itemize}
+Writing any $e \in \Z_{\ge 0}^d$ as $e = 3a + 2\mathbf{1} - b$ with $b_i := (2 - e_i) \bmod 3 \in \{0,1,2\}$ (increasing any $b_i$ by $3$ lowers $|a| - |b|$ by $2$), $[u^e]D(u)$ lies inside a diagonal or sub-diagonal block of $\Psi_D^{(3)}$ ($|a| \ge |b|$) if and only if $|a| \ge |b|$ for this minimal pair, in which case Paper~4 Theorems~1.1--1.2~\cite{Vahedi2026Paper4} force $[u^e]D(u) = 0$ unconditionally ($e \notin \supp D$). Exhaustive enumeration in~\texttt{verify\_\allowbreak paper6.py} (\texttt{check\_\allowbreak stickelberger\_\allowbreak p3\_r3}) across $(d, M) \in \{(1,1), (2,4), (3,7), (4,10)\}$ finds $(0, 1, 1, 65)$ total solutions for $m = (0,0,0)$ with $0$ surviving solutions, and $(0, 1, 1, 17)$ total solutions for $m = (1,0,0)$ with $0$ surviving solutions (for example at $d = 4, M = 10$, $e^* = (1,2,2,5) = 3e_4 + 2\mathbf{1} - e_1$ lies in the $(1,1)$ diagonal block and vanishes). Hence every surviving summand has $v_3 \ge 2$ for $2 \le n \le 12$.
+\end{proof}
+
+\begin{remark}[Exact Stickelberger--Cartier threshold at $d = 5, M = 13$ ($n = 14$)]
+  At $d = 5, M = 13$, exhaustive enumeration finds $36$ solutions for $m = (1,0,0)$, of which \emph{exactly five} survive Paper~4 Theorem~1.1: the five super-diagonal $(0,1)$-block exponents $e^* = 2\mathbf{1} - e_j$ ($0 \le j \le 4$) paired with $S_2 = 8\mathbf{1} + 9e_j$. Closing $n \ge 14$ thus requires second-order cancellation or Dwork cohomology methods~\cite{Katz1973,Wan1993}.
+\end{remark}
+
+\section{Equivariant Higher Teichm\"uller Twists \texorpdfstring{$\omega^j$}{omega\textasciicircum j} and Rank Collapse Failure}
+\label{sec:higher-j}
+
+\begin{proof}[Proof of Theorem~\ref{thm:psi-Dj}]
+From~\cite{Vahedi2026Paper4}, $(z^{p-1} - D)^{p-1} \equiv \sum_{t=0}^{p-1} z^{(p-1)(p-1-t)} D^t \pmod{p}$. For $a = a_0 + m(p - 1)$ ($a_0 = p - 2 - j \ge 0$) with $m \ge 1$, $a \ge p - 1$, so any output degree $b = \bigl((p-1)(p-1-t) + a - (p-1)\bigr)/p$ obeys $b \le \bigl((p-1)(p-2) + a\bigr)/p < a$ because $(p-1)a \ge (p-1)^2 > (p-1)(p-2)$. For $m = 0$ ($a = a_0 = p - 2 - j$),
+\[
+  (p-1)(p-1-t) + (p-2-j) - (p-1) = p(p-2-t) + (t - j).
+\]
+Because $t \in \{0, \dots, p-1\}$ and $j \in \{1, \dots, p-2\}$, $|t - j| \le p - 2 < p$, so $p \mid (t - j) \iff t = j$, returning $b = p - 2 - j = a_0$ with $\F_q[u]$-action $\Lambda_p^{(u)} \circ M_{D^j} = \Psi_{D^j}^{(p)}$. Evaluating on constant $D \equiv c \in \F_p^\times$ gives $\Lambda_p^{(z)}(z^{a_0}(z^{p-1}-c)^{p-1}) \equiv c^j z^{a_0} \equiv \omega(c)^j z^{a_0} \pmod{\pfrak}$, confirming the $\omega^j$-eigenspace projector. Applying Katz's equivariant congruence~\cite{Katz1973,Vahedi2026Paper4} gives the determinant identity modulo~$\pfrak$, whose $[T^1]$ logarithmic derivative yields $S_1(f_0; \omega^j) \equiv (-1)^d \Tr(\Psi_{D^j}^{(p)}) \pmod{\pfrak}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:higher-j}]
+(1) The $(a, b)$-entry of $\Psi_{D^j}^{(p)}|_{U_{k_2} \to U_{k_1}}$ extracts $[u^{pa + (p-1)\mathbf{1} - b}] D^j$, requiring $p k_1 + (p - 1)d - k_2 \le j M$. Whenever $j M < (p - 1)d$, $k_2 = 0$ forces $p k_1 \le -1$ (impossible, so $\Psi_{D^j}^{(p)}|_{U_0} = \mathbf{0}$) and $k_2 \ge 1$ forces $p k_1 \le k_2 - 1 \implies k_1 \le k_2 - 1$ (strict upper-triangularity and nilpotency). Apply Theorem~\ref{thm:psi-Dj} and Theorem~\ref{thm:stickelberger-ak}.
+
+(2) Write $f_0'(T) = \sum_{s=0}^{p-2} T^s B_s(T^p)$, so $Q(Y) = c^{-p}\sum_{s=0}^{p-2} Y^s B_s(Y)^p$. Raising both to the $j$-th power gives $Q(Y)^j = c^{-pj} \sum_{s_1,\dots,s_j} Y^{\sum s_i}\prod B_{s_i}(Y)^p$ and $f_0'(T)^j = \sum_{s_1,\dots,s_j} T^{\sum s_i}\prod B_{s_i}(T^p)$. For every $t \ge 0$, $[Y^{pt+p-1}]Q(Y)^j = c^{-pj}\bigl(\sum_{\sum s_i = pt+p-1}\prod B_{s_i}(Y)\bigr)^p$ vanishes in $\F_q[Y]$ if and only if $[T^{pt+p-1}] f_0'(T)^j = 0$ in $\F_q[T]$. When this holds and $jM \le pd - 2$, Paper~4 Theorems~1.1--1.2~\cite{Vahedi2026Paper4} apply directly to $D^j = \varepsilon_0^j \Res_Y(B + G, Q^j)$. (Generically for $j = 2$, $2(p-2) < 2p - 1$ gives $\Lambda_p^{(Y)}(Q^2) = \sum_{s=1}^{p-2} A_s A_{p-1-s} \neq 0$, destroying the kernel $\{Y^{pa} R_S\}$.)
+
+(3) When $n \le p - 1$, $d = 1$ and $M_{\max} = n - 1$, so $j(n - 1) \ge p - 1 \iff n \ge 1 + \lceil (p-1)/j \rceil \le (p+1)/2 < p$. When $d = 1$ and $j M_{\max} = p - 1$, $\deg D = M_{\max}$ with $\lc D = \varepsilon_0 \lc(f_0')^n \neq 0$, giving $S_1(f_0; \omega^j) \equiv \sum_{u_0 \in \F_p} D(u_0)^j \equiv -[u_0^{p-1}]D(u_0)^j = -(\lc D)^j \not\equiv 0 \pmod{\pfrak}$.
+\end{proof}
+
+\section{Certified Numerical Distributions, Obstructions, and Conjectures}
+\label{sec:numerics}
+
+All computations below are reproduced deterministically by \texttt{bash reproduce.sh} (\texttt{verify\_\allowbreak paper6.py}, pure Python~3 + embedded \texttt{g++ -O3 -pthread} kernel, \texttt{tables/\allowbreak frontier6\_\allowbreak results.json}). Tables~\ref{tab:f3-exh}--\ref{tab:higher-j} summarize:
+\begin{enumerate}
+  \item \emph{Constant minimal valuation $\kappa(n) = 1$ ($3 \le n \le 24$, Table~\ref{tab:f3-exh}):} Exhaustive $\F_3[T]$ sweeps ($2 \le n \le 13$, $19{,}682$ cosets) and $14 \le n \le 24$ prove $\kappa(n) = 1$ everywhere for $n \ge 3$ (even on squarefree-derivative generic cosets for $n \ge 4$), contrasting with $S_1(T^{3d}+T) = (-1)^{\lfloor d/2 \rfloor}3^d$.
+  \item \emph{Half-slope persistence for $S_3$ and extensions ($2 \le n \le 14$):} $100\%$ of tested $\F_3[T]$ cosets ($n \le 8$ exhaustive; $n = 9\dots 14$ sampled) satisfy $v_3(S_3) \ge 3$, whereas a negative control $Q \notin \im(d/dT)$ at $n = 11$ immediately drops to $v_3(S_3) = 0$ ($16/20$ trials). Over $\F_{27}[T]$ ($r = 3$), $\F_{81}[T]$ ($r = 4$), and $\F_{243}[T]$ ($r = 5$), all tested degrees up to $n = 14$ satisfy $v_3(S_1/\F_{3^r}) \ge \lceil r/2 \rceil$, and exact Frobenius polynomials $P_{f_0}(T)$ at $n = 4, 5, 6, 7$ confirm minimal slopes $1$ ($n = 4$), $1/2$ ($n = 5, 6$), and valuations $v_3(c_1..c_5) \ge (1, 1, 2, 3, 4)$ across all $10$ classes of $n = 7$.
+  \item \emph{Sharp higher-Teichm\"uller unit roots and loss of rank collapse (Table~\ref{tab:higher-j}):} Across $p \in \{5, 7, 11\}$, $2 \le n \le 12$, $1 \le j \le p-2$, $jM < (p-1)d$ gives $0$ non-zero cosets mod~$\pfrak$, $d = 1$ with $jM_{\max} = p-1$ gives $100\%$ non-zero cosets ($25/25$, $49/49$, $343/343$, $121/121$, $80/80$), explicit $\Psi_{D^j}^{(5)}$ matrices verify Theorem~\ref{thm:psi-Dj}, and $C_{d,d}^{(p)}(Q^j)$ attains full rank $d - 1$ whenever $Q^j \notin \im(d/dY)$ while collapsing cleanly at the conditional witness $p = 5, d = 3, M = 6, j = 2, Q(Y) = Y^6 + 1$ ($\rk C_{3,3}^{(5)}(Q^2) = 0 < 2$).
+\end{enumerate}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exhaustive $\F_3[T]$ minimal valuations ($2 \le n \le 13$), $S_3$ minima ($2 \le n \le 14$), and high-degree checks ($14 \le n \le 24$).}
+  \label{tab:f3-exh}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}rrrrccl|rrrccc@{}}
+    \toprule
+    $n$ & $d$ & $M_{\max}$ & Cosets & $\kappa(n)$ (all/SF/gen) & $\min v_3(S_3)$ & Witness $f_0$ ($S_1$) & $n$ & $d$ & $M_{\max}$ & $S_1(T^n+T^2)$ & $S_1(T^n+T)$ & $\min v_3(S_1)$ \\
+    \midrule
+    2 & 1 & 1 & 3 & $\infty/\infty/\infty$ & $\infty$ & --- & 14 & 5 & 13 & $0$ & $0$ & $1/1$ \\
+    3 & 1 & 1 & 9 & $1/1/\infty$ & $3$ & $T^3+T$ ($3$) & 15 & 5 & 13 & $0$ & $243$ & $1/1$ \\
+    4 & 2 & 3 & 9 & $1/1/1$ & $3$ & $T^4+T^2$ ($-3$) & 16 & 6 & 15 & $-12$ & $0$ & $1/1$ \\
+    5 & 2 & 4 & 27 & $1/1/1$ & $3$ & $T^5$ ($6$); $T^5+T$ ($-3$) & 17 & 6 & 16 & $0$ & $9$ & $1/1$ \\
+    6 & 2 & 4 & 81 & $1/1/1$ & $3$ & $T^6+T^4+2T^2$ ($3$) & 18 & 6 & 16 & $0$ & $-729$ & $1/1$ \\
+    7 & 3 & 6 & 81 & $1/1/1$ & $3$ & $T^7+T^2+T$ ($3$) & 19 & 7 & 18 & $48$ & $0$ & $1/1$ \\
+    8 & 3 & 7 & 243 & $1/1/1$ & $3$ & $T^8+T$ ($6$) & 20 & 7 & 19 & $0$ & $48$ & $1/1$ \\
+    9 & 3 & 7 & 729 & $1/1/1$ & $3$ & $T^9+T^5+T$ ($6$) & 21 & 7 & 19 & $0$ & $-2187$ & $1/1$ \\
+    10 & 4 & 9 & 729 & $1/1/1$ & $3$ & $T^{10}+T^2$ ($-12$) & 22 & 8 & 21 & $-60$ & $0$ & $1/1$ \\
+    11 & 4 & 10 & 2187 & $1/1/1$ & $3$ & $T^{11}+T^2+T$ ($-12$) & 23 & 8 & 22 & $0$ & $108$ & $1/1$ \\
+    12 & 4 & 10 & 6561 & $1/1/1$ & $3$ & $T^{12}+T^7+T^5+T$ ($-3$) & 24 & 8 & 22 & $0$ & $6561$ & $1/1$ \\
+    13 & 5 & 12 & 6561 & $1/1/1$ & $3$ & $T^{13}+T^2$ ($6$) & & & & & & \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Left: smallest $(p, n, j)$ unit-root triples ($v_\pfrak = 0$); Right: full-rank recovery $C_{d,d}^{(p)}(Q^j)$ when $Q^j \notin \im(d/dY)$ ($50$ random trials each).}
+  \label{tab:higher-j}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}rlll|cccrcc@{}}
+    \toprule
+    $p$ & First any $j \ge 2$ & First $j = 2$ & First $d \ge 2$ & $(p, d, M, j)$ & $N = jM$ & $d-1$ & $\max\rk$ & Full-rk trials & $Q^j \in \im$ collapsed \\
+    \midrule
+    5 & $(5,3,2)$ ($25/25$); non-quad $(5,3,3)$ ($20/25$) & $(5,3,2)$ ($25/25$) & $(5,6,2)$ ($55/80$) & $(5,3,6,2)$ & 12 & 2 & 2 & $41/50$ & $3/3$ Yes \\
+    7 & $(7,3,3)$ ($49/49$); non-quad $(7,3,4)$ ($42/49$) & $(7,4,2)$ ($343/343$) & $(7,8,2)$ ($63/80$) & $(5,4,8,2)$ & 16 & 3 & 3 & $37/50$ & $0/0$ Yes \\
+    11 & $(11,3,5)$ ($121/121$); non-quad $(11,3,6)$ ($110/121$) & $(11,6,2)$ ($80/80$) & $(11,12,2)$ ($75/80$) & $(5,5,10,2)$ & 20 & 4 & 4 & $39/50$ & $0/0$ Yes \\
+    & & & & $(7,3,9,2)$ & 18 & 2 & 2 & $42/50$ & $0/0$ Yes \\
+    & & & & $(7,4,12,2)$ & 24 & 3 & 3 & $39/50$ & $0/0$ Yes \\
+    & & & & $(7,2,4,3)$ & 12 & 1 & 1 & $39/50$ & $11/11$ Yes \\
+    & & & & $(11,3,15,2)$ & 30 & 2 & 2 & $44/50$ & $4/4$ Yes \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+We close with four natural open conjectures grounded in these computations:
+
+\begin{conjecture}
+  \begin{enumerate}
+    \item $\kappa(n) = \min_{f_0} v_3(S_1(f_0)) = 1$ for every integer $n \ge 3$ over $\F_3[T]$ (and likewise restricting to generic squarefree-derivative cosets for $n \ge 4$).
+    \item Every monic $f_0 \in \F_{3^r}[T]$ of degree $n \ge 2$ satisfies $v_3(S_1(f_0/\F_{3^r})) \ge \lceil r/2 \rceil$, and every monic $f_0 \in \F_3[T]$ satisfies $v_3(S_3(f_0)) \ge 3$ (global Frobenius slope lower bound $\ge 1/2$ across all degrees, extending Theorem~\ref{thm:half-slope} and Theorem~\ref{thm:r3-ext} past $d/M = 5/13 < 1/2$ at $n = 14$).
+    \item Among cosets with $S_1(f_0) \neq 0$ (resp.\ $S_3(f_0) \neq 0$) over $\F_3[T]$, the normalized valuation $v_3(S_1) - 1$ (resp.\ $v_3(S_3) - 3$) converges as $n \to \infty$ to the geometric Haar law $\mathbb{P}(v = k) = 2 \cdot 3^{-k-1}$ ($k \ge 0$).
+    \item For primes $p \ge 5$ and $j = 1$, determine whether $v_\pfrak(S_1(f_0/\F_{p^r}; \omega)) \ge \lceil r/2 \rceil$ fails at $M = (p-1)d + 1$ or persists up to $M = p d - 2$.
+  \end{enumerate}
+\end{conjecture}
+
+\section*{Funding}
+This research received no external grant support and was conducted as self-funded independent research.
+
+\section*{Declaration of Competing Interest}
+The author declares no competing financial or personal interests.
+
+\section*{Data Availability}
+Complete verification scripts (\texttt{verify\_\allowbreak paper6.py}, \texttt{reproduce.sh}) and certified JSON tables (\texttt{tables/\allowbreak frontier6\_\allowbreak results.json}) are preserved alongside this paper at \href{https://github.com/Canoir/goldbach-frontier-preprints}{\texttt{https://\allowbreak github.com/\allowbreak Canoir/\allowbreak goldbach-frontier-preprints}}.
+
+\section*{AI-Assisted Research and Software Disclosure}
+AI mathematical and coding assistants were utilized to help check Stickelberger digit-shift inequalities, implement the embedded C++ exhaustive coset evaluator and Python verification suite, and format the manuscript in \LaTeX. The author originated and directed the research program, audited every proof and certified table, and takes full scientific responsibility for every claim in this manuscript.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

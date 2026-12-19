@@ -1,0 +1,393 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Exact Higher-Dimensional Polytopes and Breaking theta = 4/9 to theta = 9/20 in the Anchored Ford-Maynard Prime-Producing Sieve},
+  pdfauthor={Amir Hossein Vahedi}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\clip}{clip}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\x}{\mathbf{x}}
+\newcommand{\y}{\mathbf{y}}
+\newcommand{\bdelta}{\boldsymbol{\delta}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Hsup}{H_{\mathrm{sup}}}
+
+\begin{document}
+
+\title[Higher Polytopes and $\theta = 9/20$ in the Ford--Maynard Sieve]{%
+  Exact Higher-Dimensional Polytopes and Breaking $\theta = 4/9$ to $\theta = 9/20$
+  in the Anchored Ford--Maynard Prime-Producing Sieve}
+
+\author{Amir Hossein Vahedi}
+\address{Independent Researcher; ORCID: \href{https://orcid.org/0009-0006-4036-7052}{\texttt{0009-0006-4036-7052}}; GitHub: \href{https://github.com/canoir}{\texttt{https://github.com/canoir}}}
+\email{work.vahedi@gmail.com}
+\date{\today}
+
+\subjclass[2020]{Primary 11N36; Secondary 11N35, 11P32, 52B11, 90C05}
+\keywords{Ford--Maynard prime-producing sieve, Buchstab polytopes, parity barrier, symmetric sieve weights, deterministic outer-interval quadrature, exact rational linear programming}
+
+\begin{abstract}
+We determine the exact higher-dimensional polytope structure and extend the anchored-at-$1/2$ Ford--Maynard prime-producing sieve existence threshold (Theorem~7.3(a) of~\cite{FordMaynard2024}) from $\theta = 0.4435$ across the $\theta = 4/9$ barrier all the way to $\theta = 9/20 = 0.4500$. First, we prove that for every $k \ge 2$, the avoiding set $\Hsup(\theta) \cap \R^k$ (for the closed forbidden interval $[\theta, 1-\theta]$) has exact emptiness threshold $\theta_k = \lfloor k/2 \rfloor / (2\lfloor k/2 \rfloor + 1)$, opening with positive $(k-1)$-dimensional Lebesgue measure for every $\theta \in (\theta_k, 1/2)$; in particular $\theta_8 = \theta_9 = 4/9$ and $\theta_{10} = \theta_{11} = 5/11$. Second, solving all $72$ self-dual downward-closed $4$-subset ideals on $[8]$ via exact rational two-phase simplex linear programming shows that only one ideal is feasible on $(4/9, 5/11)$ (all others requiring $\theta \ge 6/13 > 5/11$), proving that $\Hsup(\theta) \cap \R^8$ and $\R^9$ are each a single convex polytope across $(4/9, 5/11)$.
+
+Third, we establish exact necessary and sufficient admissibility inequalities for two-slope linear weights $g_{\lambda_2,\lambda_3}$ on $(2/5, 4/9]$ and prove a deterministic No-Go upper bound $C^- \le -0.007074$ across the entire two-slope family at $\theta = 4/9$ (while single-parameter quadratic weights $1 - \alpha |\y|_1^2$ fail admissibility between $k = 5$ and $k = 6$). Fourth, introducing shifted linear, clipped linear, and strictly $[0,1]$-valued two-step linear weights proves algebraic admissibility across all $k \ge 2$ on $(3/7, 5/11)$ and certifies $\theta = 0.4490$ ($C^-_{\mathrm{det}} \ge +0.001508$) with strict alternating M\"obius sign. Finally, constructing pairwise constant-sum quadratic weights $\mathrm{AB}(a, b)$ using two simplex invariants on $\Delta_5$ proves universal admissibility on $(2/5, 9/20]$ and deterministically certifies $\theta = 9/20 = 0.4500$ with $C^-_{\mathrm{det}} \ge +0.001372$ (and $+0.001432$ with $r = 4$ augmentation $g_4 = 1/3$) via a compiled C++ outer-interval kernel with zero Monte Carlo sampling.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+In the prime-producing sieve framework of Ford and Maynard~\cite{FordMaynard2024}, establishing positive lower-bound prime density along a sequence $\mathcal{A}$ with Type~I level of distribution $\gamma \ge 1/2$ reduces via Theorem~7.3(a) of~\cite{FordMaynard2024} to constructing an admissible symmetric M\"obius weight $g$ maximizing the deterministic quantity
+\begin{equation}
+  \label{eq:Cminus-def}
+  C^-(\gamma, \theta, \nu) \ge 1 - \sum_{k \ge 3} I_k(\theta, \nu; g),
+\end{equation}
+where $\theta \in (0, 1/2)$ is the half-width parameter, $\nu := 1 - 2\theta$ is the parity-breaking sifting cutoff (with $\Hsup(\theta)$ empty above dimension $k$ once $(k-1)\nu$ or combinatorial subsums force avoidance failure), and each integral $I_k$ measures the weighted measure of the avoiding polytope $\Hsup(\theta) \cap \R^k$. Improving earlier parity-breaking sieve ideas~\cite{Selberg1947,Chen1973,Bombieri1976,FriedlanderIwaniec1998,FriedlanderIwaniec2010,Harman2007,Maynard2020,Lichtman2023,Pascadi2026}, our preceding work~\cite{Vahedi2026Paper2} introduced the linear symmetric weight $g_{3/2}$ on $(2/5, 4/9)$ and deterministically certified existence up to $\theta = 0.4435$ ($C^-_{\mathrm{det}} \ge +0.012409$ with $15{,}000$-panel quadrature and outward interval boxes).
+
+Two fundamental questions remained open beyond $\theta = 0.4435$:
+\begin{enumerate}
+  \item What is the exact combinatorial and convex-polytope geometry of $\Hsup(\theta) \cap \R^k$ for dimensions $k \ge 8$, and does $k = 8$ or $k = 9$ already open at $\theta = 4/9$ or only past $4/9$?
+  \item Can one break $\theta = 4/9 = 0.44444\dots$ deterministically inside Ford--Maynard Theorem~7.3(a), and how far toward $\theta = 5/11 \approx 0.454545$ can admissible symmetric weights push the existence threshold?
+\end{enumerate}
+
+Both questions receive sharp answers in this paper. Throughout, for $\theta \in (0, 1/2)$ and $\nu := 1 - 2\theta$, let $\Hsup(\theta) \cap \R^k$ denote the set of ordered tuples $\nu \le x_1 \le \dots \le x_k$ with $\sum_{j=1}^k x_j = 1$ such that no proper nonempty subset $S \subsetneq [k] := \{1, \dots, k\}$ has sum $s(S) := \sum_{j \in S} x_j$ in the closed forbidden interval $[\theta, 1-\theta]$. A symmetric weight $g$ supported on $|\y|_1 < \theta$ with $g(\varnothing) = 1$, $g(x) = -\one_{x < \theta}$, $g(y_1, y_2) = p_2(y_1, y_2)\one_{y_1+y_2 < \theta}$, $g(y_1, y_2, y_3) = -p_3(y_1, y_2, y_3)\one_{y_1+y_2+y_3 < \theta}$, and $g(y_1, \dots, y_4) = g_4 \one_{|\y|_1 < \theta}$ (and $g_r = 0$ for $r \ge 5$) is \emph{admissible} on a $\theta$-interval if its Dirichlet convolution $(\one \star g)(\x) \le 0$ for every $\x \in \Hsup(\theta) \cap \bigcup_{k \ge 2} \R^k$.
+
+\subsection{Statement of Main Results}
+
+\begin{theorem}[Exact emptiness thresholds for all $k \ge 2$]
+  \label{thm:emptiness}
+  For every integer $k \ge 2$, the exact emptiness threshold of $\Hsup(\theta) \cap \R^k$ (with closed forbidden interval $[\theta, 1-\theta]$) is
+  \begin{equation}
+    \label{eq:theta-k}
+    \theta_k := \frac{\lfloor k/2 \rfloor}{2\lfloor k/2 \rfloor + 1}.
+  \end{equation}
+  Specifically:
+  \begin{enumerate}
+    \item $\Hsup(\theta) \cap \R^k = \varnothing$ for all $\theta \in (0, \theta_k]$.
+    \item $\Hsup(\theta) \cap \R^k$ contains a full-dimensional open ball (positive $(k-1)$-dimensional Lebesgue measure) for every $\theta \in (\theta_k, 1/2)$.
+  \end{enumerate}
+  In particular, $\theta_8 = \theta_9 = 4/9$ and $\theta_{10} = \theta_{11} = 5/11$, so $\Hsup(\theta) \cap \R^k = \varnothing$ identically for all $k \ge 10$ across $(0, 5/11]$.
+\end{theorem}
+
+\begin{theorem}[Unique polytope characterization for $k = 8, 9$ on $(4/9, 5/11)$]
+  \label{thm:unique-polytope}
+  For every $\theta \in (4/9, 5/11)$:
+  \begin{enumerate}
+    \item $\Hsup(\theta) \cap \R^8$ is a single convex polytope:
+    \[
+      \Hsup(\theta) \cap \R^8 = \Bigl\{\nu \le x_1 \le \dots \le x_8,\; \sum_{j=1}^8 x_j = 1,\; x_4+x_5+x_6+x_7 < \theta,\; x_6+x_7+x_8 < \theta\Bigr\}.
+    \]
+    Every $1$-, $2$-, and $3$-subset has sum $< \theta$; a $4$-subset $S \subset [8]$ satisfies $s(S) < \theta$ if and only if $8 \notin S$ (and $s(S) > 1-\theta$ if and only if $8 \in S$); and every $5$-, $6$-, and $7$-subset has sum $> 1-\theta$. Out of all $72$ self-dual downward-closed $4$-subset ideals on $[8]$, exact rational simplex certificates prove that all $71$ remaining ideals satisfy $\theta_{\min} \ge 6/13 > 5/11$.
+    \item $\Hsup(\theta) \cap \R^9$ is a single convex polytope:
+    \[
+      \Hsup(\theta) \cap \R^9 = \Bigl\{\nu \le x_1 \le \dots \le x_9,\; \sum_{j=1}^9 x_j = 1,\; x_6+x_7+x_8+x_9 < \theta\Bigr\},
+    \]
+    in which every subset of size $\le 4$ lies below $\theta$ and every subset of size $\ge 5$ lies above $1-\theta$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Two-slope linear admissibility constraints and uniform No-Go at $\theta = 4/9$]
+  \label{thm:two-slope}
+  For linear pair and triple coefficients $p_2(s) = 1 - \lambda_2 s$ and $p_3(s) = 1 - \lambda_3 s$ ($s = |\y|_1 < \theta$):
+  \begin{enumerate}
+    \item \textup{(Necessary conditions on $(2/5, 4/9]$.)} Admissibility forces $\lambda_2 \ge 3/2$, $\lambda_3 \le 2\lambda_2$, $\lambda_3 \le \frac{4}{3} + \frac{2}{5}\lambda_2$, and at $\theta = 4/9$ the exact feasible $k = 6$ witness
+    \[
+      \x^* = \Bigl(\frac{139}{1000}, \frac{7}{50}, \frac{141}{1000}, \frac{71}{500}, \frac{161}{1000}, \frac{277}{1000}\Bigr) \in \Hsup\!\left(\frac{4}{9}\right) \cap \R^6
+    \]
+    imposes $\lambda_3 \le \frac{2500}{2169}\lambda_2$ (hence $\lambda_3 \le \frac{1250}{723} \approx 1.728907$ at $\lambda_2 = 3/2$).
+    \item \textup{(Sufficient conditions on $(2/5, 4/9]$.)} The conditions $\lambda_2 \ge 3/2$ and $\lambda_3 \le \frac{\lambda_2}{2\theta}$ (with $\lambda_2 \le \frac{160}{87}$ at $\theta = 4/9$) suffice for admissibility across all $k \ge 2$.
+    \item \textup{(Uniform No-Go dominance at $\theta = 4/9$.)} Every admissible two-slope pair $(\lambda_2, \lambda_3)$ at $\theta = 4/9$ satisfies $C^-(\gamma, 4/9, 1/9; g_{\lambda_2,\lambda_3}) \le C^-_{\mathrm{ub}}(\frac{3}{2}, \frac{1250}{723}) = -0.007074 < 0$ uniformly across the entire two-slope linear family (while $g_{3/2}$ gives $-0.009407$).
+  \end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Shifted-linear and clipped-linear families $g_M$ on $(2/5, 5/11)$]
+  \label{thm:clipped-linear}
+  For any slope $M \ge 11/4$, define
+  \begin{equation}
+    \label{eq:gM-def}
+    p_2^{(M)}(s) := \min\!\left(1,\; \frac{2}{5} - M\!\left(s - \frac{2}{5}\right)\right), \qquad p_3(\y) := 1, \qquad g_4 := 0.
+  \end{equation}
+  Then $g_M$ is algebraically admissible across all $k \ge 2$ on every $\theta \in (2/5, 5/11)$. Moreover, $p_2^{(M)}(s) \ge 0$ everywhere on $[2\nu, \theta)$ (strictly alternating M\"obius sign) whenever $M \le \frac{2}{5\theta - 2}$; in particular $M = 9$ (\texttt{lin\_M9}) is strictly $[0,1]$-valued on $(2/5, 4/9]$ and certifies $C^-_{\mathrm{det}} \ge +0.105069$ at $\theta = 4/9$ (and $+0.012916$ at $\theta = 0.4475$ as a real-valued weight).
+\end{theorem}
+
+\begin{corollary}[Shifted linear and quadratic $g_M$-dominates]
+  \label{cor:shifted-quad}
+  \begin{enumerate}
+    \item \textup{(Zero-kink shifted linear \texttt{shifted\_lin}.)} Taking $M = L(\theta) := \frac{3}{4(5\theta - 2)} > \frac{11}{4}$ yields $p_2^{\mathrm{sl}}(s) = \frac{1}{4} + \frac{3}{4}\frac{\theta - s}{\theta - 2\nu} \in [\frac{1}{4}, 1]$ across $[2\nu, \theta)$ for every $\theta \in (2/5, 5/11)$, certifying $\theta = 4/9$ ($+0.016143$) and $\theta = 0.4450$ ($+0.004204$).
+    \item \textup{(Pure quadratic $|\y|_1^2$ with $p_3 = 1$.)} Since $1 - \frac{15}{4}s^2 = \bigl(\frac{2}{5} - 3(s - \frac{2}{5})\bigr) - \frac{15}{4}(s - \frac{2}{5})^2 \le p_2^{(3)}(s)$, this weight is everywhere admissible on $(2/5, 5/11)$ and strictly dominated by $g_3$ (and hence by \texttt{lin\_M9}).
+  \end{enumerate}
+\end{corollary}
+
+\begin{theorem}[Strictly {$[0,1]$}-valued two-step linear weight \texttt{2step\_lin} to $\theta = 0.4490$]
+  \label{thm:twostep}
+  For $\theta \in (3/7, 5/11)$, set $c_1 := \frac{1}{2} - \frac{3}{4}\theta$, $c_2 := \frac{2(1-\theta)}{3}$, $c_b := \frac{3-5\theta}{2}$, $s_{\mathrm{mid}} := \frac{3-\theta}{6}$, and $K := \frac{2}{7\theta - 3} > 0$, and define
+  \begin{equation}
+    \label{eq:twostep-def}
+    p_2^{\mathrm{2sl}}(x, y) :=
+    \begin{cases}
+      1, & x + y < c_2, \\
+      \clip_{[0,1]}\!\bigl(\tfrac{1}{3} + K(s_{\mathrm{mid}} - x - y)\bigr), & x + y \ge c_2 \text{ and } \min(x, y) < c_1, \\
+      0, & \text{otherwise},
+    \end{cases}
+  \end{equation}
+  with $p_3(\y) := 1$ and $g_4 := 0$.
+  Then $p_2^{\mathrm{2sl}}(x, y) \in [0, 1]$ everywhere on $x + y < \theta$, the weight \texttt{2step\_lin} is algebraically admissible across all $k \ge 2$ on $(3/7, 5/11)$, and deterministically certifies $C^-_{\mathrm{det}} \ge +0.154033$ at $\theta = 4/9$, $+0.027695$ at $\theta = 0.4480$, and $+0.001508 > 0$ at $\theta = 0.4490$.
+\end{theorem}
+
+\begin{theorem}[Pairwise constant-sum quadratic weights $\mathrm{AB}(a, b)$ to $\theta = 9/20$]
+  \label{thm:AB-weights}
+  For $(a, b) \in \R^2$ with $b > 0$ and $a \le 0$, define
+  \begin{equation}
+    \label{eq:AB-def}
+    p_2^{(a,b)}(x, y) := \min\!\left(1,\; \frac{2}{5} + a\!\left(\frac{2}{5} - (x+y)\right) + b\!\left(\frac{2}{5} - (x^2 + 8xy + y^2)\right)\right),
+  \end{equation}
+  with $p_3(\y) := 1$ and $g_4 := 0$.
+  Then both $\mathrm{AB}(0, 7)$ ($p_2 \ge -\frac{11}{32}$) and $\mathrm{AB}(-1/2, 15/2)$ ($p_2 \ge -\frac{159}{320}$) are algebraically admissible across all $k \ge 2$ on $\theta \in (2/5, 9/20]$. In particular:
+  \begin{enumerate}
+    \item $\mathrm{AB}(0, 7)$ deterministically certifies $\theta = 0.4490$ ($C^-_{\mathrm{det}} \ge +0.016615$).
+    \item $\mathrm{AB}(-1/2, 15/2)$ deterministically certifies $\theta = 9/20 = 0.4500$ ($C^-_{\mathrm{det}} \ge +0.001372 > 0$).
+  \end{enumerate}
+\end{theorem}
+
+\begin{lemma}[$r = 4$ augmentation on $(4/9, 5/11)$]
+  \label{lem:r4-aug}
+  Adding $g_4(\y) := \frac{1}{3}\one_{|\y|_1 < \theta}$ preserves admissibility of every weight with $p_2 \le 1$ and $p_3 = 1$ on $\theta \in (4/9, 5/11)$, raising the deterministic lower bound at $\theta = 9/20$ for $\mathrm{AB}(-1/2, 15/2)$ from $+0.001372$ to $+0.001432$.
+\end{lemma}
+
+\section{Emptiness Thresholds and Unique Higher-Dimensional Polytopes}
+\label{sec:polytopes}
+
+\begin{proof}[Proof of Theorem~\ref{thm:emptiness}]
+Let $m := \lfloor k/2 \rfloor \ge 1$, so $k \in \{2m, 2m+1\}$. Observe that $m\nu = m(1 - 2\theta) \ge \theta$ is equivalent to $(2m + 1)\theta \le m$, i.e., $\theta \le \frac{m}{2m+1}$.
+
+(1) If $\theta \le \theta_k = \frac{m}{2m+1}$ and $\x = (x_1, \dots, x_k) \in \Hsup(\theta) \cap \R^k$, ordering gives $x_1 \ge \nu$ and $x_1 + \dots + x_m \le \frac{m}{k}\sum_{j=1}^k x_j = \frac{m}{k} \le \frac{1}{2}$, whereas $x_1 + \dots + x_m \ge m\nu \ge \theta$. Hence $s(\{1, \dots, m\}) \in [\theta, 1/2] \subset [\theta, 1-\theta]$, contradicting avoidance. Thus $\Hsup(\theta) \cap \R^k = \varnothing$ for all $\theta \in (0, \theta_k]$.
+
+(2) For $\theta \in (\theta_k, 1/2)$, set $\mathbf{w}_{2m} := (\underbrace{\tfrac{1}{2m+1}, \dots, \tfrac{1}{2m+1}}_{2m-1}, \tfrac{2}{2m+1})$ when $k = 2m$, and $\mathbf{w}_{2m+1} := (\tfrac{1}{2m+1}, \dots, \tfrac{1}{2m+1})$ when $k = 2m+1$. Each tuple sums to $1$, satisfies $\min_j w_j = \frac{1}{2m+1} > 1 - 2\theta = \nu$, and every proper nonempty subset sum belongs to $\{\frac{r}{2m+1} : 1 \le r \le 2m\}$. Because $\frac{m}{2m+1} < \theta \le 1 - \theta < \frac{m+1}{2m+1}$, every proper subset sum avoids $[\theta, 1-\theta]$ strictly. Since the number of inequalities is finite, an entire open $(k-1)$-ball around $\mathbf{w}_k$ inside $\{\sum x_j = 1\}$ lies in $\Hsup(\theta) \cap \R^k$. Notice $\theta_8 = \theta_9 = 4/9$ and $\theta_{10} = \theta_{11} = 5/11$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unique-polytope}]
+Assume $\theta \in (4/9, 5/11)$, so $\nu = 1 - 2\theta \in (1/11, 1/9)$. Since $5\nu = 5 - 10\theta > \theta$, every subset of $[k]$ of size at least $5$ has sum strictly exceeding $\theta$, and therefore $> 1 - \theta$ on $\Hsup(\theta)$. By complementation $s(S^c) = 1 - s(S)$, every subset of size at most $k - 5$ has sum $< \theta$.
+\begin{itemize}
+  \item For $k = 9$: $k - 5 = 4$, so every subset of size $\le 4$ has sum $< \theta$ and every subset of size $\ge 5$ has sum $> 1 - \theta$. The unique coordinatewise maximal $4$-subset is $\{6,7,8,9\}$, giving the single polytope condition $x_6+x_7+x_8+x_9 < \theta$, which is nonempty via $\mathbf{w}_9 = (1/9, \dots, 1/9)$.
+  \item For $k = 8$: every subset of size $\le 3$ (whose coordinatewise maximum is $\{6,7,8\}$) has sum $< \theta$, and every subset of size $\ge 5$ has sum $> 1 - \theta$. The $\binom{8}{4} = 70$ subsets of size $4$ partition into $35$ complementary pairs $\{S, S^c\}$. For $\x \in \Hsup(\theta) \cap \R^8$, choosing $S$ vs.\ $S^c$ below $\theta$ yields a self-dual downward-closed ideal $\mathcal{L} \subset \binom{[8]}{4}$ in the coordinatewise dominance poset (if $S \in \mathcal{L}$ and $S' \le_{\mathrm{dom}} S$ then $S' \in \mathcal{L}$, and $|\mathcal{L}| = 35$).
+\end{itemize}
+Exhaustive backtracking over self-dual downward-closed ideals in $\binom{[8]}{4}$ produces exactly $72$ ideals. For each ideal $\mathcal{L}$, we formulate the exact rational linear program minimizing $\theta$ subject to $\nu = 1 - 2\theta \le x_1 \le \dots \le x_8$, $\sum x_j = 1$, $x_6+x_7+x_8 \le \theta$, and $s(S) \le \theta$ for all maximal elements $S \in \mathcal{L}$. Exact two-phase simplex over $\mathbb{Q}$ in \texttt{verify\_paper5.py} (independently certifying primal feasibility, dual feasibility $y^T A \le c^T$, and strong duality $y^T b = c^T z$ for every one of the $72$ ideals) establishes:
+\begin{itemize}
+  \item Ideal~71, with unique maximal element $\{4,5,6,7\}$ (0-indexed $[3,4,5,6]$), has $\theta_{\min} = 4/9$ attained at $\mathbf{w}_8 = (1/9^7, 2/9)$, and corresponds to $8 \notin S \iff s(S) < \theta$.
+  \item Ideal~15, with maximal elements (0-indexed) $[1,2,6,7]$, has the second-smallest threshold $\theta_{\min} = 6/13 \approx 0.461538 > 5/11$, attained at $(1/13^3, 2/13^5)$.
+  \item All $71$ remaining ideals have $\theta_{\min} \ge 6/13 > 5/11$.
+\end{itemize}
+Consequently, Ideal~71 is the sole feasible region across all of $\theta \in (4/9, 5/11)$, collapsing $\Hsup(\theta) \cap \R^8$ to a single convex polytope bounded by $x_4+x_5+x_6+x_7 < \theta$ and $x_6+x_7+x_8 < \theta$.
+\end{proof}
+
+\section{No-Go Bounds and Admissibility Constructions Past \texorpdfstring{$\theta = 4/9$}{theta = 4/9}}
+\label{sec:weights}
+
+Before constructing weights reaching $0.4500$, we clarify why classical one-parameter and two-slope weights stall below $4/9$. For $k \in \{3, 4, 5, 6, 7\}$, denote by $P(\x) := \{E \in \binom{[k]}{2} : s(E) < \theta\}$ and $T(\x) := \{F \in \binom{[k]}{3} : s(F) < \theta\}$ the admissible pairs and triples, and write $m(\x) := |\{j : x_j < \theta\}|$. Recall the disjoint regimes $3a, 3b, 4a, 4b, 5a, \dots$ from~\cite{Vahedi2026Paper2}; whenever $\sum_{j=1}^k p_2(\dots)$ and $p_3$ satisfy $(\one \star g)(\x) = 1 - m(\x) + \sum_{E \in P(\x)} p_2(E) - \sum_{F \in T(\x)} p_3(F) + \sum_{Q \in Q(\x)} g_4 \le 0$, $g$ is admissible.
+
+\begin{proof}[Proof of Theorem~\ref{thm:two-slope}]
+Let $p_2(s) = 1 - \lambda_2 s$ and $p_3(s) = 1 - \lambda_3 s$. We check each dimension on $(2/5, 4/9]$:
+\begin{enumerate}
+  \item \emph{Necessity:} In $k = 3b$, one pair satisfies $s < \theta$, giving $1 - 3 + (1 - \lambda_2 s) \le 0 \implies \lambda_2 \ge 0$ (and testing $k = 5$ at $\x = (1/5^5)$ gives $m = 5$, $|P| = 10$, $|T| = 0$, $\sum_{10} s = 4$, so $1 - 5 + 10 - 4\lambda_2 \le 0 \implies \lambda_2 \ge 3/2$). In $k = 4a$ ($m = 3$, three pairs in $\{1,2,3\}$ summing to $2S$ where $S = x_1+x_2+x_3 < \theta$, together with triple $\{1,2,3\}$), $(\one \star g) = 1 - 3 + (3 - 2\lambda_2 S) - (1 - \lambda_3 S) = (\lambda_3 - 2\lambda_2) S \le 0 \implies \lambda_3 \le 2\lambda_2$. At $k = 7$, $m = 7$, all $21$ pairs sum to $6$ and all $35$ triples sum to $15$, yielding $1 - 7 + (21 - 6\lambda_2) - (35 - 15\lambda_3) = -20 - 6\lambda_2 + 15\lambda_3 \le 0 \implies \lambda_3 \le \frac{4}{3} + \frac{2}{5}\lambda_2$. Finally, at $\theta = 4/9$, the exact point $\x^* = (\frac{139}{1000}, \frac{7}{50}, \frac{141}{1000}, \frac{71}{500}, \frac{161}{1000}, \frac{277}{1000})$ lies in $\Hsup(4/9) \cap \R^6$ (minimal coordinate $0.139 > 1/9$; $\sum_{F \in T(\x^*)} s(F) = 2169/500 = 4.338$ across the $10$ triples, $|P| = 15$ with $\sum_P s = 5$), giving $1 - 6 + 15 - 5\lambda_2 - (10 - \frac{2169}{500}\lambda_3) = -5\lambda_2 + \frac{2169}{500}\lambda_3 \le 0 \implies \lambda_3 \le \frac{2500}{2169}\lambda_2$.
+  \item \emph{Sufficiency:} With $\lambda_2 \ge 3/2$ and $\lambda_3 \le \frac{\lambda_2}{2\theta}$ (at $\theta = 4/9$, requiring $\lambda_2 \le 160/87$ so $\lambda_3 \le \frac{4}{3} + \frac{2}{5}\lambda_2$), every regime $k = 2, 3, 4$ is bounded cleanly since $\lambda_3 \le 2\lambda_2$ ($1/(2\theta) < 5/4 < 2$); for $k = 5$ ($t = 0$ uses $\lambda_2 \ge 3/2$, while $t = 1$ has $\sum_{10} s - \sum_{T} s = 4 - s(\{1,2,3\})$ and $(\one\star g) \le -4 + 10 - \lambda_2(4-\theta) - 1 + \lambda_3\theta < 0$); for $k = 6$ ($m = 6, |P| = 15, |T| = 10$), $\sum_{15} s = 5$ and $\sum_T s < 10\theta$ yield $-5\lambda_2 + 10\theta \lambda_3 \le 0$; and for $k = 7$, $-20 - 6\lambda_2 + 15\lambda_3 \le 0$.
+  \item \emph{Dominance:} The inner-interval kernel evaluates $I_{3a}, I_{3b}, I_4$ using monotone dependence on $\lambda_2$ and $2\lambda_2 - \lambda_3$. Since $\lambda_2 \ge 3/2$ and $2\lambda_2 - \lambda_3 \ge \bigl(2 - \frac{2500}{2169}\bigr)\lambda_2 = \frac{1838}{2169}\lambda_2 \ge \frac{919}{723}$ throughout the entire admissible region at $\theta = 4/9$, $(\frac{3}{2}, \frac{1250}{723})$ uniformly minimizes the subtracted lower-bound contributions $I_{3a}^{\mathrm{lb}} + I_{3b}^{\mathrm{lb}} + I_4^{\mathrm{lb}}$, proving $C^- \le 1 - 0.55440 - 0.34073 - 0.11195 = -0.007074 < 0$.
+\end{enumerate}
+\end{proof}
+
+\begin{remark}[Failure of single-parameter quadratic $g_\alpha^{(2)}(\y) = (-1)^{|\y|}(1 - \alpha |\y|_1^2)\one_{|\y|_1 < \theta}$]
+Notice also why tuning a simple quadratic penalty $1 - \alpha s^2$ across both pairs and triples fails admissibility: at $k = 5, \x = (1/5^5)$, $1 - 5 + \sum_{10}(1 - \alpha(2/5)^2) \le 0$ forces $\alpha \ge 15/4$. However, at $k = 6$ the exact point $\x = (\frac{139}{1000}, \frac{7}{50}, \frac{141}{1000}, \frac{37}{250}, \frac{149}{1000}, \frac{283}{1000}) \in \Hsup(\frac{887}{2000}) \cap \R^6$ gives exact evaluation $(\one \star g_{15/4}^{(2)})(\x) = +\frac{89253}{200000} = +0.446265 > 0$, destroying admissibility even below $4/9$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:clipped-linear} and Corollary~\ref{cor:shifted-quad}]
+For $M \ge 11/4$, note $p_2^{(M)}(s) \le 1$ and $p_2^{(M)}(s) \le \frac{2}{5} + \frac{2}{5}M - Ms$ everywhere on $\R$, while $p_3 = 1$ and $g_4 = 0$.
+\begin{itemize}
+  \item $k = 2, 3a, 3b, 4a, 4b$: Immediate from $p_2^{(M)} \le 1$ and $p_3 = 1$, giving $\le 0$ ($k=2$), $-2$ ($3a$), $-1 + p_2 \le 0$ ($3b$), $-3 + 3 = 0$ ($4a$), and $-3 + |P_{\le 3}| \le 0$ ($4b$).
+  \item $k = 5, m = 4$ (active only when $\theta > 4/9$): all $6$ pairs and $4$ triples in $\{1,2,3,4\}$ lie below $\theta$, giving $1 - 4 + 6 - 4 = -1 < 0$.
+  \item $k = 5, m = 5$: Put $t := |T(\x)|$, so $|P(\x)| = 10 - t$ and $\sum_{E \in P} s(E) = 4 - t + \sum_{F \in T} s(F)$ (since complementary pairs and triples sum to $1$).
+    \begin{itemize}
+      \item $t = 0$: $\sum_{10} p_2^{(M)}(s(E)) \le 10(\frac{2}{5} + \frac{2}{5}M) - 4M = 4 \implies (\one\star g_M) \le 0$.
+      \item $t = 1$: Unique downward-closed ideal $T = \{\{1,2,3\}\}$, $P^c = \{\{4,5\}\}$. Bound the $3$ inner pairs of $\{1,2,3\}$ by $1$ and the $6$ cross-pairs (whose sum equals $3 - s(\{1,2,3\}) > 3 - \theta$) by $\frac{2}{5} + \frac{2}{5}M - Ms$:
+      \[
+        (\one \star g_M) < -5 + 3 + \frac{12}{5} + M\!\left(\theta - \frac{3}{5}\right) = \frac{2}{5} - M\!\left(\frac{3}{5} - \theta\right) \le 0 \iff M \ge \frac{2}{3 - 5\theta},
+      \]
+      and $\frac{2}{3 - 5\theta} < \frac{11}{4}$ for every $\theta < \frac{5}{11}$.
+      \item $t = 2$: Unique ideal $T = \{\{1,2,3\}, \{1,2,4\}\}$, $P^c = \{\{4,5\}, \{3,5\}\}$. Here $x_4 < \theta - 2\nu \implies x_5 = 1 - s(\{1,2,3\}) - x_4 > 1 - 2\theta + 2\nu = 3\nu$ (note that since $x_3 > 2\nu$ also implies $s(\{1,2,4\}) > 4\nu$, $t = 2$ is impossible for $\theta \le 4/9$!). Bound $\{12,13,23,14,24\}$ by $1$ and the $3$ pairs $\{34,15,25\}$ (whose sum equals $1 + x_5 > 1 + 3\nu = 4 - 6\theta$) by $\frac{2}{5} + \frac{2}{5}M - Ms$:
+      \[
+        (\one\star g_M) < -6 + 5 + \frac{6}{5} + M\!\left(6\theta - \frac{14}{5}\right) = \frac{1 - M(14 - 30\theta)}{5} \le 0 \iff M \ge \frac{1}{14 - 30\theta},
+      \]
+      and $\frac{1}{14 - 30\theta} < \frac{11}{4}$ on $(2/5, 5/11)$.
+      \item $t \ge 3$: $-4 + (10 - t) - t = 6 - 2t \le 0$.
+    \end{itemize}
+  \item $k = 6$: Since $5\nu > \theta$, $m = 6$, and the $20$ triples split into $10$ complementary couples so $|T| = 10$ identically; with $|P| \le 15$, $1 - 6 + \sum_P p_2 - 10 \le 0$.
+  \item $k = 7$: Since $6\nu > 1 - \theta$, $m = 7$. No $4$-subset $Q$ containing $7$ has $s(Q) < \theta$, because otherwise $s(\{4,5,6\}) = 1 - s(\{1,2,3,7\}) > 1 - \theta \implies x_7 \ge x_6 > \frac{1-\theta}{3}$, forcing $s(\{1,2,3,7\}) > 3\nu + \frac{1-\theta}{3} = \frac{10 - 19\theta}{3} \ge \theta$ (since $\theta \le 5/11$), contradiction. Hence at most $\binom{6}{4} = 15$ $4$-subsets have sum $< \theta$, so by complementation $|T| \ge 35 - 15 = 20$ and $1 - 7 + 21 - 20 = -5 < 0$.
+  \item $k = 8, 9$ (when $\theta > 4/9$): By Theorem~\ref{thm:unique-polytope}, $m = k$ and every triple lies below $\theta$, giving $1 - 8 + 28 - 56 = -35 < 0$ ($k=8$) and $1 - 9 + 36 - 84 = -56 < 0$ ($k=9$).
+  \item $k \ge 10$: Empty by Theorem~\ref{thm:emptiness}.
+\end{itemize}
+Strict non-negativity on $[2\nu, \theta)$ requires $\frac{2}{5} - M(\theta - \frac{2}{5}) \ge 0 \iff M \le \frac{2}{5\theta - 2}$; noting $\frac{2}{5\theta - 2} \ge \frac{11}{4}$ on $(2/5, 5/11)$ and equals $9$ at $\theta = 4/9$ proves Theorem~\ref{thm:clipped-linear}. Choosing $M = L(\theta) := \frac{3}{4(5\theta - 2)}$ gives $p_2^{\mathrm{sl}}(s) = \frac{1}{4} + \frac{3}{4}\frac{\theta - s}{\theta - 2\nu} \in [\frac{1}{4}, 1]$ and $L(\theta) \ge \frac{3}{4}(11/3) = \frac{11}{4}$ everywhere on $(2/5, 5/11)$, proving Corollary~\ref{cor:shifted-quad}(1), while (2) is immediate from $1 - \frac{15}{4}s^2 = (\frac{2}{5} - 3(s - \frac{2}{5})) - \frac{15}{4}(s - \frac{2}{5})^2 \le p_2^{(3)}(s)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:twostep}]
+Clearly $p_2^{\mathrm{2sl}}(x, y) \in [0, 1]$ on $x + y < \theta$, with $\frac{1}{3} + K(s_{\mathrm{mid}} - \theta) = \frac{1}{3} + \frac{2}{7\theta - 3}\bigl(\frac{3 - 7\theta}{6}\bigr) = 0$. Every regime except $k = 5, m = 5, t \in \{0, 1, 2\}$ matches Theorem~\ref{thm:clipped-linear}. For $k = 5, m = 5$:
+\begin{itemize}
+  \item $t = 0$: Here $x_1 + x_2 + x_3 > 1 - \theta$ and $x_4 + x_5 < \theta \implies x_3 < \theta/2$. If $x_1 < c_1$, then $2x_2 \ge x_1 + x_2 > 1 - \frac{3}{2}\theta = 2c_1 \implies x_2 > c_1$; also $c_1 < \frac{1-\theta}{3}$ (since $\theta > 2/5$), so $x_2 + x_3 > \frac{2(1-\theta)}{3} = c_2$. Hence only the $4$ pairs involving $x_1$ can be nonzero, giving $\sum p_2^{\mathrm{2sl}} \le 4$. If $x_1 \ge c_1$, only pairs with sum $< c_2$ can be nonzero; any downward-closed set of $\ge 5$ pairs in $\binom{[5]}{2}$ must contain either $\{2,4\}$ or both $\{1,5\}$ and $\{2,3\}$. Yet $x_2 + x_4 < c_2 \implies 2(x_2+x_4) \ge (x_1+x_2+x_3) + x_3 \ge \frac{4}{3}(x_1+x_2+x_3) > 2c_2$, contradiction, and $x_1+x_5 < c_2, x_2+x_3 < c_2 \implies 1 - \frac{\theta}{2} \le 1 - x_4 = (x_1+x_5) + (x_2+x_3) < 2c_2 = \frac{4(1-\theta)}{3}$, contradicting $\theta > 2/5$. Thus at most $4$ pairs are nonzero, so $\sum p_2^{\mathrm{2sl}} \le 4$.
+  \item $t = 1$: Here $x_1+x_2+x_3 < \theta \implies 2x_2 \le x_2 + x_3 < \theta - \nu = 3\theta - 1$, and $x_1+x_2+x_4 > 1 - \theta \implies x_1 + x_4 > \frac{3-5\theta}{2} = c_b > c_2$ (since $\theta < 5/11$). Every one of the $6$ cross-pairs satisfies $s \in (c_2, \theta)$, where $p_2^{\mathrm{2sl}}(x, y) \le \frac{1}{3} + K(s_{\mathrm{mid}} - s)$ because the linear expression exceeds $0$ on $s < \theta$. As their sum is $3 - s(\{1,2,3\}) > 3 - \theta = 6s_{\mathrm{mid}}$, summing gives $\sum_{6\text{ cross}} p_2^{\mathrm{2sl}} < 6(\frac{1}{3}) + K(6s_{\mathrm{mid}} - (3-\theta)) = 2$, so $(\one\star g) < -4 + 3 + 2 - 1 = 0$.
+  \item $t = 2$: Each of $\{3,4\}, \{1,5\}, \{2,5\}$ has sum $> 4\nu > c_b > c_2$ (since $\theta < 5/11$), and their sum is $1 + x_5 > 1 + 3\nu = 4 - 6\theta$. Thus $\sum_3 p_2^{\mathrm{2sl}} < 1 + K(3s_{\mathrm{mid}} - (4 - 6\theta)) = 1 + K\frac{11\theta - 5}{2} < 1$, yielding $(\one\star g) < -4 + 5 + 1 - 2 = 0$.
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:AB-weights} and Lemma~\ref{lem:r4-aug}]
+For any $\x \in \Delta_5$ ($\sum_{i=1}^5 x_i = 1$), observe the two exact constant-sum identities:
+\begin{equation}
+  \label{eq:simplex-invariants}
+  \sum_{1 \le i < j \le 5} (x_i + x_j) = 4, \qquad
+  \sum_{1 \le i < j \le 5} (x_i^2 + 8x_i x_j + x_j^2) = 4\sum_{i=1}^5 x_i^2 + 8\sum_{1 \le i < j \le 5} x_i x_j = 4\left(\sum_{i=1}^5 x_i\right)^2 = 4.
+\end{equation}
+Since $p_2^{(a,b)} \le 1$ and $p_3 = 1$, all cases except $k = 5, m = 5, t \in \{0, 1, 2\}$ follow verbatim from Theorem~\ref{thm:clipped-linear}. For $k = 5, m = 5$:
+\begin{itemize}
+  \item $t = 0$: Applying~\eqref{eq:simplex-invariants} immediately yields $\sum_{10} p_2^{(a,b)}(x_i, x_j) \le 4 + a(4 - 4) + b(4 - 4) = 4$.
+  \item $t = 1$: Put $S := x_1+x_2+x_3 \in [3\nu, \theta) \subseteq [\frac{3}{10}, \frac{9}{20}]$. The $6$ cross-pairs between $\{1,2,3\}$ and $\{4,5\}$ have linear sum $3 - S$, while by Cauchy--Schwarz ($x_1^2+x_2^2+x_3^2 \ge S^2/3$ and $x_4^2+x_5^2 \ge (1-S)^2/2$),
+  \[
+    \sum_{\substack{i \in \{1,2,3\} \\ j \in \{4,5\}}} (x_i^2 + 8x_i x_j + x_j^2)
+    \ge \frac{2}{3}S^2 + \frac{3}{2}(1-S)^2 + 8S(1-S)
+    = \frac{3}{2} + 5S - \frac{35}{6}S^2 =: Q(S).
+  \]
+  Consequently $(\one \star g) \le f(S) := \frac{2}{5} + a(S - \frac{3}{5}) + b(\frac{12}{5} - Q(S))$. Since $f''(S) = \frac{35}{3}b > 0$, $f$ is strictly convex on $[\frac{3}{10}, \frac{9}{20}]$, so $\max f$ is attained at the endpoints:
+  \begin{align*}
+    \mathrm{AB}(0, 7):\quad & f\!\left(\tfrac{3}{10}\right) = -\frac{1}{8} < 0, \qquad f\!\left(\tfrac{9}{20}\right) = -\frac{25}{32} < 0, \\
+    \mathrm{AB}(-1/2, 15/2):\quad & f\!\left(\tfrac{3}{10}\right) = -\frac{1}{80} < 0, \qquad f\!\left(\tfrac{9}{20}\right) = -\frac{253}{320} < 0.
+  \end{align*}
+  \item $t = 2$ (active only for $\theta \in (4/9, 9/20]$, i.e., $\nu \in [1/10, 1/9)$): Writing $\x = \x^0 + \bdelta$ with $\x^0 = (\nu,\nu,2\nu,2\nu,3\nu)$, $\delta_j \ge 0$, and $\sum_{j=1}^5 \delta_j = 1 - 9\nu > 0$, set $R(\x) := (x_3^2+8x_3x_4+x_4^2) + (x_1^2+8x_1x_5+x_5^2) + (x_2^2+8x_2x_5+x_5^2)$. Expanding gives $R(\x^0) = 108\nu^2$, $\nabla R(\x^0) = (26\nu, 26\nu, 20\nu, 20\nu, 28\nu)$, and non-negative quadratic $\bdelta$-terms, so
+  \[
+    R(\x) > 108\nu^2 + 20\nu(1 - 9\nu) = 20\nu - 72\nu^2 \ge \frac{32}{25} \qquad \bigl(\nu \in [1/10, 1/9)\bigr).
+  \]
+  Meanwhile $\{2,5\} \in P$ enforces $x_5 < \theta - \nu = 3\theta - 1 \le \frac{7}{20}$, so $s(3,4)+s(1,5)+s(2,5) = 1 + x_5 < \frac{27}{20}$. As $a \le 0$,
+  \[
+    (\one \star g) < \frac{1}{5} + a\!\left(\frac{6}{5} - \frac{27}{20}\right) - b\!\left(\frac{32}{25} - \frac{6}{5}\right),
+  \]
+  which equals $-\frac{9}{25} < 0$ for $\mathrm{AB}(0, 7)$ and $-\frac{13}{40} < 0$ for $\mathrm{AB}(-1/2, 15/2)$.
+\end{itemize}
+Furthermore, since $x^2 + 8xy + y^2 = (x+y)^2 + 6xy \le \frac{5}{2}(x+y)^2 < \frac{5}{2}\theta^2 \le \frac{81}{160}$ and $x+y \ge 2\nu \ge 1/5$, $p_2$ is bounded below by $-\frac{11}{32}$ for $\mathrm{AB}(0, 7)$ and $-\frac{159}{320}$ for $\mathrm{AB}(-1/2, 15/2)$.
+
+Finally, for Lemma~\ref{lem:r4-aug}, adding $g_4 = 1/3$ leaves $k \le 4$ and $k = 5, m = 5$ untouched; at $k = 5, m = 4$ it adds $1/3$ to $-1$; at $k = 6$, since $\theta < 7/15$, no $4$-subset containing $6$ is $< \theta$, so the lower $4$-subsets $Q$ form a prefix of $(1234) < (1235) < (1245) < (1345) < (2345)$ ($|Q| \le 5$). When $|Q| = 0$ there is no $g_4$ change; when $|Q| = 1$, $(5,6) \notin P$ so $|P| \le 14$ giving $\le -1 + 1/3 = -2/3 < 0$; when $2 \le |Q| \le 5$, $(4,6), (5,6) \notin P$ so $|P| \le 13$ giving $\le -2 + |Q|/3 \le -1/3 < 0$. At $k = 7$, $q := |Q| \le \binom{6}{4} = 15$ gives $1 - 7 + 21 - (35 - q) + q/3 = \frac{4}{3}q - 20 \le 0$; at $k = 8$ it gives $-35 + 35/3 = -70/3 < 0$; and at $k = 9$ it gives $-56 + 126/3 = -14 < 0$.
+\end{proof}
+
+\section{Deterministic Interval Certifications, Obstructions, and Open Questions}
+\label{sec:numerics}
+
+All computations in~\texttt{verify\_\allowbreak paper5.py} (executed via \texttt{bash reproduce.sh}) certify Tables~\ref{tab:cert} and~\ref{tab:nogo} deterministically with zero Monte Carlo sampling: Parts~1--2 use exact \texttt{fractions.\allowbreak Fraction} rational arithmetic, while Parts~3--4 compile an embedded \texttt{g++ -O3 -std=c++17} kernel evaluating $15{,}000$-panel monotone interval quadrature for $I_{3a}$, adaptive 2D boxes for $I_{3b}$, adaptive 3D/4D/5D/6D interval boxes with complement-symmetry subsum pruning for $I_4, I_5, I_6, I_7$, and exact simplex-volume upper bounds for $I_8, I_9$ ($I_k = 0$ for $k \ge 10$ by Theorem~\ref{thm:emptiness}).
+
+\begin{remark}[Epistemic precision and sign-convention caveats]
+  Parts~3--4 of \texttt{verify\_\allowbreak paper5.py} use IEEE-754 \texttt{double} interval endpoints augmented with explicit outward safety slacks ($\varepsilon = 10^{-12}$ on subsum pruning, $10^{-12}$ on negative-part bounds, $10^{-15}$ on box clamping) rather than directed-rounding MPFR arithmetic; the smallest positive margin ($+0.001372$) exceeds IEEE-754 \texttt{double} roundoff by roughly nine orders of magnitude. Notice also that under the stricter alternating-sign convention $(-1)^{|\y|}g(\y) \in [0, 1]$, \texttt{shifted\_lin} certifies $\theta = 0.4450$, \texttt{lin\_M9} certifies $\theta = 4/9$, and \texttt{2step\_lin} certifies $\theta = 0.4490$; under the general bounded real-valued symmetric weight convention of~\cite{FordMaynard2024}, $\mathrm{AB}(-1/2, 15/2)$ certifies $\theta = 9/20 = 0.4500$.
+\end{remark}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Deterministic outer-interval lower bounds $C^-_{\mathrm{det}}(\ge 1/2, \theta, \nu)$ across symmetric weight families (\texttt{ZERO} Monte Carlo; truncated display from exact JSON).}
+  \label{tab:cert}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lccccccccccc@{}}
+    \toprule
+    Weight & $[0,1]$ sign? & $\theta$ & $I_{3a}^{\mathrm{ub}}$ & $I_{3b}^{\mathrm{ub}}$ & $I_4^{\mathrm{ub}}$ & $I_5^{\mathrm{ub}}$ & $I_6^{\mathrm{ub}}$ & $I_7^{\mathrm{ub}}$ & $I_8^{\mathrm{ub}}$ & $I_9^{\mathrm{ub}}$ & $C^-_{\mathrm{det}}$ \\
+    \midrule
+    \texttt{g32} & Yes & $0.4400$ & $0.50612$ & $0.27356$ & $0.08475$ & $0.00115$ & $0.00008$ & $0.00004$ & $0$ & $0$ & $+0.134296$ \\
+    \texttt{g32} & Yes & $0.4435$ & $0.54396$ & $0.32681$ & $0.11483$ & $0.00171$ & $0.00005$ & $0.00022$ & $0$ & $0$ & $+0.012409$ \\
+    \texttt{shifted\_lin} & Yes & $4/9$ & $0.55450$ & $0.29609$ & $0.12644$ & $0.00637$ & $0.00040$ & $0.00006$ & $0$ & $0$ & $+0.016143$ \\
+    \texttt{shifted\_lin} & Yes & $0.4450$ & $0.56076$ & $0.30286$ & $0.12800$ & $0.00401$ & $0.00015$ & $0.00002$ & $2.48\cdot 10^{-6}$ & $0$ & $+0.004204$ \\
+    \texttt{lin\_M9} & Yes & $4/9$ & $0.55450$ & $0.22773$ & $0.10772$ & $0.00461$ & $0.00033$ & $0.00005$ & $0$ & $0$ & $+0.105069$ \\
+    \texttt{lin\_M9} & No & $0.4475$ & $0.58957$ & $0.25868$ & $0.13362$ & $0.00494$ & $0.00021$ & $0.00004$ & $2.26\cdot 10^{-5}$ & $2.25\cdot 10^{-10}$ & $+0.012916$ \\
+    \texttt{2step\_lin} & Yes & $4/9$ & $0.55450$ & $0.18167$ & $0.10404$ & $0.00542$ & $0.00029$ & $0.00005$ & $0$ & $0$ & $+0.154033$ \\
+    \texttt{2step\_lin} & Yes & $0.4480$ & $0.59545$ & $0.22475$ & $0.14114$ & $0.01001$ & $0.00073$ & $0.00019$ & $3.27\cdot 10^{-5}$ & $7.70\cdot 10^{-10}$ & $+0.027695$ \\
+    \texttt{2step\_lin} & Yes & $0.4490$ & $0.60735$ & $0.23601$ & $0.14720$ & $0.00753$ & $0.00028$ & $0.00006$ & $6.74\cdot 10^{-5}$ & $5.96\cdot 10^{-9}$ & $+0.001508$ \\
+    \texttt{AB\_0\_7} & No & $0.4490$ & $0.60735$ & $0.22077$ & $0.14284$ & $0.01088$ & $0.00117$ & $0.00030$ & $7.72\cdot 10^{-5}$ & $6.73\cdot 10^{-9}$ & $+0.016615$ \\
+    \texttt{AB\_0\_7} & No & $0.4500$ & $0.61942$ & $0.22691$ & $0.14676$ & $0.00775$ & $0.00042$ & $0.00009$ & $1.52\cdot 10^{-4}$ & $3.57\cdot 10^{-8}$ & $-0.001505$ \\
+    \texttt{AB\_m05\_75} & No & $4/9$ & $0.55450$ & $0.18396$ & $0.10017$ & $0.00463$ & $0.00033$ & $0.00005$ & $0$ & $0$ & $+0.156356$ \\
+    \texttt{AB\_m05\_75} & No & $0.4490$ & $0.60735$ & $0.21832$ & $0.14257$ & $0.01100$ & $0.00119$ & $0.00030$ & $8.17\cdot 10^{-5}$ & $7.08\cdot 10^{-9}$ & $+0.019198$ \\
+    \texttt{AB\_m05\_75} & No & $0.4500$ & $0.61942$ & $0.22438$ & $0.14634$ & $0.00781$ & $0.00042$ & $0.00009$ & $1.61\cdot 10^{-4}$ & $3.76\cdot 10^{-8}$ & $+0.001372$ \\
+    \texttt{AB\_m05\_75\_g4} & No & $0.4500$ & $0.61942$ & $0.22438$ & $0.14634$ & $0.00777$ & $0.00041$ & $0.00009$ & $1.61\cdot 10^{-4}$ & $3.76\cdot 10^{-8}$ & $+0.001432$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Deterministic inner-interval No-Go upper bounds $C^- \le 1 - I_{3a}^{\mathrm{lb}} - I_{3b}^{\mathrm{lb}} - I_4^{\mathrm{lb}}$ bracketing failure locations.}
+  \label{tab:nogo}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccl@{}}
+    \toprule
+    Weight / Envelope & $\theta$ & $I_{3a}^{\mathrm{lb}}$ & $I_{3b}^{\mathrm{lb}}$ & $I_4^{\mathrm{lb}}$ & $C^-_{\mathrm{det, ub}}$ & Conclusion \\
+    \midrule
+    \texttt{g32} & $4/9$ & $0.55440$ & $0.34073$ & $0.11428$ & $-0.009407$ & Fails strictly at $4/9$ \\
+    \texttt{two\_slope\_dom} ($\frac{3}{2}, \frac{1250}{723}$) & $4/9$ & $0.55440$ & $0.34073$ & $0.11195$ & $-0.007074$ & Entire admissible $g_{\lambda_2,\lambda_3}$ family fails at $4/9$ \\
+    \texttt{shifted\_lin} & $0.4460$ & $0.57206$ & $0.31590$ & $0.12853$ & $-0.016487$ & Zero bracketed in $(0.4450, 0.4460)$ \\
+    \texttt{lin\_M9} & $0.4490$ & $0.60724$ & $0.27342$ & $0.13680$ & $-0.017455$ & Zero bracketed in $(0.4475, 0.4490)$ \\
+    \texttt{2step\_lin} & $0.4500$ & $0.61930$ & $0.24731$ & $0.14516$ & $-0.011775$ & Zero bracketed in $(0.4490, 0.4500)$ \\
+    \texttt{optimistic\_step\_04} (non-adm.) & $0.4500$ & $0.61930$ & $0.24032$ & $0.13920$ & $+0.001182$ & Passes $I_{3..4}$ marginally ($I_5 \approx -0.01$) \\
+    \texttt{optimistic\_step\_04} (non-adm.) & $0.4510$ & $0.63154$ & $0.25086$ & $0.15087$ & $-0.033273$ & Dies before $0.4510$ \\
+    \texttt{optimistic\_step\_04} (non-adm.) & $5/11$ & $0.67640$ & $0.29065$ & $0.19864$ & $-0.165689$ & $I_{3a}$ wall leaves only $0.32360$ at $5/11$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+Four natural open problems remain:
+\begin{enumerate}
+  \item Determining the exact supremum $\theta^*_{\mathrm{FM}}$ of the anchored-at-$1/2$ Ford--Maynard lower bound over all admissible symmetric weights (now proved $\ge 9/20 = 0.4500$, and $\ge 0.4490$ under $[0,1]$ alternating-sign weights; exploratory checks suggest $\mathrm{AB}(-1/2, 15/2)$ vanishes near $0.4504$--$0.4505$).
+  \item Closing the tiny $k = 6$ gap between $\frac{2500}{2169}\lambda_2$ and $\frac{1}{2\theta}\lambda_2$ in Theorem~\ref{thm:two-slope} by computing $\sup_{\x \in \Hsup(\theta)\cap\R^6} \sum_{F \in T(\x)} s(F)$ on $(3/7, 4/9]$.
+  \item Replacing IEEE-754 \texttt{double} interval arithmetic by directed-rounding MPFR or rational-interval arithmetic for $k = 3,\dots, 7$ at $\theta = 9/20$.
+  \item Classifying all integers $m \ge 4$ for which $\Hsup(\theta) \cap \R^{2m}$ possesses a unique feasible self-dual $m$-subset ideal across the entire interval $\bigl(\frac{m}{2m+1}, \frac{m+1}{2m+3}\bigr)$ (established here for $m = 4$).
+\end{enumerate}
+
+\section*{Funding}
+This research received no external grant support and was conducted as self-funded independent research.
+
+\section*{Declaration of Competing Interest}
+The author declares no competing financial or personal interests.
+
+\section*{Data Availability}
+Complete verification scripts (\texttt{verify\_\allowbreak paper5.py}, \texttt{reproduce.sh}) and certified JSON tables (\texttt{tables/\allowbreak frontier5\_\allowbreak results.json}) are preserved alongside this paper at \href{https://github.com/Canoir/goldbach-frontier-preprints}{\texttt{https://\allowbreak github.com/\allowbreak Canoir/\allowbreak goldbach-frontier-preprints}}.
+
+\section*{AI-Assisted Research and Software Disclosure}
+AI mathematical and coding assistants were utilized to help search symmetric weight families, check simplex-dual algebraic bounds, implement the embedded C++ outer-interval quadrature kernel, and format the manuscript in \LaTeX. The author originated and directed the research program, audited every proof and certified table, and takes full scientific responsibility for every claim in this manuscript.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}
