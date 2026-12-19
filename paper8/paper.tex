@@ -1,0 +1,634 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\setlength{\textwidth}{6.25in}
+\setlength{\textheight}{8.6in}
+\calclayout
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Breaking Grimmelt's 7/120 Short-Interval Binary Goldbach Threshold via Fixed-Modulus Harman-Watt-Wong Type-I2, Zero-q-Loss Chen-Gupta-Li Collapse, and Multilinear Buchstab Sieving},
+  pdfauthor={Amir Hossein Vahedi}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\begin{document}
+
+\title[Breaking Grimmelt's $7/120$ Short-Interval Goldbach Threshold]{%
+  Breaking Grimmelt's $7/120$ Short-Interval Binary Goldbach Threshold via
+  Fixed-Modulus Harman--Watt--Wong Type-$\mathrm{I}_2$, Zero-$q$-Loss
+  Chen--Gupta--Li Collapse, and Multilinear Buchstab Sieving}
+
+\author{Amir Hossein Vahedi}
+\address{Independent Researcher; ORCID: \href{https://orcid.org/0009-0006-4036-7052}{\texttt{0009-0006-4036-7052}}; GitHub: \href{https://github.com/canoir}{\texttt{https://github.com/canoir}}}
+\email{work.vahedi@gmail.com}
+\date{\today}
+
+\subjclass[2020]{Primary 11P32; Secondary 11N05, 11N36, 11M26, 11L05, 11L07}
+\keywords{Binary Goldbach problem, short intervals, Harman--Watt--Wong mean value theorem, Buchstab sieve, Dirichlet polynomials, multilinear Type-III/IV/V decompositions, exact rational certification, Lean 4}
+
+\begin{abstract}
+We study the exceptional set for the binary Goldbach problem $2n = p + q$ in short intervals $(X - H, X]$ with $O_A(H(\log X)^{-A})$ exceptions, lowering the inner $Y^\phi$-rough Harman--Grimmelt minorant exponent $\phi_{\mathrm{a.a.}}$ strictly below the longstanding threshold $1/18$ ($\gamma = 2\phi_{\mathrm{a.a.}} = 1/9$) in three epistemically separated tracks. All sieve lower bounds are produced by a zero-Monte-Carlo, outward-safe deterministic box-certification kernel coupled with $384$ independent exact \texttt{Fraction} boundary-box re-audits (including $30$ direct Bland-rule three-dimensional simplex LP matches) and a standalone \texttt{Init}-only Lean~4 (\texttt{v4.37.1}) formalization of $17$ exact algebraic and rational theorems with zero \texttt{sorry}.
+
+\emph{Track~1 (100\% unconditional).} Using only peer-reviewed results---Huxley's large-value theorem, Montgomery's Hal\'asz--Montgomery $L^4$ inequality, Kim--Sarnak's $7/64$ bound inside Harman--Watt--Wong's fixed-modulus mean-value theorem (\emph{Quart.\ J.\ Math.}, 2004), Khale's explicit Vinogradov--Korobov zero-free region (2024), and Grimmelt's nonnegative model (\emph{Ann.\ Sc.\ Norm.\ Super.\ Pisa}, 2022)---we transfer fixed-$q$ Type-$\mathrm{I}_2$ estimates up to $M + N \approx 0.6433$ into a multilinear Buchstab sieve via a Parseval-monotonicity character-twisted fundamental lemma and a three-regime small-prime Type-II lemma with zero $\phi$-headroom loss. This certifies $c_{\nu,\mathrm{det}}(1/19) = +0.0203 > 0$, establishing unconditionally that almost all even $2n \in (X - H, X]$ are sums of two primes whenever $H > X^{21/380 + \varepsilon}$ ($21/380 \approx 0.055263 < 7/120 \approx 0.058333$).
+
+\emph{Track~2 (conditional, zero HWW).} Conditional solely on the unrefereed fixed-$q$ character large-value preprint of Chen, Gupta, and Li (\texttt{arXiv:2507.08296}), we prove a zero-$q$-loss collapse for $\phi \le 4/9$ and $\nu \in [2/3, 1)$ that lifts the bilinear endpoint at $\phi = 1/18$ from $16/135$ to $31/252$ and certifies $\phi_{\mathrm{a.a.}} = 5/94$ ($H > X^{21/376+\varepsilon} \approx X^{0.055851}$, or $X^{13/235+\varepsilon} \approx X^{0.055319}$ under Runbo Li's unrefereed outer exponent $\theta_1 = 13/25$) without any Kloosterman-sum or fourth-moment input.
+
+\emph{Track~3 (conditional, combined).} Combining Chen--Gupta--Li with unconditional Harman--Watt--Wong Type-$\mathrm{I}_2$ certifies pure Depth-4 positivity at $\phi = 1/20$ ($H > X^{21/400+\varepsilon} = X^{0.0525}$, or $X^{13/250+\varepsilon} = X^{0.0520}$) and pushes down to $\phi_{\mathrm{a.a.}} = 3/62$ ($c_{\nu,\mathrm{det}} = +0.0266$), yielding $H > X^{63/1240+\varepsilon} \approx X^{0.050806}$ (and $X^{39/775+\varepsilon} \approx X^{0.050323}$ with $\theta_1 = 13/25$).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+The binary Goldbach problem in short intervals asks for the smallest exponent $\theta > 0$ such that for every $\varepsilon > 0$ and $A > 0$, all but $O_{A,\varepsilon}(H(\log X)^{-A})$ even integers $2n \in (X - H, X]$ with $H = X^{\theta + \varepsilon}$ can be written as $2n = p + q$ with primes $p, q$. In the asymptotic regime, Perelli and Pintz~\cite{PerelliPintz1993} paired Huxley's zero-density estimate~\cite{Huxley1972,Huxley1975} with the circle method to obtain $H > X^{1/3+\varepsilon}$ for the full representation count and $H > X^{7/36+\varepsilon}$ for localized counts. In the sieve-existence regime, replacing primes by Harman-sieve minorants~\cite{Harman2007,FriedlanderIwaniec2010} decouples the problem into a two-factor product
+\begin{equation}
+  \label{eq:two-factor}
+  Y = X^{\theta_1 + o(1)}, \qquad H = Y^{\gamma + o(1)} = X^{\theta_1 \gamma + o(1)}, \qquad \gamma = 2\phi_{\mathrm{a.a.}},
+\end{equation}
+where the outer exponent $\theta_1$ governs prime minorants on $(X - 2Y, X]$ modulo polylogarithmic moduli $q \le (\log X)^B$, while the inner exponent $\phi_{\mathrm{a.a.}}$ governs minor-arc mean-square control on $[1, Y]$ for power-level fixed moduli $q \le H^{1/2} = Y^{\phi_{\mathrm{a.a.}}}$ at conductor-height $T^* := q T_q = Y^{1 - \phi_{\mathrm{a.a.}} + o(1)}$.
+
+Building on Mikawa~\cite{Mikawa1992} ($7/48$), Jia~\cite{Jia1996b} ($7/108$), and Harman~\cite{Harman2007} ($11/180$), Grimmelt~\cite{Grimmelt2022} established the peer-reviewed record $H > X^{7/120 + \varepsilon}$ ($\frac{7}{120} = \frac{21}{40}\cdot\frac{1}{9} \approx 0.058333$) by combining a nonnegative model lifting Baker--Harman--Pintz's outer exponent $\theta_1 = 21/40 = 0.525$~\cite{BakerHarmanPintz2001} (via Watt's mean-value theorem~\cite{Watt1995} and its character extension by Harman, Watt, and Wong~\cite{HarmanWattWong2004}) with Jia--Harman's inner exponent $\phi_{\mathrm{a.a.}} = 1/18$ ($\gamma = 1/9$). For $q = 1$ primes in almost all short intervals, Jia~\cite{Jia1996a} reached $1/20$ using Deshouillers--Iwaniec sixth-moment bounds, and Runbo Li~\cite{RunboLi2024} recently refined Watt-type Type-$\mathrm{I}_2$ estimates to $1/21.5$.
+
+In our companion papers~\cite{Vahedi2026Paper3,Vahedi2026Paper7}, we proved unconditionally that replacing Montgomery--Huxley large-value bounds with Guth--Maynard's theorem~\cite{GuthMaynard2026} yields strictly zero enlargement of the fixed-$q$ \emph{bilinear} Type-II range across $\phi \in [1/18, 1/14]$ (pinning the lower endpoint at $\alpha = 16/135$ for $\phi = 1/18$), while passing to fixed-$q$ \emph{trilinear} Type-III decompositions shatters that dead zone in exact rational linear programs. Here we convert those structural phenomena into certified, full-density short-interval binary Goldbach theorems via three ingredients:
+\begin{enumerate}[leftmargin=2em]
+  \item an unconditional fixed-modulus transfer of Harman--Watt--Wong (2004) Theorem~1~\cite{HarmanWattWong2004} (incorporating the Kim--Sarnak $7/64$ bound~\cite{KimSarnak2003}) into Type-$\mathrm{I}_2$ Buchstab expansions with zero $\phi$-headroom loss;
+  \item a zero-$q$-loss collapse of the unrefereed fixed-$q$ character large-value theorem of Chen, Gupta, and Li~\cite{ChenGuptaLi2025} across $\nu \in [2/3, 1)$ for all $\phi \le 4/9$; and
+  \item a 100\% deterministic, outward-safe box-certification kernel combining exact 1D-inversion multilinear Type-III/IV/V tests (pure and paired dual rays), Depth-4 Buchstab expansion inside the hard region, and disjoint $4/5/6$-prime stratum recovery.
+\end{enumerate}
+
+Table~\ref{tab:records} summarizes the historical progression and our three tracks; Table~\ref{tab:epistemic} strictly isolates every unconditional theorem from every unrefereed preprint dependency.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Two-factor anatomy $\theta = \theta_1 \cdot 2\phi_{\mathrm{a.a.}}$ of short-interval binary Goldbach existence records on $(X - H, X]$ with exceptional set $O_{A,\varepsilon}(H(\log X)^{-A})$. All new rows use Grimmelt's unconditional outer exponent $\theta_1 = 21/40$; footnotes record the conditional upgrade under Runbo Li's unrefereed $\theta_1 = 13/25$~\cite{RunboLi2023,RunboLi2026,Vahedi2026Paper3}.}
+  \label{tab:records}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Result & $\theta_1$ & $\phi_{\mathrm{a.a.}}$ & $\theta = 2\theta_1\phi_{\mathrm{a.a.}}$ & Status \\
+    \midrule
+    Mikawa (1992)~\cite{Mikawa1992} & $7/12$ & $1/8$ & $7/48 \approx 0.145833$ & Unconditional \\
+    Jia (1996)~\cite{Jia1996b} & $7/12$ & $1/18$ & $7/108 \approx 0.064815$ & Unconditional \\
+    Harman (2007)~\cite{Harman2007} & $11/20$ & $1/18$ & $11/180 \approx 0.061111$ & Unconditional \\
+    Grimmelt (2022)~\cite{Grimmelt2022} & $21/40$ & $1/18$ & $7/120 \approx 0.058333$ & Unconditional \\
+    \midrule
+    \textbf{Track~1 (Hux + HWW, Thm.~\ref{thm:uncond})} & $21/40$ & $1/19$ & $\mathbf{21/380 \approx 0.055263}$ & \textbf{100\% Unconditional} \\
+    Track~2 (CGL only, no HWW, Thm.~\ref{thm:cgl-only}) & $21/40$ & $5/94$ & $21/376 \approx 0.055851$ & Cond.\ on~\cite{ChenGuptaLi2025} \\
+    Track~3 (CGL + HWW, Thm.~\ref{thm:cgl-hww}) & $21/40$ & $1/20$ & $21/400 = 0.052500$ & Cond.\ on~\cite{ChenGuptaLi2025} (pure D4) \\
+    \textbf{Track~3 (CGL + HWW, Thm.~\ref{thm:cgl-hww})} & $21/40$ & $3/62$ & $\mathbf{63/1240 \approx 0.050806}$ & Cond.\ on~\cite{ChenGuptaLi2025} \\
+    \midrule
+    \multicolumn{5}{@{}l}{\footnotesize With unrefereed $\theta_1 = 13/25$~\cite{RunboLi2023,RunboLi2026} (Paper~3 Thm.~1.5~\cite{Vahedi2026Paper3}): Track~1 gives $26/475 \approx 0.054737$;} \\
+    \multicolumn{5}{@{}l}{\footnotesize Track~2 gives $13/235 \approx 0.055319$; Track~3 gives $13/250 = 0.052000$ at $1/20$ and $39/775 \approx 0.050323$ at $3/62$.} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Strict epistemic attribution separating every unconditional component from unrefereed preprint dependencies.}
+  \label{tab:epistemic}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Component / Result & Epistemic Status & Exact Dependencies \\
+    \midrule
+    Fixed-$q$ HWW Type-$\mathrm{I}_2$ transfer (Sec.~\ref{sec:hww}) & Unconditional theorem & \cite{HarmanWattWong2004,KimSarnak2003,Montgomery1971,Khale2024,Grimmelt2022} \\
+    Parseval-monotonicity fund.\ lemma (Lem.~\ref{lem:parseval-fl}) & Unconditional theorem & Character orthogonality, sieve weights \\
+    3-regime small-prime Type-II lemma (Lem.~\ref{lem:small-prime}) & Unconditional theorem & \cite{Montgomery1971,Khale2024}, Landau--Page \\
+    Zero-$q$-loss collapse algebra (Lem.~\ref{lem:cgl-collapse}) & Unconditional algebra & Applied to hypothesis~\cite{ChenGuptaLi2025} \\
+    Near-$\phi$ HLS collar lemma (Lem.~\ref{lem:hls-collar}) & Unconditional theorem & HLS + $\mathrm{HM}\text{-}L^4$~\cite{Montgomery1971} \\
+    1D-inversion, Egyptian-HLS, D4 cap (Sec.~\ref{sec:sieve}) & Unconditional theorem & Exact LP duality / nonnegativity \\
+    \textbf{Track~1} (\texttt{P345-Hux+HWW} down to $1/19$) & \textbf{100\% Unconditional} & Peer-reviewed results only \\
+    Outer exponent $\theta_1 = 21/40$ & Unconditional & \cite{BakerHarmanPintz2001,Grimmelt2022} \\
+    \textbf{Track~2} (\texttt{P345-CGL} to $5/94$, \texttt{B-CGL} $31/252$) & Conditional (1 preprint) & Unrefereed~\cite{ChenGuptaLi2025} Thm.~1.1 \\
+    \texttt{P345-GMp3 @ 1/18} ($+0.0282$) & Conditional benchmark & Paper~3/7 $L_{\mathrm{GM}}$ model~\cite{Vahedi2026Paper3,Vahedi2026Paper7} \\
+    \textbf{Track~3} (\texttt{P345-CGL+HWW} to $3/62$) & Conditional (1 preprint) & Unrefereed~\cite{ChenGuptaLi2025} + HWW~\cite{HarmanWattWong2004} \\
+    Outer exponent $\theta_1 = 13/25$ & Conditional (additional) & Unrefereed~\cite{RunboLi2023,RunboLi2026} via~\cite{Vahedi2026Paper3} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Statements of the Main Theorems}
+
+\begin{theorem}[Unconditional Short-Interval Binary Goldbach Below $7/120$]
+  \label{thm:uncond}
+  Unconditionally (using only peer-reviewed results~\cite{Montgomery1971,Huxley1972,Huxley1975,BakerHarmanPintz2001,KimSarnak2003,HarmanWattWong2004,Harman2007,Grimmelt2022,Khale2024}), for every $\varepsilon > 0$ and $A > 0$, all but $O_{A,\varepsilon}(H(\log X)^{-A})$ even integers $2n \in (X - H, X]$ are expressible as $2n = p + q$ with primes $p, q$ whenever
+  \[
+    H > X^{21/380 + \varepsilon} \qquad \left(\frac{21}{380} \approx 0.055263 < \frac{7}{120} \approx 0.058333\right),
+  \]
+  arising from the deterministically certified inner minorant density $c_{\nu,\mathrm{det}}(1/19) = +0.0203 > 0$ (high-resolution grid) combined with Grimmelt's outer exponent $\theta_1 = 21/40$. On the standard grid, the same unconditional proof certifies $c_{\nu,\mathrm{det}}(5/94) = +0.0146 > 0$, giving $H > X^{21/376+\varepsilon} \approx X^{0.055851}$. Conditional additionally on Runbo Li's unrefereed outer exponent $\theta_1 = 13/25$~\cite{RunboLi2023,RunboLi2026} via~\cite[Theorem~1.5]{Vahedi2026Paper3}, the inner value $\phi_{\mathrm{a.a.}} = 1/19$ yields $H > X^{26/475+\varepsilon} \approx X^{0.054737}$.
+\end{theorem}
+
+\begin{theorem}[Zero-HWW Conditional Threshold and Replacement of HWW at $1/18$]
+  \label{thm:cgl-only}
+  Assume only Theorem~1.1 of the unrefereed preprint~\cite{ChenGuptaLi2025} (with zero Harman--Watt--Wong or Kloosterman-sum inputs). Then deterministically certified multilinear Buchstab sieving establishes $c_{\nu,\mathrm{det}}(1/18) = +0.1381$ (and $+0.0210 > 0$ even at pure Depth-4) and remains strictly positive down to $\phi_{\mathrm{a.a.}} = 5/94$ ($c_{\nu,\mathrm{det}} = +0.0179 > 0$). Combined with Grimmelt's unconditional $\theta_1 = 21/40$, this implies binary Goldbach representations for almost all $2n \in (X - H, X]$ whenever
+  \[
+    H > X^{21/376 + \varepsilon} \approx X^{0.055851}
+  \]
+  (and $H > X^{13/235 + \varepsilon} \approx X^{0.055319}$ with unrefereed $\theta_1 = 13/25$). Moreover, under the benchmark $L_{\mathrm{GM,p3}}$ model of~\cite{Vahedi2026Paper3,Vahedi2026Paper7} alone, $c_{\nu,\mathrm{det}}(1/18) = +0.0282 > 0$, showing that HWW is not needed at Grimmelt's threshold.
+\end{theorem}
+
+\begin{theorem}[Combined Conditional Threshold Below $\phi = 1/20$]
+  \label{thm:cgl-hww}
+  Assume Theorem~1.1 of~\cite{ChenGuptaLi2025} and combine it with the unconditional fixed-$q$ Harman--Watt--Wong Type-$\mathrm{I}_2$ transfer of Section~\ref{sec:hww}. Then:
+  \begin{enumerate}[leftmargin=2em]
+    \item At $\phi_{\mathrm{a.a.}} = 1/20$, pure Depth-4 sieving (without $4/5/6$-prime recovery) already certifies $c_{\nu,\mathrm{det},\mathrm{D4}}(1/20) = +0.0226 > 0$ (and $+0.0900$ with $4/5/6$-prime recovery), yielding $H > X^{21/400+\varepsilon} = X^{0.0525}$ (and $H > X^{13/250+\varepsilon} = X^{0.0520}$ with $\theta_1 = 13/25$).
+    \item Pushing the deterministic sweep down to $\phi_{\mathrm{a.a.}} = 3/62$ certifies $c_{\nu,\mathrm{det}}(3/62) = +0.0266 > 0$, yielding
+    \[
+      H > X^{63/1240 + \varepsilon} \approx X^{0.050806} \quad (\theta_1 = 21/40),
+      \qquad
+      H > X^{39/775 + \varepsilon} \approx X^{0.050323} \quad (\theta_1 = 13/25).
+    \]
+  \end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Structural Algebraic and Exact Rational Certification Theorems]
+  \label{thm:structural}
+  The following exact structural results hold unconditionally (and are formally checked in Lean~4 \texttt{v4.37.1}, \texttt{Init}-only, zero \texttt{sorry}):
+  \begin{enumerate}[leftmargin=2em]
+    \item \emph{Fixed-$q$ HWW Type-$\mathrm{I}_2$ envelope (Section~\ref{sec:hww}):} With $\gamma_{\mathrm{HWW}} = \frac{1}{2} - \frac{7}{64} = \frac{25}{64}$, validity $T_q \ge q^{3/5}$ holds iff $\phi \le 5/13$, with $q$-loss $T_q^{-1/2} q^{-25/64} = (T^*)^{-1/2} q^{7/64} \le Y^{-1/2 + \frac{39}{64}\phi}$. Splits~1 and~2 expand the classical Type-$\mathrm{I}$ cap $M+N \le (1+\phi)/2$ to peak $M+N = 2969/4608 \approx 0.644314$ at $\phi = 1/18$, $3129/4864 \approx 0.643298$ at $\phi = 1/19$, and $3289/5120 \approx 0.642383$ at $\phi = 1/20$.
+    \item \emph{Zero-$q$-loss collapse and exact bilinear endpoint (Section~\ref{sec:cgl}):} For $\phi \le 4/9$ and $\nu \in [2/3, 1)$, Term~3 of~\cite[Theorem~1.1]{ChenGuptaLi2025} is dominated by Term~4, $L_{\mathrm{CGL}}$ agrees identically with $L_{\mathrm{GM,p3}}$ on $[2/3, 5/6]$, and Term~2 strictly improves on $(\frac{5}{6}, 1)$ (e.g., $1/2 < 14/25$ at $(\nu, \sigma) = (14/15, 3/4)$). At $\phi = 1/18$, the contiguous bilinear lower endpoint rises from $16/135$ (where the excess drops by exactly $-17/1080$) to $\alpha_{\mathrm{low}}^{\mathrm{CGL}}(1/18) = 31/252$.
+    \item \emph{Near-$\phi$ HLS collar (Lemma~\ref{lem:hls-collar}):} For all $\phi \in (0, 1/10]$ and $\alpha \in (\phi, \frac{5}{4}\phi]$, the unconditional $\mathrm{HM}\text{-}L^4$ excess satisfies $f_{\mathrm{HM},1}(\sigma_{1,0}) \le \frac{23\phi - 8}{80} \le -\frac{57}{800} < -\frac{1}{20} < 0$.
+    \item \emph{Exact 1D-inversion equivalence and Egyptian-fraction $m$-linear criterion (Section~\ref{sec:sieve}):} For any $m$-factor box $B = \prod_{i=1}^m [L_i, U_i]$, the $m$-dimensional minimax LP reduces without relaxation to a 1D scan over finitely many inverted $r$-breakpoints, and $\sum_{i=1}^m \lceil (1-\phi)/L_i \rceil^{-1} > 1$ guarantees unconditional HLS admissibility.
+  \end{enumerate}
+\end{theorem}
+
+\section{Unconditional Fixed-Modulus Harman--Watt--Wong \texorpdfstring{Type-$\mathrm{I}_2$}{Type-I2} Transfer}
+\label{sec:hww}
+
+Our unconditional advance in Theorem~\ref{thm:uncond} relies on integrating Theorem~1 of Harman, Watt, and Wong~\cite{HarmanWattWong2004} into the fixed-modulus minor-arc framework of Grimmelt~\cite[Lemma~3.3 and Proposition~2.1]{Grimmelt2022}. Crucially, Grimmelt's Lemma~3.3 holds verbatim for any fixed $\delta > 0$, $Y^\delta < H < Y^{1-\delta}$, and any nonnegative weight $\nu$ supported on $H^{1/2} = Y^\phi$-rough integers satisfying $|\nu(n)| \ll d(n)^{O(1)}\log n$, so improving $\phi_{\mathrm{a.a.}}$ reduces solely to constructing a positive rough minorant with mean-square character-sum cancellation modulo every fixed $q \le Y^\phi$ at height $T_q = Y^{1-\phi}/q$ ($T^* := q T_q = Y^{1-\phi}$).
+
+\subsection{Exponent Algebra and Perron--Plancherel Contour Shift}
+
+Recall Theorem~1 of Harman--Watt--Wong~\cite{HarmanWattWong2004} (which incorporates the Kim--Sarnak exponent $\theta_{\mathrm{KS}} = 7/64$~\cite{KimSarnak2003}): for fixed $q \ge 1$, $M \ge 1$, $T \ge q^{3/5}$, and arbitrary complex coefficients $(a_m)_{m \le M}$,
+\begin{equation}
+  \label{eq:hww-thm1}
+  \begin{split}
+    \frac{1}{\varphi(q)} \sum_{\chi \bmod q} \int_{-T}^{T}
+      \left|L\!\left(\tfrac{1}{2} + it, \chi\right)\right|^4
+      &\left|\sum_{m \le M} a_m \chi(m) m^{-it}\right|^2 \dd t \\
+    &\ll_\varepsilon (MT)^{1+\varepsilon} \left(1 + M^2 T^{-1/2} q^{-\gamma_{\mathrm{HWW}}}\right) \max_{m \le M} |a_m|^2,
+  \end{split}
+\end{equation}
+where $\gamma_{\mathrm{HWW}} = \frac{1}{2} - \frac{7}{64} = \frac{25}{64}$.
+
+\begin{lemma}[Fixed-$q$ HWW Type-$\mathrm{I}_2$ Splits]
+  \label{lem:hww-splits}
+  Let $0 < \phi \le 5/13$, $q \le Y^\phi$, $T_q = Y^{1-\phi+\varepsilon_0}/q$ ($\varepsilon_0 = 10^{-8}$), $T^* = qT_q = Y^{1-\phi+\varepsilon_0}$, and $\eta = 10^{-6} \gg 6\varepsilon_0$. Consider a Dirichlet polynomial product $M(s)N(s)L(s)$ with $MNL \asymp Y$, $M = Y^\mu$, $N = Y^\nu$, and $L(s) = \sum_{\ell \sim L} \chi(\ell)\ell^{-s}$. Suppose $(\mu, \nu)$ satisfies one of the following three conditions:
+  \begin{itemize}[leftmargin=2em]
+    \item \emph{Split~0 (classical Type-$\mathrm{I}$):} $\mu + \nu \le \frac{1+\phi}{2} - \eta$.
+    \item \emph{Split~1 (HWW on $N$, mean-value theorem on $M^2 N$):}
+    \begin{equation}
+      \label{eq:hww-split1}
+      \nu \le \frac{1}{4} + \frac{89}{128}\phi - \eta,
+      \qquad
+      2\mu + \nu \le 1 + \phi - \eta,
+      \qquad
+      4\mu + 6\nu \le 3 + \frac{25}{32}\phi - \eta.
+    \end{equation}
+    \item \emph{Split~2 (HWW on $N^2$, mean-value theorem on $M^2$):}
+    \begin{equation}
+      \label{eq:hww-split2}
+      \mu \le \frac{1+\phi}{2} - \eta,
+      \qquad
+      \nu \le \frac{1}{8} + \frac{89}{256}\phi - \eta,
+      \qquad
+      2\mu + 4\nu \le \frac{3}{2} + \frac{25}{64}\phi - \eta.
+    \end{equation}
+  \end{itemize}
+  Then the fixed-$q$ character mean-square error over $|\eta'| \le 1/(q H^{1/2})$ achieves a strict power saving $Y^{-\eta/4}$ (sufficient for arbitrary logarithmic savings $Y(\log Y)^{-10A}$ in Grimmelt's Lemma~3.3).
+\end{lemma}
+
+\begin{proof}
+  For all $q \le Y^\phi$, $T_q = Y^{1-\phi+\varepsilon_0}/q \ge q^{3/5}$ holds whenever $1 - 2\phi \ge \frac{3}{5}\phi \iff \phi \le \frac{5}{13}$. Substituting $T_q = T^*/q$ into \eqref{eq:hww-thm1} gives
+  \[
+    T_q^{-1/2} q^{-\gamma_{\mathrm{HWW}}} = (T^*)^{-1/2} q^{\frac{1}{2} - \frac{25}{64}} = (T^*)^{-1/2} q^{7/64} \le Y^{-\frac{1}{2} + \frac{39}{64}\phi - \frac{\varepsilon_0}{2}},
+  \]
+  so the $q$-degradation incurs only the Kim--Sarnak exponent $7/64$.
+
+  Applying Perron--Plancherel over dyadic heights $U \in [T_q, Y^3]$ (with the smoothing contour shifted from $\Re s = 1 + 1/\log Y$ to $\Re s = 1/2$), the principal-character pole of $L(s, \chi_0)$ at $s = 1$ cancels the expected main term identically, and $|L(\frac{1}{2}+it, \chi_0)| = |\zeta(\frac{1}{2}+it)|\prod_{p\mid q}|1 - p^{-1/2-it}|$ is holomorphic at $t = 0$. For Split~1, Cauchy--Schwarz gives
+  \[
+    \int_{U}^{2U} |M N L|^2 \dd t
+    \le \left(\int_{U}^{2U} |M^2 N|^2 \dd t\right)^{1/2} \left(\int_{U}^{2U} |N L^2|^2 \dd t\right)^{1/2}.
+  \]
+  The first factor is bounded by Montgomery's mean-value theorem~\cite{Montgomery1971} as $\ll (M^2 N + qU)(M^2 N \log Y)^{O(1)}$, while the second factor is bounded by \eqref{eq:hww-thm1} (via the approximate functional equation of $L(s,\chi)$ on $\Re s = 1/2$ with coefficient $N$) as $\ll qU(1 + N^2 (qU)^{-1/2} q^{7/64})(NU)^{o(1)}$. Normalizing by the short-interval Plancherel weight $(qU)^{-2}$ and multiplying by the target threshold $Y^{-1-\phi}$ yields four cross terms:
+  \[
+    \bigl((qU)^{-1} M^2 N + 1\bigr)^{1/2} \bigl(1 + N^2 (qU)^{-1/2} q^{7/64}\bigr)^{1/2} \cdot (qU)^{-1/2} \cdot \text{ratio}.
+  \]
+  Specifically, the four $U$-exponents appearing in $(qU)^{-2}(M^2 N + qU)^{1/2}(qU + N^2 (qU)^{1/2} q^{7/64})^{1/2}$ are
+  \[
+    (-1) + (-\tfrac{1}{2}) = -\tfrac{3}{2}, \quad
+    (-1) + (-\tfrac{3}{4}) = -\tfrac{7}{4}, \quad
+    (-\tfrac{1}{2}) + (-\tfrac{1}{2}) = -1, \quad
+    (-\tfrac{1}{2}) + (-\tfrac{3}{4}) = -\tfrac{5}{4},
+  \]
+  all strictly negative. Thus the global supremum over $U \ge T_q$ is achieved at the left endpoint $U = T_q$ ($qU = T^* = Y^{1-\phi+\varepsilon_0}$). At $qU = T^*$, comparing the four cross products against $Y^{1+\phi} T^* = Y^2$ gives:
+  \begin{enumerate}[leftmargin=2em]
+    \item $T^* \cdot T^* \le Y^{1+\phi} T^*$ (always holds, since $T^* = Y^{1-\phi+\varepsilon_0} \ll Y^{1+\phi}$);
+    \item $M^2 N \cdot T^* \le Y^{1+\phi} T^* \iff 2\mu + \nu \le 1 + \phi$;
+    \item $T^* \cdot N^2 (T^*)^{1/2} q^{7/64} \le Y^{1+\phi} T^* \iff 2\nu + \frac{1-\phi}{2} + \frac{7}{64}\phi \le 1 + \phi \iff \nu \le \frac{1}{4} + \frac{89}{128}\phi$;
+    \item $M^2 N \cdot N^2 (T^*)^{1/2} q^{7/64} \le Y^{1+\phi} T^* = Y^2 \iff 2\mu + 3\nu + \frac{1-\phi}{2} + \frac{7}{64}\phi \le 2 \iff 4\mu + 6\nu \le 3 + \frac{25}{32}\phi$.
+  \end{enumerate}
+  Enforcing the open safety margin $\eta = 10^{-6} \gg 6\varepsilon_0$ absorbs every $\varepsilon_0$-shift and $(MT)^\varepsilon$ factor with strict power saving. Split~2 follows identically by applying Cauchy--Schwarz to $(|M^2|_2)(|N^2 L^2|_2)$ (replacing $(M^2 N, N)$ by $(M^2, N^2)$), yielding \eqref{eq:hww-split2}.
+\end{proof}
+
+Along the active boundary $2\mu + \nu = 1 + \phi$ and $4\mu + 6\nu = 3 + \frac{25}{32}\phi$ in Split~1, solving gives
+\[
+  \nu_{\mathrm{peak}} = \frac{1 - \frac{39}{32}\phi}{4}, \qquad \mu_{\mathrm{peak}} = \frac{1 + \phi - \nu_{\mathrm{peak}}}{2},
+\]
+matching Split~2's peak at $\mu = \frac{1+\phi}{2}$, $\nu = \frac{1}{2}\nu_{\mathrm{peak}}$. Exact rational values are tabulated in Table~\ref{tab:hww-peaks}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exact fixed-$q$ HWW (2004) Theorem~1 peaks and three-regime exceptional-set exponents $E_q$ ($\gamma_{\mathrm{HWW}} = 25/64$, $q$-loss $7/64$, $\phi \le 5/13$).}
+  \label{tab:hww-peaks}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    $\phi$ & $E_q$ exp.\ ($< 1/2$) & Classical $\mu+\nu$ & Split~1 peak $(\mu, \nu)$ & Peak $\mu+\nu$ \\
+    \midrule
+    $1/18$ & $36/107$ ($0.336449$) & $19/36$ ($0.5278$) & $(1895/4608,\, 179/768)$ & $2969/4608$ ($0.644314$) \\
+    $4/75$ & $75/223$ ($0.336323$) & $79/150$ ($0.5267$) & $(1967/4800,\, 187/800)$ & $3089/4800$ ($0.643542$) \\
+    $5/94$ & $188/559$ ($0.336315$) & $99/188$ ($0.5266$) & $(9859/24064,\, 2813/12032)$ & $15485/24064$ ($0.643492$) \\
+    $1/19$ & $38/113$ ($0.336283$) & $10/19$ ($0.5263$) & $(1991/4864,\, 569/2432)$ & $3129/4864$ ($0.643298$) \\
+    $1/20$ & $40/119$ ($0.336134$) & $21/40$ ($0.5250$) & $(2087/5120,\, 601/2560)$ & $3289/5120$ ($0.642383$) \\
+    $1/10$ & $20/59$ ($0.338983$) & $11/20$ ($0.5500$) & $(1127/2560,\, 281/1280)$ & $1689/2560$ ($0.659766$) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{\texorpdfstring{Zero-$\phi$-Headroom}{Zero-phi-Headroom} Transfer to Rough Sifted Sums}
+
+Applying Lemma~\ref{lem:hww-splits} inside a Harman--Buchstab expansion splits a sifted sum $S(\mathcal{A}_{p_1\cdots p_n}, Y^\phi)$ via Buchstab's identity into
+\begin{equation}
+  \label{eq:buchstab-hww-split}
+  S(\mathcal{A}_{p_1\cdots p_n}, Y^\phi)
+  = S(\mathcal{A}_{p_1\cdots p_n}, Y^{\varepsilon_1})
+  - \sum_{Y^{\varepsilon_1} \le p_{n+1} < Y^\phi} S(\mathcal{A}_{p_1\cdots p_n p_{n+1}}, p_{n+1}),
+\end{equation}
+where $\varepsilon_1 := \varepsilon_0 / (10 \log\log Y)$. Rather than sacrificing $\phi$ units of Type-$\mathrm{I}_2$ headroom (which would severely erode the certified density), we control both right-hand terms with zero $\phi$-headroom loss via two unconditional lemmas.
+
+\begin{lemma}[Parseval-Monotonicity Character-Twisted Fundamental Lemma]
+  \label{lem:parseval-fl}
+  Let $\varepsilon_0 = 10^{-8}$, $\varepsilon_1 = \varepsilon_0/(10\log\log Y)$, $P(z) = \prod_{p < z} p$, and let $\Lambda^\pm$ be upper- and lower-bound fundamental-lemma sieve weights of level $D = Y^{\varepsilon_0}$ and sifting limit $z_1 = Y^{\varepsilon_1}$. Write $\mathbf{1}_{(m, P(z_1))=1} = \Lambda^+(m) - R^+(m)$ with $0 \le R^+(m) \le (\Lambda^+ - \Lambda^-)(m)$. Then for every modulus $q \le Y^\phi$ and every residue-weighted short interval $I$,
+  \begin{equation}
+    \label{eq:parseval-fl}
+    \sum_{\chi \bmod q} \left|\sum_{n \in I} \chi(n) R^+(n)\right|^2
+    \le \sum_{\chi \bmod q} \left|\sum_{n \in I} \chi(n) (\Lambda^+ - \Lambda^-)(n)\right|^2.
+  \end{equation}
+  In particular, the $\Lambda^\pm$ convolution adds at most $O(\varepsilon_0)$ to the polynomial lengths in Lemma~\ref{lem:hww-splits} (absorbed strictly inside $\eta = 10^{-6}$), and the remainder $R^+$ incurs zero $\varphi(q)$ loss from the triangle inequality.
+\end{lemma}
+
+\begin{proof}
+  By orthogonality of Dirichlet characters modulo $q$, for any sequence $(c_n)$ supported on $I$,
+  \[
+    \sum_{\chi \bmod q} \left|\sum_{n \in I} \chi(n) c_n\right|^2
+    = \varphi(q) \sum_{\substack{a \bmod q \\ (a,q)=1}} \left|\sum_{\substack{n \in I \\ n \equiv a \pmod q}} c_n\right|^2.
+  \]
+  Because $0 \le R^+(n) \le (\Lambda^+ - \Lambda^-)(n)$ holds pointwise for every integer $n$, each inner residue-class sum satisfies $0 \le \sum_{n \in I, n \equiv a} R^+(n) \le \sum_{n \in I, n \equiv a} (\Lambda^+ - \Lambda^-)(n)$. Squaring and summing over $(a, q) = 1$ yields \eqref{eq:parseval-fl}. The fundamental lemma (cf.~\cite[Chapter~6]{FriedlanderIwaniec2010}) evaluates the density of $\Lambda^+ - \Lambda^-$ as $O(\exp(-s\log s))$ with $s = \varepsilon_0/\varepsilon_1 = 10\log\log Y$, producing an $O_A((\log Y)^{-A})$ saving uniformly in $q \le Y^\phi$.
+\end{proof}
+
+\begin{lemma}[Fixed-$q$ Three-Regime Small-Prime Type-II Lemma]
+  \label{lem:small-prime}
+  Let $0 < \phi \le 1/10$, $q \le Y^\phi$, $T_q = Y^{1-\phi+\varepsilon_0}/q$, $T^* = qT_q = Y^{1-\phi+\varepsilon_0}$, and let $Y^{\varepsilon_1} \le P \le Y^\phi$. Then the second term in \eqref{eq:buchstab-hww-split} satisfies the fixed-$q$ character mean-square asymptotic required by Grimmelt~\cite[Lemma~3.3]{Grimmelt2022} unconditionally, with zero $\phi$-headroom loss, and connects continuously at $P = Y^\phi$ to the near-$\phi$ HLS collar (Lemma~\ref{lem:hls-collar}).
+\end{lemma}
+
+\begin{proof}
+  This is the fixed-$q$ character analogue of~\cite[Lemma~18]{Jia1996a} (cf.~\cite[Lemma~6.1]{RunboLi2024}). Decompose $p_{n+1} \sim P \in [Y^{\varepsilon_1}, Y^\phi]$ and set $M = Y/P \ge Y^{1-\phi}$. Note that $M \ge T^* Y^{-\varepsilon_0}$, placing the complementary factor $\mathcal{M}$ strictly inside the diagonal regime of Montgomery's hybrid mean-value theorem ($\sum_{\chi \bmod q} \int_{-T_q}^{T_q} |\mathcal{M}(\frac{1}{2}+it,\chi)|^2 \dd t \ll (M + T^*)\log Y \ll M(\log Y)^{O(1)}$).
+
+  To control the prime Dirichlet polynomial $\mathcal{P}(\frac{1}{2}+it,\chi) = \sum_{p \sim P} \chi(p) p^{-1/2-it}$, define the exceptional character set $E_q$ across three modulus regimes:
+  \begin{enumerate}[leftmargin=2em]
+    \item \emph{Small moduli $q \le (\log Y)^{4A+100}$:} By Khale's explicit Vinogradov--Korobov zero-free region~\cite{Khale2024} together with Siegel's theorem, $E_q = \emptyset$ for all large $Y$.
+    \item \emph{Intermediate moduli $(\log Y)^{4A+100} < q \le \exp((\log Y)^{1/4})$:} By Landau--Page and Khale~\cite{Khale2024}, at most one real exceptional character exists, so $|E_q| \le 1$.
+    \item \emph{Large moduli $\exp((\log Y)^{1/4}) < q \le Y^\phi$:} Set $1 - \sigma_*(q) := \frac{\log q}{6\log Y}$ and let $E_q$ consist of characters $\chi \bmod q$ with a zero of $L(s, \chi)$ in $\re s \ge \sigma_*(q)$, $|\operatorname{Im} s| \le T_q$. By Montgomery's zero-density theorem~\cite[Theorem~12.1]{Montgomery1971},
+    \[
+      |E_q| \ll (qT_q)^{\frac{2(1-\sigma_*(q))}{\sigma_*(q)}}(\log Y)^{14}
+      \le Y^{\frac{2(1-\phi)}{6-\phi}\cdot\frac{\log q}{\log Y}}(\log Y)^{14}
+      \le q^{\frac{2}{6-\phi}}(\log Y)^{14}.
+    \]
+    For all $\phi \le 1/10$, we have $\frac{2}{6-\phi} \le \frac{20}{59} < \frac{1}{2}$ (Table~\ref{tab:hww-peaks}), so $|E_q|^2 / q \ll q^{-19/59}(\log Y)^{28} \ll_A (\log Y)^{-10A}$ (as $q > \exp((\log Y)^{1/4})$).
+  \end{enumerate}
+  For $\chi \in E_q$, Cauchy--Schwarz and Parseval give $\ll (|E_q|^2/q) Y(\log Y)^2 \ll_A Y(\log Y)^{-10A}$ in Regime~3, while in Regime~2 the single possible Landau--Page character is bounded by the $\frac{1}{\varphi(q)}(\log Y)^{-2A}$ saving from $q > (\log Y)^{4A+100}$.
+
+  For every non-exceptional character $\chi \notin E_q$, shifting the Mellin contour of $\mathcal{P}(\frac{1}{2}+it,\chi)$ and applying Borel--Carath\'eodory on the strip $\re w \ge \frac{1}{2} - \frac{1-\sigma_*(q)}{2}$ (using the zero-free width $1 - \sigma_*(q)$) gives
+  \[
+    \bigl|\mathcal{P}(\tfrac{1}{2}+it, \chi) - \delta_{\chi=\chi_0}\widetilde{\mathcal{P}}(\tfrac{1}{2}+it)\bigr|
+    \ll P^{1/2} \exp\!\bigl(-c(\log Y)^{1/5}\bigr)
+  \]
+  uniformly across all three regimes (using Khale's width in Regimes~1--2 and $\frac{\log q}{6\log Y} \gg (\log Y)^{-3/4}$ in Regime~3). Finally, to decouple the coprimality condition $(m, P(p_{n+1})) = 1$ in $S(\mathcal{A}_{p_1\cdots p_n p_{n+1}}, p_{n+1})$, partition $[Y^{\varepsilon_1}, Y^\phi]$ into short intervals $[P, P(1+\Delta)]$ with $\Delta = (\log Y)^{-(3A+40)}$. Replacing $P(p_{n+1})$ by $P(P)$ incurs only a two-prime collision error $\ll Y \Delta (\log Y)^{O(1)}$, while the interval-count penalty $K_{\mathrm{int}}^2 = O((\log Y)^{6A+82})$ is overwhelmed by $\exp(-2c(\log Y)^{1/5})$.
+
+  Finally, for the principal character $\chi_0$, because the sifting limit satisfies $z = Y^{\phi+\varepsilon/2} > q$ (as $q \le Y^\phi$), every prime $p \mid q$ obeys $p < z$, giving exact Euler-product cancellation
+  \[
+    \frac{\varphi(q)}{q} \prod_{\substack{p < z \\ p \nmid q}} \left(1 - \frac{1}{p}\right)
+    = \prod_{p < z} \left(1 - \frac{1}{p}\right),
+  \]
+  which yields a $q$-independent positive main-term density $c_\nu \ge c_{\nu,\mathrm{det}} > 0$ supported on $Y^{\phi+\varepsilon/2}$-rough integers, feeding directly into Grimmelt~\cite[Lemma~3.3 and Proposition~2.1]{Grimmelt2022}.
+\end{proof}
+
+\section{\texorpdfstring{Zero-$q$-Loss}{Zero-q-Loss} CGL Collapse, \texorpdfstring{Near-$\phi$}{Near-phi} HLS Collar, and Endpoint \texorpdfstring{$31/252$}{31/252}}
+\label{sec:cgl}
+
+In Tracks~2 and~3 we incorporate the fixed-modulus character large-value theorem of Chen, Gupta, and Li~\cite[Theorem~1.1]{ChenGuptaLi2025} (an unrefereed preprint). For any primitive character $\chi \bmod q$, $T_q \ge 2$, $N \ge (qT_q)^{2/3}$, and any divisor $q_1 \mid q$, it bounds the number $R$ of $1$-spaced points $(\chi_r, t_r)$ ($|t_r| \le T_q$) where a Dirichlet polynomial of length $N$ reaches size $V = N^\sigma$ by
+\begin{equation}
+  \label{eq:cgl-raw}
+  R \le (qT_q)^{o(1)}\left(N^2 V^{-2} + q q_1^{-1/2} T_q^{1/2} N^3 V^{-4} + q q_1^{1/3} T_q N^2 V^{-4} + q T_q N^{12/5} V^{-4}\right).
+\end{equation}
+
+\begin{lemma}[Zero-$q$-Loss Collapse]
+  \label{lem:cgl-collapse}
+  Assume~\eqref{eq:cgl-raw}. Let $0 < \phi \le 4/9$, $q \le Y^\phi$, $T_q = Y^{1-\phi}/q$, $T^* = q T_q = Y^{1-\phi}$, and $N = (T^*)^\nu$ with $\nu \in [2/3, 1)$. For any (possibly imprimitive) character $\chi \bmod q$ with $1$-spaced points $(\chi_r, t_r)$ ($|t_r| \le T_q$),
+  \[
+    R \le (T^*)^{L_{\mathrm{CGL}}(\sigma, \nu) + o(1)},
+    \qquad
+    L_{\mathrm{CGL}}(\sigma, \nu) := \max\!\left(\nu(2 - 2\sigma),\; \tfrac{1}{2} + \nu(3 - 4\sigma),\; 1 + \nu\!\left(\tfrac{12}{5} - 4\sigma\right)\right).
+  \]
+  Moreover, $L_{\mathrm{CGL}}(\sigma, \nu) \equiv L_{\mathrm{GM,p3}}(\sigma, \nu)$ identically for $\nu \in [2/3, 5/6]$ (where $L_{\mathrm{GM,p3}} = \max(\nu(2-2\sigma), \nu(\frac{18}{5}-4\sigma), 1+\nu(\frac{12}{5}-4\sigma))$ is the benchmark envelope of~\cite{Vahedi2026Paper3,Vahedi2026Paper7}), while for $\nu \in (5/6, 1)$ Term~2 strictly improves upon $N^{18/5-4\sigma}$ (for example, at $(\nu, \sigma) = (14/15, 3/4)$, $L_{\mathrm{CGL}} = 1/2 < 14/25 = L_{\mathrm{GM,p3}}$).
+\end{lemma}
+
+\begin{proof}
+  Inducing each $\chi \bmod q$ from its primitive character $\chi^* \bmod d$ ($d \mid q$, $d \le q \le Y^\phi$) and replacing $a_n$ by $a_n \mathbf{1}_{(n,q)=1}$ reduces to a primitive character sum with divisor multiplicity $d(q) \le (T^*)^{o(1)}$. If $N \ge d T_q$, the unconditional hybrid large sieve~\cite{Gallagher1970,Montgomery1971} already gives $R \ll (d T_q + N) N^{1-2\sigma}(\log Y)^{O(1)} \ll N^{2-2\sigma}(\log Y)^{O(1)}$, matching Term~1. If $N < d T_q$, set $q_1 = d$ in \eqref{eq:cgl-raw}:
+  \begin{itemize}[leftmargin=2em]
+    \item Term~2 becomes $d^{1/2} T_q^{1/2} N^{3-4\sigma} = (d T_q)^{1/2} N^{3-4\sigma} \le (T^*)^{1/2} N^{3-4\sigma}$, achieving \emph{zero $q$-loss}.
+    \item Term~3 ($d^{1/3} (d T_q) N^{2-4\sigma}$) is $\le$ Term~4 ($(d T_q) N^{12/5-4\sigma}$) if and only if $d \le N^{6/5}$. Because $d \le Y^\phi$ and $N \ge (T^*)^{2/3} = Y^{\frac{2}{3}(1-\phi)}$, this holds uniformly whenever $\phi \le \frac{4}{5}(1 - \phi) \iff \phi \le \frac{4}{9}$.
+  \end{itemize}
+  Comparing Term~2 ($\frac{1}{2} + \nu(3 - 4\sigma)$) with Term~4 ($1 + \nu(\frac{12}{5} - 4\sigma)$) yields $\frac{1}{2} + 3\nu \le 1 + \frac{12}{5}\nu \iff \nu \le \frac{5}{6}$. Likewise, $\nu(\frac{18}{5} - 4\sigma) \le 1 + \nu(\frac{12}{5} - 4\sigma) \iff \nu \le \frac{5}{6}$, establishing exact identity on $[2/3, 5/6]$. For $\nu \in (5/6, 1)$, $\frac{1}{2} + 3\nu < \frac{18}{5}\nu$ strictly, giving the improvement (at $(14/15, 3/4)$: Term~1 $= 7/15$, Term~2 $= 1/2$, Term~4 $= 11/25$, vs.\ $L_{\mathrm{GM,p3}} = 14/25$). For $\nu \ge 1$, $L_{\mathrm{CGL}} \ge L_{\mathrm{HLS}}$, so CGL acts strictly inside $[2/3, 1)$.
+\end{proof}
+
+\begin{lemma}[Near-$\phi$ Unconditional HLS Collar Lemma]
+  \label{lem:hls-collar}
+  For every $\phi \in (0, 1/10]$ and every $\alpha \in (\phi, \frac{5}{4}\phi]$, setting $k = \lceil (1-\phi)/\alpha \rceil \ge 7$ gives negative slope $2\alpha - \frac{3}{2}k\alpha < 0$ for the unconditional Hal\'asz--Montgomery $L^4$ excess $f_{\mathrm{HM},1}(\sigma_1) = \alpha(2\sigma_1-1) + \frac{3}{4}r_1(\sigma_1) + \frac{1-\alpha}{2} + \frac{1-\phi}{4} - 1$ on $[\sigma_{1,0}, 1]$ (where $\sigma_{1,0} = \frac{1}{2} + \frac{\phi}{2\alpha}$), and
+  \begin{equation}
+    \label{eq:hls-collar}
+    f_{\mathrm{HM},1}(\sigma_1) \le \frac{\phi - 1}{4} + \frac{3}{20}\!\left(1 + \frac{\phi}{4}\right) = \frac{23\phi - 8}{80} \le -\frac{57}{800} < -\frac{1}{20} < 0.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Since $\alpha \le \frac{5}{4}\phi$ and $\phi \le \frac{1}{10}$, we have $k \ge \lceil \frac{4}{5}(\phi^{-1}-1) \rceil \ge \lceil 7.2 \rceil = 8 > 7$. Using $k\alpha \ge 1 - \phi$, the HLS bound gives $r_1(\sigma_1) \le 2k\alpha(1 - \sigma_1)$. The coefficient of $\sigma_1$ in $f_{\mathrm{HM},1}$ is $(2 - \frac{3}{2}k)\alpha < 0$ for all $k \ge 7$. Evaluating at the left endpoint $\sigma_{1,0} = \frac{1}{2} + \frac{\phi}{2\alpha}$ yields $2\alpha(1 - \sigma_{1,0}) = \alpha - \phi \le \frac{1}{4}\phi$. Since $k\alpha < (1 - \phi) + \alpha \le 1 + \frac{1}{4}\phi$, bounding $k\alpha \le \frac{4}{5}(1 + \frac{\phi}{4})$ after inserting $2\sigma_{1,0} - 1 = \phi/\alpha$ and simplifying gives
+  \[
+    f_{\mathrm{HM},1}(\sigma_{1,0})
+    \le \phi + \frac{3}{4}k(\alpha - \phi) + \frac{1-\alpha}{2} + \frac{1-\phi}{4} - 1
+    \le \frac{\phi - 1}{4} + \frac{3}{20}\!\left(1 + \frac{\phi}{4}\right)
+    = \frac{23\phi - 8}{80},
+  \]
+  whose maximum on $(0, 1/10]$ is $-57/800 < -1/20$ (exact values: $-121/1440$ at $1/18$, $-637/7520$ at $5/94$, $-129/1520$ at $1/19$, $-137/1600$ at $1/20$).
+\end{proof}
+
+\begin{proposition}[Exact Bilinear Endpoint $31/252$ of \texttt{B-CGL} at $\phi = 1/18$]
+  \label{prop:bcgl-endpoint}
+  Under $L_{\mathrm{CGL}}$ at $\phi = 1/18$ ($T^* = 17/18$), the contiguous lower bilinear Type-II endpoint lifts from the Huxley/$L_{\mathrm{GM,p3}}$ value $16/135 \approx 0.11851852$ of~\cite{Vahedi2026Paper3} to
+  \[
+    \alpha_{\mathrm{low}}^{\mathrm{CGL}}\!\left(\tfrac{1}{18}\right) = \frac{31}{252} \approx 0.12301587,
+  \]
+  dropping the pinch at $\alpha = 16/135$ from $0$ to exactly $-17/1080$ (attained at $\sigma_{1,0} = 47/64$, $k_1 = 8$, $\sigma_2^* = 83/112$, $r_1 = r_2 = 68/135$). At $\alpha = 31/252$, exact collision occurs at $k_1 = 8$ ($\mathrm{HLS}$) and $k_2 = 1$ ($\mathrm{CGL}$ Term~2) with
+  \[
+    \sigma_{1,0} = \frac{45}{62}, \qquad \sigma_2^* = \frac{19}{26}, \qquad \nu_2 = \frac{13}{14} \in \left(\tfrac{5}{6}, 1\right), \qquad r_1 = r_2 = \frac{34}{63}.
+  \]
+\end{proposition}
+
+\begin{proof}
+  Every equality and inequality is a direct rational identity verified in both exact Python \texttt{Fraction} and Lean~4 (\texttt{bcgl\_endpoint\_collision} and \texttt{bcgl\_pinch\_16\_135}): at $\alpha_1 = 31/252$, $\alpha_2 = 221/252$, $7\alpha_1 < 17/18 \le 8\alpha_1$, $\sigma_{1,0} = \frac{1}{2} + \frac{7}{31} = \frac{45}{62}$, $8\alpha_1(2 - 2\sigma_{1,0}) = 34/63$, $\frac{1}{2}T^* + \alpha_2(3 - 4\cdot\frac{19}{26}) = 34/63$, and $\frac{34}{63} + \alpha_1(2\sigma_{1,0}-1) + \alpha_2(2\sigma_2^*-1) - 1 = 0$.
+\end{proof}
+
+Beyond bilinear sums, Table~\ref{tab:t3-cgl-witness} records exact rational \texttt{T3-CGL} trilinear witnesses where unconditional Huxley is strictly positive yet conditional CGL is strictly negative.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exact \texttt{Fraction} \texttt{T3-CGL} witnesses across $\phi \in \{1/18, 2/37, 3/56, 1/19\}$ (unconditional \texttt{Hux} $> 0$ vs.\ conditional \texttt{CGL} $< 0$).}
+  \label{tab:t3-cgl-witness}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    $\phi$ & $(\alpha_1, \alpha_2, \alpha_3)$ & Exact \texttt{Hux} & Exact \texttt{CGL} \\
+    \midrule
+    $1/18$ & $(7/50,\, 41/100,\, 9/20)$ & $+17/2100$ ($+0.008095$) & $-1/720$ ($-0.001389$) \\
+    $1/18$ & $(4/25,\, 39/100,\, 9/20)$ & $+13/1080$ ($+0.012037$) & $-13/9000$ ($-0.001444$) \\
+    $2/37$ & $(13/100,\, 2/5,\, 47/100)$ & $+4/1295$ ($+0.003089$) & $-19/1480$ ($-0.012838$) \\
+    $2/37$ & $(7/50,\, 2/5,\, 23/50)$ & $+103/12950$ ($+0.007954$) & $-4/925$ ($-0.004324$) \\
+    $3/56$ & $(13/100,\, 2/5,\, 47/100)$ & $+1/280$ ($+0.003571$) & $-27/2240$ ($-0.012054$) \\
+    $1/19$ & $(13/100,\, 2/5,\, 47/100)$ & $+3/665$ ($+0.004511$) & $-1/95$ ($-0.010526$) \\
+    $1/19$ & $(3/20,\, 19/50,\, 47/100)$ & $+61/5700$ ($+0.010702$) & $-7/2375$ ($-0.002947$) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Multilinear Box Certification, Paired Dual Rays, and Disjoint Recovery}
+\label{sec:sieve}
+
+To avoid both Monte Carlo sampling errors and midpoint admissibility bugs (such as the non-convex secant trap $(14/100, 15/100, 71/100)$ at $\phi = 1/18$, which our exact solver strictly rejects), we certify every product box $B = \prod_{i=1}^m [L_i, U_i]$ intersected with the simplex $\Delta = \{\sum_{i=1}^m \alpha_i = 1\}$ rigorously outward-safely.
+
+\begin{lemma}[Exact 1D-Inversion Equivalence and Egyptian-Fraction HLS Criterion]
+  \label{lem:1d-inv}
+  Fix $\phi \in (0, 1/10]$, threshold $\tau < 0$, and an $m$-factor box $B = \prod_{i=1}^m [L_i, U_i]$ with $\phi < L_i \le U_i < 1 - \phi$. For each factor $i$, let $r_i^{\mathrm{ub}}(\sigma_i)$ be the piecewise-linear upper envelope of the exponent bound over $\alpha_i \in [L_i, U_i]$ filtered to the domain $\{f_{\mathrm{HM},i}^{\mathrm{ub}}(\sigma_i) \ge \tau\}$, and let $\sigma_i^{\max}(r) := \sup\{\sigma_i \in [1/2, 1] : r_i^{\mathrm{ub}}(\sigma_i) \ge r\}$. Then:
+  \begin{enumerate}[leftmargin=2em]
+    \item \emph{Exact 1D-inversion equivalence:} The $m$-dimensional minimax condition
+    \[
+      \max_{\alpha \in B \cap \Delta} \max_{\sigma \in [1/2, 1]^m}
+        \min\!\left(\min_i r_i^{\mathrm{ub}}(\sigma_i) + \sum_{i=1}^m \alpha_i(2\sigma_i - 1) - 1,\; \min_i f_{\mathrm{HM},i}^{\mathrm{ub}}(\sigma_i)\right) \le \tau
+    \]
+    holds if and only if, for every $r \in [0, r_{\max}]$ (checked at all finitely many exact $r$-breakpoints and linear open-interval endpoints),
+    \[
+      r + \max_{\alpha \in B \cap \Delta} \sum_{i=1}^m \alpha_i\bigl(2\sigma_i^{\max}(r) - 1\bigr) - 1 \le \tau,
+    \]
+    where the inner simplex maximum is evaluated exactly by greedy assignment in $O(m \log m)$ time.
+    \item \emph{Unconditional Egyptian-fraction HLS criterion:} If $\phi < L_i$, $U_i < \frac{1+\phi}{2}$, and $\sum_{i=1}^m \lceil (1-\phi)/L_i \rceil^{-1} > 1$, then $B \cap \Delta$ is unconditionally admissible under $L_{\mathrm{HLS}}$ alone.
+    \item \emph{Paired dual-ray reductions:} For \texttt{T3-paired} ($5$ dual rays over the $6$ subset factors $\{1,2,3,12,13,23\}$), enforcing $x_i + x_j \ge 2\phi$ yields dual combinations $\{1+2+3, 12+3, 13+2, 1+23, \frac{1}{2}(12+13+23)\}$. For \texttt{T4-paired} ($16$ dual rays over the $14$ proper nonempty subsets), enforcing $x_S \ge |S|\phi$ yields the $16$ convex combinations (singletons, $6$ pair+2single, $3$ pair+pair, $4$ triple+single, $\frac{1}{3}\sum$ pairs, and $\frac{1}{3}\sum$ triples). Any open $r$-interval where two rays cross is bisected recursively.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  For (1), fix $r = \min_i r_i^{\mathrm{ub}}(\sigma_i)$. Each $r_i^{\mathrm{ub}}$ is strictly decreasing in $\sigma_i$ on the region where it is active, so for any feasible $(\sigma_i)$ achieving $\min_i r_i^{\mathrm{ub}}(\sigma_i) \ge r$ we have $\sigma_i \le \sigma_i^{\max}(r)$ for all $i$. Because $\alpha_i > 0$, maximizing $\sum \alpha_i(2\sigma_i - 1)$ at fixed $r$ forces $\sigma_i = \sigma_i^{\max}(r)$ identically, and maximizing a linear function over the box-simplex $B \cap \Delta$ is solved exactly by assigning mass greedily to the largest coordinates $2\sigma_i^{\max}(r) - 1$. For (2), setting $k_i = \lceil (1-\phi)/L_i \rceil$ gives $k_i \alpha_i \ge 1 - \phi$ and $r_i^{\mathrm{HLS}}(\sigma_i) \le 2k_i\alpha_i(1-\sigma_i)$; summing $r/(2k_i) \ge \alpha_i(1-\sigma_i)$ over $i = 1, \ldots, m$ and applying $\sum \alpha_i = 1$ yields $r + \sum \alpha_i(2\sigma_i - 1) - 1 \le r(1 - \sum k_i^{-1}) < 0$ for all $r > 0$ (and $r = 0$ forces $\sigma_i = 1$, ruled out by $U_i < \frac{1+\phi}{2}$ and the HLS cap). For (3), every listed weight vector distributes total multiplicity $1$ to each singleton index $i \in \{1,\ldots,m\}$, so any feasible $(\sigma_S)$ with $r_S^{\mathrm{ub}}(\sigma_S) \ge r$ satisfies the corresponding convex combination inequality by linearity.
+\end{proof}
+
+\begin{lemma}[Strict Depth-4 Cap Equivalence and Disjoint $4/5/6$-Prime Recovery]
+  \label{lem:d4-cap}
+  In the Harman--Buchstab expansion of the lower region $\mathcal{U}_{2,\mathrm{low}}$:
+  \begin{enumerate}[leftmargin=2em]
+    \item Imposing the box upper bound $b_1 + b_2 + b_3 \le \frac{1+\phi}{2}$ is mathematically equivalent to the strict fundamental-lemma cap $a_1 + a_2 + a_3 < \frac{1-\phi}{2}$, because every triple with $\alpha_1 + \alpha_2 + \alpha_3 \in [\frac{1-\phi}{2}, \frac{1+\phi}{2}]$ is unconditionally Type-II admissible and contributes $0$ loss, which is bounded above by the nonnegative Depth-4 integrand.
+    \item In the residual Depth-2 boxes where Depth-4 fails to save more than the Depth-2 loss, the $4$-, $5$-, and $6$-prime recovery strata ($p_1 p_2 p_3 p_4$, $p_1 p_2 p_3 p_4 p_5$, $p_1 p_2 p_3 p_4 p_5 p_6$ with strictly ordered prime variables $p_3 > p_4 > p_5 > p_6 \ge p_2$) are pairwise disjoint by unique prime factorization, strictly non-overlapping ($p_{j,\mathrm{lo}} \ge p_{j+1,\mathrm{hi}} + 10^{-12}$), and each retained sub-box subtracts a downward safety margin $10^{-12}$ before clamping total recovery at the box's Depth-2 loss, guaranteeing zero double counting.
+  \end{enumerate}
+\end{lemma}
+
+The Buchstab function $\omega(u)$ is tabulated via Simpson quadrature at step $h = 10^{-4}$ with outward safety margin $+2 \times 10^{-6}$ on interval upper bounds. Against analytic values and $e^{-\gamma_{\mathrm{EM}}}$, the table achieves $|\omega(2) - 1/2| = 0.0$, $|\omega(3) - (1+\log 2)/3| = 2.22 \times 10^{-16}$, $|\omega(4) - \omega_{\mathrm{ref}}(4)| = 1.04 \times 10^{-10}$, and $|\omega(20) - e^{-\gamma_{\mathrm{EM}}}| = 1.09 \times 10^{-10}$.
+
+\section{Certified Deterministic Sieve Results, Exact Re-Audit, and Lean~4}
+\label{sec:results}
+
+Every number in Tables~\ref{tab:ablation}--\ref{tab:track3} is copied verbatim from the certified JSON outputs of our standalone C++17/Python~3 suites (\texttt{tables/frontier8\_results.json}, runtime $152.74\,\mathrm{s}$, and \texttt{tables/frontier8\_hww\_results.json}, runtime $846.93\,\mathrm{s}$).
+
+\subsection{Synergy Ablation at \texorpdfstring{$\phi = 1/18$}{phi = 1/18}}
+
+Table~\ref{tab:ablation} demonstrates that at Grimmelt's threshold $\phi = 1/18$, neither fixed-$q$ HWW alone (\texttt{Bilin-Hux+HWW}: $-0.1763$) nor unconditional multilinear Buchstab sieving alone (\texttt{P345-Hux}: $-0.2160$) suffices to cross zero. Only their combination achieves strict positivity unconditionally (\texttt{T3-Hux+HWW}: $+0.0305$; \texttt{P345-Hux+HWW}: $+0.0954$, with pure Depth-4 already $+0.0392$). Likewise, in Track~2, both zero-$q$-loss Term~2 on $\nu \in (5/6, 1)$ and multilinear sieving are essential (\texttt{B-CGL}: $-0.5941$; \texttt{P345-CGL56}: $-0.1608$; \texttt{P345-CGL}: $+0.1381$).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Synergy ablation at $\phi = 1/18$ across all tracks (exact values from certified JSON). Columns \texttt{d2}, \texttt{d4}, and \texttt{456p} report certified minorant densities at Depth~2, Depth~4, and Depth~4 plus disjoint $4/5/6$-prime recovery.}
+  \label{tab:ablation}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    Configuration & Track & \texttt{d2} & \texttt{d4} & \textbf{\texttt{456p}} & \texttt{forb} & Hard T3 \\
+    \midrule
+    \texttt{Bilin-Hux @ 1/18} & Uncond.\ (no HWW) & $-1.8052$ & $-0.8581$ & $-0.7337$ & $0.7694$ & $0.0\%$ \\
+    \texttt{T3-Hux @ 1/18} & Uncond.\ (no HWW) & $-1.6555$ & $-0.5313$ & $-0.3710$ & $0.5978$ & $10.5\%$ \\
+    \texttt{P345-Hux @ 1/18} & Uncond.\ (no HWW) & $-1.6058$ & $-0.3667$ & $-0.2160$ & $0.4843$ & $12.7\%$ \\
+    \texttt{Bilin-Hux+HWW @ 1/18} & Uncond.\ (+HWW) & $-1.7545$ & $-0.2073$ & $-0.1763$ & $0.8166$ & $0.0\%$ \\
+    \texttt{T3-Hux+HWW @ 1/18} & Uncond.\ (+HWW) & $-1.6102$ & $-0.0268$ & $+0.0305$ & $0.7019$ & $10.0\%$ \\
+    \textbf{\texttt{P345-Hux+HWW @ 1/18}} & \textbf{Uncond.\ (+HWW)} & $-1.6101$ & $+0.0392$ & $\mathbf{+0.0954}$ & $0.6434$ & $9.6\%$ \\
+    \midrule
+    \texttt{B-CGL @ 1/18} & Cond.\ CGL-only & $-1.3313$ & $-0.7054$ & $-0.5941$ & $0.6867$ & $0.0\%$ \\
+    \texttt{P345-CGL56 @ 1/18} & Cond.\ CGL-only & $-1.4321$ & $-0.3259$ & $-0.1608$ & $0.4755$ & $15.9\%$ \\
+    \texttt{P345-GMp3 @ 1/18} & Cond.\ $L_{\mathrm{GM,p3}}$ & $-1.1846$ & $-0.1104$ & $+0.0282$ & $0.4003$ & $22.0\%$ \\
+    \texttt{T3-CGL (pure) @ 1/18} & Cond.\ CGL-only & $-0.9716$ & $-0.0463$ & $+0.0740$ & $0.4062$ & $24.9\%$ \\
+    \texttt{P345-CGL @ 1/18} & Cond.\ CGL-only & $-0.9294$ & $+0.0210$ & $+0.1381$ & $0.3397$ & $25.0\%$ \\
+    \texttt{P345-CGL+HWW @ 1/18} & Cond.\ CGL+HWW & $-0.9860$ & $+0.3109$ & $+0.3542$ & $0.4399$ & $18.7\%$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Certified Sweeps for Tracks~1, 2, and 3}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Track~1 (100\% unconditional, \texttt{Hux + HWW 2004 Thm. 1}) certified sweep (standard grid: $\Delta s = 0.0025$, $n_{\mathrm{grid}} = 80$, $\mathrm{max\_ref} = 3$; \texttt{[hi]}: $\Delta s = 0.0018$, $n_{\mathrm{grid}} = 110$, $\mathrm{max\_ref} = 4$).}
+  \label{tab:track1}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Configuration & $\phi$ & \texttt{d2} & \texttt{d4} & \textbf{\texttt{456p}} & $H$ exp ($\theta_1 = \frac{21}{40}$) & $H$ exp ($\theta_1 = \frac{13}{25}$) \\
+    \midrule
+    \texttt{P345-Hux+HWW @ 1/18} & $1/18$ & $-1.6101$ & $+0.0392$ & $+0.0954$ & $7/120$ ($0.058333$) & $13/225$ ($0.057778$) \\
+    \texttt{P345-Hux+HWW @ 2/37} & $2/37$ & $-1.9011$ & $-0.0125$ & $+0.0462$ & $21/370$ ($0.056757$) & $52/925$ ($0.056216$) \\
+    \texttt{P345-Hux+HWW @ 3/56} & $3/56$ & $-1.9372$ & $-0.0301$ & $+0.0299$ & $9/160$ ($0.056250$) & $39/700$ ($0.055714$) \\
+    \texttt{P345-Hux+HWW @ 4/75} & $4/75$ & $-1.9592$ & $-0.0417$ & $+0.0190$ & $7/125$ ($0.056000$) & $104/1875$ ($0.055467$) \\
+    \texttt{P345-Hux+HWW @ 5/94} & $5/94$ & $-1.9695$ & $-0.0459$ & $+0.0146$ & $21/376$ ($0.055851$) & $13/235$ ($0.055319$) \\
+    \texttt{P345-Hux+HWW @ 1/19} & $1/19$ & $-2.0211$ & $-0.0675$ & $-0.0058$ & $21/380$ ($0.055263$) & $26/475$ ($0.054737$) \\
+    \textbf{\texttt{P345-Hux+HWW @ 1/19 [hi]}} & $\mathbf{1/19}$ & $-2.0009$ & $-0.0418$ & $\mathbf{+0.0203}$ & $\mathbf{21/380}$ ($0.055263$) & $26/475$ ($0.054737$) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Track~2 (conditional on~\cite{ChenGuptaLi2025} only, zero HWW) certified sweep ($\Delta s = 0.001$, $n_{\mathrm{grid}} = 96$, $\mathrm{max\_ref} = 3$).}
+  \label{tab:track2}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Configuration & $\phi$ & \texttt{d2} & \texttt{d4} & \textbf{\texttt{456p}} & $H$ exp ($\theta_1 = \frac{21}{40}$) & $H$ exp ($\theta_1 = \frac{13}{25}$) \\
+    \midrule
+    \texttt{P345-CGL @ 1/18} & $1/18$ & $-0.9294$ & $+0.0210$ & $+0.1381$ & $7/120$ ($0.058333$) & $13/225$ ($0.057778$) \\
+    \texttt{P345-CGL @ 2/37} & $2/37$ & $-1.0661$ & $-0.0585$ & $+0.0657$ & $21/370$ ($0.056757$) & $52/925$ ($0.056216$) \\
+    \texttt{P345-CGL @ 3/56} & $3/56$ & $-1.1035$ & $-0.0855$ & $+0.0392$ & $9/160$ ($0.056250$) & $39/700$ ($0.055714$) \\
+    \texttt{P345-CGL @ 4/75} & $4/75$ & $-1.1240$ & $-0.1004$ & $+0.0255$ & $7/125$ ($0.056000$) & $104/1875$ ($0.055467$) \\
+    \textbf{\texttt{P345-CGL @ 5/94}} & $\mathbf{5/94}$ & $-1.1350$ & $-0.1077$ & $\mathbf{+0.0179}$ & $\mathbf{21/376}$ ($0.055851$) & $13/235$ ($0.055319$) \\
+    \texttt{P345-CGL @ 1/19} & $1/19$ & $-1.1848$ & $-0.1490$ & $-0.0202$ & $21/380$ ($0.055263$) & $26/475$ ($0.054737$) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Track~3 (conditional on~\cite{ChenGuptaLi2025} plus unconditional HWW~\cite{HarmanWattWong2004}) certified sweep ($\Delta s = 0.0025$, $n_{\mathrm{grid}} = 80$, $\mathrm{max\_ref} = 3$).}
+  \label{tab:track3}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Configuration & $\phi$ & \texttt{d2} & \texttt{d4} & \textbf{\texttt{456p}} & $H$ exp ($\theta_1 = \frac{21}{40}$) & $H$ exp ($\theta_1 = \frac{13}{25}$) \\
+    \midrule
+    \texttt{P345-CGL+HWW @ 1/18} & $1/18$ & $-0.9860$ & $+0.3109$ & $+0.3542$ & $7/120$ ($0.058333$) & $13/225$ ($0.057778$) \\
+    \texttt{P345-CGL+HWW @ 1/19} & $1/19$ & $-1.2286$ & $+0.1623$ & $+0.2198$ & $21/380$ ($0.055263$) & $26/475$ ($0.054737$) \\
+    \texttt{P345-CGL+HWW @ 2/39} & $2/39$ & $-1.6376$ & $+0.0788$ & $+0.1438$ & $7/130$ ($0.053846$) & $4/75$ ($0.053333$) \\
+    \texttt{P345-CGL+HWW @ 1/20} & $1/20$ & $-1.8610$ & $+0.0226$ & $+0.0900$ & $21/400$ ($0.052500$) & $13/250$ ($0.052000$) \\
+    \texttt{P345-CGL+HWW @ 2/41} & $2/41$ & $-1.9835$ & $-0.0274$ & $+0.0423$ & $21/410$ ($0.051220$) & $52/1025$ ($0.050732$) \\
+    \textbf{\texttt{P345-CGL+HWW @ 3/62}} & $\mathbf{3/62}$ & $-2.0251$ & $-0.0431$ & $\mathbf{+0.0266}$ & $\mathbf{63/1240}$ ($0.050806$) & $39/775$ ($0.050323$) \\
+    \texttt{P345-CGL+HWW @ 1/21} & $1/21$ & $-2.0984$ & $-0.0743$ & $-0.0033$ & $1/20$ ($0.050000$) & $26/525$ ($0.049524$) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Independent Exact \texttt{Fraction} Re-Audit and Lean~4 Formalization}
+
+To rule out floating-point rounding defects in the C++17 certification kernel, we expanded every tightest boundary box outward via $\lfloor 10^{10} L \rfloor / 10^{10}$ and $\lceil 10^{10} U \rceil / 10^{10}$ and re-audited it in exact Python \texttt{fractions.Fraction}:
+\begin{itemize}[leftmargin=2em]
+  \item \emph{Zero-HWW baseline suite:} $36/36$ boxes passed ($14$ \texttt{T3-pure}, $10$ \texttt{T3-paired}, $6$ \texttt{T4-pure}, $6$ \texttt{T4-paired}), with $12/12$ direct Bland-rule 3D simplex LP matches (e.g., at $\phi = 5/94$, exact LP $-15353/90177960000 = -1.703 \times 10^{-7}$ matching the C++ bound). At $\phi = 4/75$, the box $[49/250, 393/2000] \times [87/250, 3485000001/10^{10}] \times [91/200, 57/125]$ has exact \texttt{T3-pure} LP $+12298125577/10978125000000 \approx +0.00112024 > 0$, yet \texttt{T3-paired} certifies it strictly below $0$.
+  \item \emph{HWW suite:} $348/348$ boxes passed across \texttt{UNCOND\_1/18} ($62$), \texttt{UNCOND\_5/94} ($50$), \allowbreak\texttt{UNCOND\_1/19\_hi} ($50$), \texttt{COND\_1/20} ($62$), \texttt{COND\_2/41} ($62$), and \texttt{COND\_3/62} ($62$), including $18/18$ direct Bland-rule 3D simplex LP matches and all outward-expanded \texttt{HWW-2} and \texttt{HWW-3} slack checks (tightest: \texttt{UNCOND\_1/18} \texttt{HWW-2} $-6.666 \times 10^{-6}$, \texttt{UNCOND\_5/94} \texttt{HWW-3} $-8.292 \times 10^{-6}$, \texttt{UNCOND\_1/19\_hi} \texttt{HWW-3} $-1.945 \times 10^{-5}$, \texttt{COND\_1/20} \texttt{HWW-2}/\texttt{HWW-3} $-1.269 \times 10^{-5}$, and \texttt{COND\_3/62} \texttt{HWW-3} $-1.507 \times 10^{-5}$).
+  \item \emph{Total:} $384/384$ exact \texttt{Fraction} box audits and $30/30$ direct Bland-rule 3D-LP exact matches passed with zero failures.
+\end{itemize}
+
+In addition, all $17$ core algebraic and rational identities (covering Zero-$q$-Loss CGL collapse, the Near-$\phi$ HLS Collar Lemma, \texttt{B-CGL(1/18) = 31/252} and pinch $-17/1080$, HWW exponent algebra, validity cap $5/13$, Split~1/2 exact peaks at $1/18$, $1/19$, $1/20$, negative Perron tail exponents, three-regime $E_q < 1/2$, Egyptian-fraction HLS positivity, and all two-factor binary Goldbach exponents beating $7/120$ including $21/380$, $26/475$, $21/376$, $13/235$, $21/400$, $13/250$, $63/1240$, and $39/775$) are formalized in Lean~4 (\texttt{v4.37.1}, \texttt{Init}-only, zero Mathlib, zero \texttt{sorry}, standard Lean axioms only) in \texttt{lean4\_paper8/\allowbreak GoldbachShortIntervals.lean}.
+
+\section{Obstructions, Open Problems, and Declarations}
+\label{sec:open}
+
+Three concrete directions remain open:
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{High-resolution crossing at $\phi = 1/21$ in Track~3:} On the standard grid ($\Delta s = 0.0025$, $n_{\mathrm{grid}} = 80$), \texttt{P345-CGL+HWW @ 1/21} falls barely below zero at $-0.0033$. Finer box refinement, paired Depth-5 dual rays, or Watt-type additional Type-$\mathrm{I}_2$ splits (analogous to~\cite{RunboLi2024}) are natural candidates to push Track~3 unconditionally past $\phi = 1/21$ ($H > X^{1/20+\varepsilon}$).
+  \item \emph{Unconditional $\phi = 1/20$ barrier:} Track~1 certifies $1/19$ ($+0.0203$ on the \texttt{[hi]} grid), leaving a gap to $1/20$ unconditionally. Extending fixed-$q$ character analogues of Deshouillers--Iwaniec sixth-moment bounds without $q$-loss would close that gap.
+  \item \emph{Peer review of unrefereed dependencies:} Tracks~2 and~3 depend on the unrefereed preprint~\cite{ChenGuptaLi2025}, and the secondary outer exponent $\theta_1 = 13/25$ depends on~\cite{RunboLi2023,RunboLi2026}. Track~1 ($H > X^{21/380+\varepsilon}$) is independent of all unrefereed preprints.
+\end{enumerate}
+
+\section*{Code and Data Availability}
+All reproducibility artifacts are packaged in the supplementary archive accompanying this manuscript at \url{https://github.com/Canoir/goldbach-frontier-preprints}:
+\begin{itemize}[leftmargin=2em]
+  \item scripts: \texttt{verify\_paper8.py}, \texttt{verify\_frontier8\_base.py}, \texttt{reproduce.sh};
+  \item certified JSON: \texttt{tables/frontier8\_results.json} and\\ \texttt{tables/frontier8\_hww\_results.json};
+  \item Lean~4 (\texttt{v4.37.1}, \texttt{Init}-only): \texttt{lean4\_paper8/}.
+\end{itemize}
+
+\section*{Funding}
+This research received no external grant support and was conducted as self-funded independent research.
+
+\section*{Competing Interests}
+The author declares no competing financial or personal interests.
+
+\section*{AI-Assisted Research and Software Disclosure}
+AI mathematical and coding assistants were used to help structure the analytic proofs, implement the C++17 deterministic certification kernel, Python exact \texttt{Fraction} audit suite, and Lean~4 formalization, and typeset the manuscript in \LaTeX. The author originated and directed the research program, audited every proof, theorem statement, Lean~4 script, and certified JSON table, and accepts full scientific responsibility for every claim in this manuscript.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

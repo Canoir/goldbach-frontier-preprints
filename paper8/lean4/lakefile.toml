@@ -1,0 +1,6 @@
+name = "goldbach_short_intervals"
+version = "0.1.0"
+defaultTargets = ["GoldbachShortIntervals"]
+
+[[lean_lib]]
+name = "GoldbachShortIntervals"

@@ -1,0 +1,19 @@
+import GoldbachShortIntervals
+
+#print axioms GoldbachShortIntervals.cgl_term3_le_term4_iff
+#print axioms GoldbachShortIntervals.cgl_term3_dom_by_term4
+#print axioms GoldbachShortIntervals.cgl_ge_gm_p3_on_le_five_sixths
+#print axioms GoldbachShortIntervals.cgl_term2_le_term4_iff_nu_le_five_sixths
+#print axioms GoldbachShortIntervals.cgl_strict_win_14_15_3_4
+#print axioms GoldbachShortIntervals.hls_collar_negative_slope
+#print axioms GoldbachShortIntervals.hls_collar_excess_bound
+#print axioms GoldbachShortIntervals.hls_collar_exact_values
+#print axioms GoldbachShortIntervals.bcgl_endpoint_collision
+#print axioms GoldbachShortIntervals.bcgl_pinch_16_135
+#print axioms GoldbachShortIntervals.hww_exponent_identities
+#print axioms GoldbachShortIntervals.hww_validity_cap_5_13
+#print axioms GoldbachShortIntervals.hww_split1_split2_peaks
+#print axioms GoldbachShortIntervals.hww_perron_tail_negative
+#print axioms GoldbachShortIntervals.hww_three_regime_eq_lt_half
+#print axioms GoldbachShortIntervals.egyptian_hls_margin_positive
+#print axioms GoldbachShortIntervals.goldbach_two_factor_exponents

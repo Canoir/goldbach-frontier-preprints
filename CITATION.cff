@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "Goldbach Frontier Preprints: Algebraic, Sieve, and Short-Interval Obstructions and Reproducibility Suites"
-message: "If you use any of these seven preprints, certified v2 addenda, Lean 4 proofs, or verification suites, please cite the corresponding Zenodo preprint DOI below."
+message: "If you use any of these eight preprints, certified v2 addenda, Lean 4 proofs, or verification suites, please cite the corresponding Zenodo preprint DOI below."
 type: software
 authors:
   - family-names: Vahedi
@@ -9,7 +9,7 @@ authors:
     affiliation: "Independent Researcher"
     email: "work.vahedi@gmail.com"
 date-released: "2026-12-19"
-version: "3.1.0"
+version: "4.0.0"
 doi: "10.5281/zenodo.25382725"
 identifiers:
   - type: doi
@@ -60,6 +60,12 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25407444"
     description: "Paper 7 Concept DOI on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.25428394"
+    description: "Paper 8 v1 DOI on Zenodo (Breaking Grimmelt's 7/120 Short-Interval Binary Goldbach Threshold)"
+  - type: doi
+    value: "10.5281/zenodo.25428393"
+    description: "Paper 8 Concept DOI on Zenodo"
 url: "https://orcid.org/0009-0006-4036-7052"
 repository-code: "https://github.com/Canoir/goldbach-frontier-preprints"
 license: "MIT"
@@ -138,3 +144,12 @@ references:
     year: 2026
     doi: "10.5281/zenodo.25407445"
     url: "https://zenodo.org/records/25407445"
+  - type: article
+    title: "Breaking Grimmelt's 7/120 Short-Interval Binary Goldbach Threshold via Fixed-Modulus Harman-Watt-Wong Type-I_2, Zero-q-Loss Chen-Gupta-Li Collapse, and Multilinear Buchstab Sieving"
+    authors:
+      - family-names: Vahedi
+        given-names: Amir Hossein
+        orcid: "https://orcid.org/0009-0006-4036-7052"
+    year: 2026
+    doi: "10.5281/zenodo.25428394"
+    url: "https://zenodo.org/records/25428394"

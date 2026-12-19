@@ -8,9 +8,10 @@
 [![Paper 5 DOI](https://img.shields.io/badge/Paper_5_DOI-10.5281%2Fzenodo.25407145-blue)](https://doi.org/10.5281/zenodo.25407145)
 [![Paper 6 DOI](https://img.shields.io/badge/Paper_6_DOI-10.5281%2Fzenodo.25407368-blue)](https://doi.org/10.5281/zenodo.25407368)
 [![Paper 7 DOI](https://img.shields.io/badge/Paper_7_DOI-10.5281%2Fzenodo.25407445-blue)](https://doi.org/10.5281/zenodo.25407445)
+[![Paper 8 DOI](https://img.shields.io/badge/Paper_8_DOI-10.5281%2Fzenodo.25428394-blue)](https://doi.org/10.5281/zenodo.25428394)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-green)](LICENSE)
 
-Seven self-contained open-access preprints and two certified v2 follow-up addenda—together with their compiled PDFs, LaTeX sources, **three standalone Lean 4 (`v4.37.1`, `Init`-only, `0`-`sorry`) formalizations**, and standalone C++17 / Python verification suites—studying the active algebraic, sieve-theoretic, and short-interval frontiers surrounding the Binary Goldbach Problem.
+Eight self-contained open-access preprints and two certified v2 follow-up addenda—together with their compiled PDFs, LaTeX sources, **four standalone Lean 4 (`v4.37.1`, `Init`-only, `0`-`sorry`) formalizations**, and standalone C++17 / Python verification suites—studying the active algebraic, sieve-theoretic, and short-interval frontiers surrounding the Binary Goldbach Problem.
 
 > **Epistemic Clarity:** None of these papers claims a proof of the Binary Goldbach Conjecture. Each paper establishes rigorous unconditional theorems, explicit conditional improvements (with every unrefereed preprint or conjectural hypothesis isolated transparently), and exact mathematical obstruction proofs explaining where current methods stop.
 
@@ -27,6 +28,7 @@ Seven self-contained open-access preprints and two certified v2 follow-up addend
 | **Paper 5** | *Exact Higher-Dimensional Polytopes and Breaking $\theta = 4/9$ to $\theta = 9/20$ in the Anchored Ford–Maynard Prime-Producing Sieve* | [`paper5/paper.pdf`](paper5/paper.pdf) (`10 pp.`) · [`paper.tex`](paper5/paper.tex) | [10.5281/zenodo.25407145](https://doi.org/10.5281/zenodo.25407145) / [`25407144`](https://doi.org/10.5281/zenodo.25407144) | [OpenAIRE](https://explore.openaire.eu/search/result?pid=10.5281/zenodo.25407145) | **100% Unconditional** | `cd paper5 && bash reproduce.sh` |
 | **Paper 6** | *Higher $p$-adic Frobenius Slopes, the Half-Slope Theorem, and Sharp Unit-Root Thresholds for Higher Teichmüller Twists on $\mathbb{F}_{p^r}[T^p]$-Cosets* | [`paper6/paper.pdf`](paper6/paper.pdf) (`9 pp.`) · [`paper.tex`](paper6/paper.tex) | [10.5281/zenodo.25407368](https://doi.org/10.5281/zenodo.25407368) / [`25407367`](https://doi.org/10.5281/zenodo.25407367) | [OpenAIRE](https://explore.openaire.eu/search/result?pid=10.5281/zenodo.25407368) | **100% Unconditional** | `cd paper6 && bash reproduce.sh` |
 | **Paper 7** | *Beyond Fixed-Modulus Bilinear Type-II Limits: Unified $q$-Averaged Guth–Maynard Cusp Cascades and Fixed-Modulus Trilinear Shattering of the $[1/16, 7/92)$ Dead Zone* | [`paper7/paper.pdf`](paper7/paper.pdf) (`6 pp.`) · [`paper.tex`](paper7/paper.tex) | [10.5281/zenodo.25407445](https://doi.org/10.5281/zenodo.25407445) / [`25407444`](https://doi.org/10.5281/zenodo.25407444) | [OpenAIRE](https://explore.openaire.eu/search/result?pid=10.5281/zenodo.25407445) | Unconditional trilinear + explicit $q$-averaged conditionals | `cd paper7 && bash reproduce.sh` |
+| **Paper 8** | *Breaking Grimmelt's $7/120$ Short-Interval Binary Goldbach Threshold via Fixed-Modulus Harman–Watt–Wong Type-$\mathrm{I}_2$, Zero-$q$-Loss Chen–Gupta–Li Collapse, and Multilinear Buchstab Sieving* | [`paper8/paper.pdf`](paper8/paper.pdf) (`15 pp.`) · [`paper.tex`](paper8/paper.tex) | [10.5281/zenodo.25428394](https://doi.org/10.5281/zenodo.25428394) / [`25428393`](https://doi.org/10.5281/zenodo.25428393) | [OpenAIRE](https://explore.openaire.eu/search/result?pid=10.5281/zenodo.25428394) | **Track 1: 100% Unconditional** ($21/380$) + Track 2 (CGL only) & Track 3 (CGL+HWW) conditionals | `cd paper8 && bash reproduce.sh` |
 
 ---
 
@@ -72,6 +74,12 @@ Seven self-contained open-access preprints and two certified v2 follow-up addend
 - **Unified $q$-Averaged LP & $k$-Cusp Cascade:** Maps all $q$-averaged normalizations onto $(\phi_{\mathrm{eff}}, \beta)$ whose $L^4$ constraint cancels $\beta$ identically; conditional on a hypothetical $q$-aspect Guth–Maynard bound, Gallagher-scaled heights ($\beta = \theta$) or volume weights ($\beta = 2\theta$) trigger an explicit $k$-cusp cascade $\phi_c(k, \beta) = ((3k-8) - (5k+8)\beta)/(5k^2 - 5k - 8)$, eliminating $[1/16, 7/92)$ and expanding the four $D_1$ islands to all $m \ge 8$.
 - **Unconditional Fixed-$q$ Trilinear Shattering:** Exact `Fraction` Bland-rule 3D simplex LP certification proves that under $\min(r_1, r_2, r_3)$, Guth–Maynard strictly beats Huxley across $[1/16, 7/92)$, at $\phi = 1/18$, and down to $\phi = 1/20$ ($\phi = 1/22$ in T3-pure) on triples where every factor is bilinearly inadmissible for both methods, while $r_1 + r_2 + r_3$ fails across $0 < \phi < 1/5$ for $\alpha_i \ge 2\phi$.
 
+### Paper 8 — Breaking Grimmelt's $7/120$ Short-Interval Binary Goldbach Threshold ([`paper8/`](paper8/))
+- **Track 1 (100% Unconditional — Peer-Reviewed Theorems Only):** Transfers Harman–Watt–Wong (2004) Theorem 1 (with Kim–Sarnak $7/64$) into a multilinear Buchstab sieve via a Parseval-monotonicity character-twisted fundamental lemma and a three-regime small-prime Type-II lemma with zero $\phi$-headroom loss. Certifies $c_{\nu,\mathrm{det}}(1/19) = +0.0203 > 0$ (`[hi]` grid; standard grid `+0.0146` at `5/94`), giving **$H > X^{21/380 + \varepsilon} \approx X^{0.055263}$** unconditionally with Grimmelt's $\theta_1 = 21/40$ (beating $7/120 \approx 0.058333$; $X^{26/475 + \varepsilon}$ with Runbo Li's unrefereed $\theta_1 = 13/25$).
+- **Track 2 (Conditional on Chen–Gupta–Li `arXiv:2507.08296` Only, Zero HWW):** Proves a zero-$q$-loss collapse for $\phi \le 4/9$ and $\nu \in [2/3, 1)$, lifting the bilinear endpoint at $\phi = 1/18$ from $16/135$ to $31/252$ and certifying $\phi_{\mathrm{a.a.}} = 5/94$ (`+0.0179`, giving $H > X^{21/376 + \varepsilon} \approx X^{0.055851}$, or $X^{13/235 + \varepsilon}$ with unrefereed $\theta_1 = 13/25$) without Kloosterman-sum or fourth-moment inputs. Under $L_{\mathrm{GM,p3}}$ alone, $c_{\nu,\mathrm{det}}(1/18) = +0.0282 > 0$.
+- **Track 3 (Conditional Combined — CGL + Unconditional HWW):** Certifies pure Depth-4 positivity at $\phi = 1/20$ (`+0.0900`, `d4 = +0.0226`, $H > X^{21/400 + \varepsilon} = X^{0.0525}$ / $X^{13/250 + \varepsilon}$) and reaches $\phi_{\mathrm{a.a.}} = 3/62$ (`+0.0266`, giving **$H > X^{63/1240 + \varepsilon} \approx X^{0.050806}$**, or $X^{39/775 + \varepsilon} \approx X^{0.050323}$ with unrefereed $\theta_1 = 13/25$).
+- **Exact Re-Audit & Machine-Verified Lean 4 Formalization ([`paper8/lean4/`](paper8/lean4/)):** `384/384` outward-expanded exact Python `fractions.Fraction` boundary-box audits (including `30/30` direct Bland-rule 3D-LP exact matches) plus a standalone `Init`-only Lean 4 (`v4.37.1`, zero Mathlib, zero `sorry`, standard axioms only) formalization of **17 exact algebraic and rational theorems** in [`paper8/lean4/GoldbachShortIntervals.lean`](paper8/lean4/GoldbachShortIntervals.lean).
+
 ---
 
 ## Certified Follow-Up Addenda (v2 Supplements)
@@ -110,16 +118,20 @@ cd ../paper6 && bash reproduce.sh
 # Paper 7 (requires python3)
 cd ../paper7 && bash reproduce.sh
 
+# Paper 8 (requires g++ with C++17 and python3)
+cd ../paper8 && bash reproduce.sh
+
 # Paper 2 v2 Weighted Mobius Addendum (requires python3)
 cd ../followups/paper2_weighted_mobius_existence && bash reproduce.sh
 
 # Paper 3 v2 Two-Channel Bifurcation Addendum (requires python3)
 cd ../followups/paper3_exact_critical_threshold && bash reproduce.sh
 
-# Standalone Init-only Lean 4 (v4.37.1) formalizations (Papers 4, 5, and 6)
+# Standalone Init-only Lean 4 (v4.37.1) formalizations (Papers 4, 5, 6, and 8)
 (cd paper4/lean4 && lake build && lake env lean VerifyAxioms.lean)
 (cd paper5/lean4 && lake build && lake env lean VerifyAxioms.lean)
 (cd paper6/lean4 && lake build && lake env lean VerifyAxioms.lean)
+(cd paper8/lean4 && lake build && lake env lean VerifyAxioms.lean)
 ```
 
 Each folder includes documentation (`README.md` or `ADDENDUM.md`), machine-verified JSON summary tables under `tables/`, and standalone Python verification checks matching every numerical claim in the manuscripts.
@@ -201,5 +213,15 @@ Use GitHub's **"Cite this repository"** button (backed by [`CITATION.cff`](CITAT
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25407445},
   url          = {https://doi.org/10.5281/zenodo.25407445}
+}
+
+@misc{vahedi2026_short_interval_21_380,
+  author       = {Vahedi, Amir Hossein},
+  title        = {Breaking Grimmelt's $7/120$ Short-Interval Binary Goldbach Threshold via Fixed-Modulus Harman--Watt--Wong Type-$\mathrm{I}_2$, Zero-$q$-Loss Chen--Gupta--Li Collapse, and Multilinear Buchstab Sieving},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25428394},
+  url          = {https://doi.org/10.5281/zenodo.25428394}
 }
 ```
