@@ -8,8 +8,8 @@ authors:
     orcid: "https://orcid.org/0009-0006-4036-7052"
     affiliation: "Independent Researcher"
     email: "work.vahedi@gmail.com"
-date-released: "2026-12-19"
-version: "4.0.0"
+date-released: "2026-12-20"
+version: "4.1.0"
 doi: "10.5281/zenodo.25382725"
 identifiers:
   - type: doi
@@ -60,6 +60,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25407444"
     description: "Paper 7 Concept DOI on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.25442569"
+    description: "Paper 8 v2 DOI on Zenodo (Breaking Grimmelt's 7/120 Threshold & HWW-4/HWW-5 Depth-5 Certified Addendum)"
   - type: doi
     value: "10.5281/zenodo.25428394"
     description: "Paper 8 v1 DOI on Zenodo (Breaking Grimmelt's 7/120 Short-Interval Binary Goldbach Threshold)"
@@ -151,5 +154,5 @@ references:
         given-names: Amir Hossein
         orcid: "https://orcid.org/0009-0006-4036-7052"
     year: 2026
-    doi: "10.5281/zenodo.25428394"
-    url: "https://zenodo.org/records/25428394"
+    doi: "10.5281/zenodo.25442569"
+    url: "https://zenodo.org/records/25442569"

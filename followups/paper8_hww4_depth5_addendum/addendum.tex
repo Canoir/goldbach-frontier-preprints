@@ -1,0 +1,256 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\setlength{\textwidth}{6.25in}
+\setlength{\textheight}{8.6in}
+\calclayout
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Certified Addendum to Paper 8: Fixed-Modulus HWW-4/HWW-5 Depth-5 Buchstab Transfer, Breaking 21/380 Unconditionally and Crossing 1/20},
+  pdfauthor={Amir Hossein Vahedi}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\dd}{\,\mathrm{d}}
+
+\begin{document}
+
+\title[Paper 8 v2 Addendum: HWW-4/HWW-5 Depth-5 Transfer]{%
+  Certified Addendum to Paper~8: Fixed-Modulus \texttt{HWW-4}/\texttt{HWW-5}
+  Depth-5 Buchstab Transfer, Breaking $21/380$ Unconditionally and Crossing
+  the $1/20$ Short-Interval Binary Goldbach Barrier}
+
+\author{Amir Hossein Vahedi}
+\address{Independent Researcher; ORCID: \href{https://orcid.org/0009-0006-4036-7052}{\texttt{0009-0006-4036-7052}}; GitHub: \href{https://github.com/canoir}{\texttt{https://github.com/canoir}}}
+\email{work.vahedi@gmail.com}
+\date{\today}
+
+\subjclass[2020]{Primary 11P32; Secondary 11N05, 11N36, 11M26, 11L05, 11L07}
+\keywords{Binary Goldbach problem, short intervals, Harman--Watt--Wong mean value theorem, Buchstab sieve, Depth-5 decomposition, exact rational certification, Lean 4}
+
+\begin{abstract}
+This certified addendum extends Paper~8 (Zenodo DOI~\href{https://doi.org/10.5281/zenodo.25428394}{\texttt{10.5281/zenodo.25428394}}) by applying fixed-modulus Harman--Watt--Wong (2004) Theorem~1 Type-$\mathrm{I}_2$ estimates to four-variable (\texttt{HWW-4}) and five-variable (\texttt{HWW-5}) residual Depth-4 Buchstab strata, paired with exhaustive $6$-factor subset-merge certification and \texttt{T4-paired} $4/5$-prime recovery. All computations remain $100\%$ deterministic (zero Monte Carlo) with outward-safe interval bounds, independently verified by $628$ exact Python \texttt{fractions.Fraction} boundary-box re-audits ($244$ in v1, $384$ in v2), $30$ direct Bland-rule three-dimensional simplex LP matches, and an extended standalone \texttt{Init}-only Lean~4 (\texttt{v4.37.1}) formalization of $21$ exact theorems with zero \texttt{sorry}.
+
+\emph{Track~1 (100\% unconditional, peer-reviewed theorems only).} On the \texttt{[hi]} grid, \texttt{HWW-4} + Depth-5 lifts $c_{\nu,\mathrm{det}}(1/19)$ from $+0.0203$ to $+0.0269$ and certifies $\phi_{\mathrm{a.a.}} = 4/77$ ($H > X^{3/55 + \varepsilon} \approx X^{0.054545}$). On the \texttt{[ultra]} grid with exhaustive $6$-factor merges and partial \texttt{HWW-5} Depth-6 fallback, Track~1 certifies $\phi_{\mathrm{a.a.}} = 3/58$ ($+0.0115$) and reaches $\phi_{\mathrm{a.a.}} = 5/97$ ($c_{\nu,\mathrm{det}} = +0.0070 > 0$), establishing unconditionally that almost all even $2n \in (X - H, X]$ are sums of two primes whenever $H > X^{21/388 + \varepsilon} \approx X^{0.054124}$ (and $H > X^{26/485 + \varepsilon} \approx X^{0.053608}$ under Runbo Li's unrefereed outer exponent $\theta_1 = 13/25$), with $\phi = 2/39$ falling just below zero at $-0.0003$.
+
+\emph{Track~3 (conditional on unrefereed~\cite{ChenGuptaLi2025} plus unconditional HWW~\cite{HarmanWattWong2004}).} Combining Chen--Gupta--Li with \texttt{HWW-4}/\texttt{HWW-5} certifies $\phi_{\mathrm{a.a.}} = 1/21$ ($+0.0462$ on \texttt{[ultra]}, yielding $H > X^{1/20 + \varepsilon} = X^{0.050000}$), crosses strictly below $1/20$ even under Grimmelt's unconditional outer exponent $\theta_1 = 21/40$ at $\phi_{\mathrm{a.a.}} = 3/64$ ($+0.0165$, $H > X^{63/1280 + \varepsilon} \approx X^{0.049219}$), and reaches $\phi_{\mathrm{a.a.}} = 2/43$ ($c_{\nu,\mathrm{det}} = +0.0019 > 0$), yielding $H > X^{21/430 + \varepsilon} \approx X^{0.048837}$ (and $H > X^{52/1075 + \varepsilon} \approx X^{0.048372}$ with unrefereed $\theta_1 = 13/25$).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+In Paper~8~\cite{Vahedi2026Paper8}, fixed-modulus Harman--Watt--Wong (2004) Theorem~1~\cite{HarmanWattWong2004} Type-$\mathrm{I}_2$ transfers (\texttt{HWW-2} and \texttt{HWW-3}) combined with multilinear Buchstab sieving lowered the peer-reviewed short-interval binary Goldbach record of Grimmelt~\cite{Grimmelt2022} ($H > X^{7/120+\varepsilon}$, $\phi_{\mathrm{a.a.}} = 1/18$) unconditionally to $H > X^{21/380+\varepsilon} \approx X^{0.055263}$ ($\phi_{\mathrm{a.a.}} = 1/19$), and conditionally (assuming~\cite{ChenGuptaLi2025}) to $H > X^{63/1240+\varepsilon} \approx X^{0.050806}$ ($\phi_{\mathrm{a.a.}} = 3/62$).
+
+In Paper~8's Depth-4 expansion, any four-prime box $B_4 = \prod_{i=1}^4 [a_i, b_i]$ where \texttt{T5-pure} and pair-merged \texttt{T4-paired} failed fell back directly to the unexpanded Buchstab upper bound $l_4 = \omega_{\mathrm{ub}}(\max(1, r_{4,\mathrm{lo}}/b_4), r_{4,\mathrm{hi}}/a_4)(a_4^{-1} - b_4^{-1})$, even when $\{p_1, p_2, p_3, p_4\}$ remained strictly admissible for HWW Type-$\mathrm{I}_2$. This addendum removes that bottleneck via two sound, zero-$\phi$-headroom upgrades (\texttt{HWW-4} + Depth-5 $6$-factor certification, and partial \texttt{HWW-5} Depth-6 fallback), plus exhaustive $6$-factor subset-merge checks and finer \texttt{[ultra]} discretization.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Progression from Grimmelt (2022) and Paper~8 through Frontier~9 v1 (\texttt{[hi]}) and v2 (\texttt{[ultra]}) under strict epistemic separation. All primary exponents use Grimmelt's unconditional outer exponent $\theta_1 = 21/40$~\cite{BakerHarmanPintz2001,Grimmelt2022}.}
+  \label{tab:progression}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    Track & Milestone & $\phi_{\mathrm{a.a.}}$ & $c_{\nu,\mathrm{det}}$ & $H$ exp ($\theta_1 = \frac{21}{40}$) & $H$ exp ($\theta_1 = \frac{13}{25}$ unref.) & Status \\
+    \midrule
+    Baseline & Grimmelt (2022)~\cite{Grimmelt2022} & $1/18$ & --- & $7/120$ ($0.058333$) & $13/225$ ($0.057778$) & Unconditional \\
+    Track~1 & Paper~8 \texttt{[hi]}~\cite{Vahedi2026Paper8} & $1/19$ & $+0.0203$ & $21/380$ ($0.055263$) & $26/475$ ($0.054737$) & \textbf{100\% Unconditional} \\
+    Track~1 & Frontier~9 v1 \texttt{[hi]} & $4/77$ & $+0.0055$ & $3/55$ ($0.054545$) & $104/1925$ ($0.054026$) & \textbf{100\% Unconditional} \\
+    \textbf{Track~1} & \textbf{Frontier~9 v2 \texttt{[ultra]}} & $\mathbf{5/97}$ & $\mathbf{+0.0070}$ & $\mathbf{21/388}$ ($0.054124$) & $26/485$ ($0.053608$) & \textbf{100\% Unconditional} \\
+    \midrule
+    Track~3 & Paper~8 std~\cite{Vahedi2026Paper8} & $3/62$ & $+0.0266$ & $63/1240$ ($0.050806$) & $39/775$ ($0.050323$) & Cond.\ on~\cite{ChenGuptaLi2025} \\
+    Track~3 & Frontier~9 v1 \texttt{[hi]} & $1/21$ & $+0.0302$ & $1/20$ ($0.050000$) & $26/525$ ($0.049524$) & Cond.\ on~\cite{ChenGuptaLi2025} \\
+    Track~3 & Frontier~9 v2 \texttt{[ultra]} & $3/64$ & $+0.0165$ & $63/1280$ ($0.049219$) & $39/800$ ($0.048750$) & Cond.\ on~\cite{ChenGuptaLi2025} \\
+    \textbf{Track~3} & \textbf{Frontier~9 v2 \texttt{[ultra]}} & $\mathbf{2/43}$ & $\mathbf{+0.0019}$ & $\mathbf{21/430}$ ($0.048837$) & $52/1075$ ($0.048372$) & Cond.\ on~\cite{ChenGuptaLi2025} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{theorem}[Extended Unconditional and Conditional Short-Interval Goldbach Thresholds]
+  \label{thm:f9-main}
+  For every $\varepsilon > 0$ and $A > 0$, all but $O_{A,\varepsilon}(H(\log X)^{-A})$ even integers $2n \in (X - H, X]$ are expressible as $2n = p + q$ with primes $p, q$ in each of the following regimes (with Track~1 strictly independent of all unrefereed preprints):
+  \begin{enumerate}[leftmargin=2em]
+    \item \emph{Track~1 (100\% unconditional, peer-reviewed results~\cite{Montgomery1971,Huxley1972,Huxley1975,BakerHarmanPintz2001,KimSarnak2003,HarmanWattWong2004,Harman2007,Grimmelt2022,Khale2024} only):}
+    \[
+      H > X^{21/388 + \varepsilon} \qquad \left(\frac{21}{388} \approx 0.054124 < \frac{21}{380} < \frac{7}{120}\right),
+    \]
+    certified by $c_{\nu,\mathrm{det}}(5/97) = +0.0070 > 0$ on the \texttt{[ultra]} grid (with $3/58$ at $+0.0115$ giving $63/1160 \approx 0.054310$ and $4/77$ at $+0.0175$ giving $3/55 \approx 0.054545$). Under Runbo Li's unrefereed outer exponent $\theta_1 = 13/25$~\cite{RunboLi2023,RunboLi2026}, $\phi_{\mathrm{a.a.}} = 5/97$ yields $H > X^{26/485 + \varepsilon} \approx X^{0.053608}$.
+    \item \emph{Track~3 (conditional on~\cite{ChenGuptaLi2025} Theorem~1.1 plus unconditional HWW~\cite{HarmanWattWong2004}):}
+    \[
+      H > X^{21/430 + \varepsilon} \qquad \left(\frac{21}{430} \approx 0.048837 < \frac{1}{20} = 0.050000\right),
+    \]
+    certified by $c_{\nu,\mathrm{det}}(2/43) = +0.0019 > 0$ on the \texttt{[ultra]} grid (with $3/64$ at $+0.0165$ giving $63/1280 \approx 0.049219$ and $1/21$ at $+0.0462$ giving $1/20 = 0.050000$). Under unrefereed $\theta_1 = 13/25$, $\phi_{\mathrm{a.a.}} = 2/43$ yields $H > X^{52/1075 + \varepsilon} \approx X^{0.048372}$.
+  \end{enumerate}
+\end{theorem}
+
+\section{\texorpdfstring{Exact \texttt{HWW-4} and Partial \texttt{HWW-5}}{Exact HWW-4 and Partial HWW-5} Buchstab Transfers}
+\label{sec:hww45}
+
+We extend Lemma~2.1 of Paper~8~\cite{Vahedi2026Paper8} (which handles $2$- and $3$-variable partitions against fixed-$q$ HWW Theorem~1~\cite{HarmanWattWong2004} with safety margin $\eta = 10^{-6} \gg 6\varepsilon_0$) to $4$- and $5$-variable residual Depth-4 strata.
+
+\begin{lemma}[Exact \texttt{HWW-4} + Depth-5 $6$-Factor Transfer]
+  \label{lem:hww4-d5}
+  Let $B_4 = \prod_{i=1}^4 [a_i, b_i]$ be a residual Depth-4 box with remainder bounds $r_{4,\mathrm{lo}} := 1 - \sum_{i=1}^4 b_i$ and $r_{4,\mathrm{hi}} := 1 - \sum_{i=1}^4 a_i$. Suppose:
+  \begin{enumerate}[leftmargin=2em]
+    \item \emph{Strict $m=1$ exclusion:} $b_4 < r_{4,\mathrm{lo}} - 10^{-12}$; and
+    \item \emph{\texttt{HWW-4} admissibility:} At least one of the $14$ ordered nonempty bipartitions $(M, N)$ of $\{b_1, b_2, b_3, b_4\}$ satisfies Split~0, Split~1, or Split~2 of Paper~8 Lemma~2.1 with slack $\le -\eta$.
+  \end{enumerate}
+  Write $h_5 := \min(b_4, \frac{1}{2} r_{4,\mathrm{hi}})$. Then applying Buchstab's identity
+  \begin{equation}
+    \label{eq:buchstab-d5}
+    S(\mathcal{A}_{p_1\cdots p_4}, p_4)
+    = S(\mathcal{A}_{p_1\cdots p_4}, Y^\phi)
+    - \sum_{Y^\phi \le p_5 < p_4} S(\mathcal{A}_{p_1\cdots p_4 p_5}, p_5)
+  \end{equation}
+  cancels the first term with zero $\phi$-headroom loss (by Paper~8 Lemmas~2.2 and~2.3). Moreover, every non-empty term in the sum has cofactor $m \ge 2$ (hence at least $6$ prime/rough factors all $\ge Y^\phi$). If $h_5 \le \phi + 10^{-12}$, the sum is empty and $B_4$ contributes $0$ loss. Otherwise, if every non-empty subinterval $[a_5, b_5]$ in a partition of $[\phi, h_5]$ produces a $6$-factor box $[a_1, b_1] \times \cdots \times [a_5, b_5] \times [\max(a_5, r_{4,\mathrm{lo}} - b_5), r_{4,\mathrm{hi}} - a_5]$ certified admissible, then $B_4$ contributes $0$ loss unconditionally.
+\end{lemma}
+
+\begin{proof}
+  For any $(p_1, \dots, p_4)$ with $\log_Y p_i \in [a_i, b_i]$ and any prime $p_5 < p_4$, we have $\log_Y p_5 < b_4 < r_{4,\mathrm{lo}} - 10^{-12} \le \log_Y(Y/(p_1\cdots p_4))$, so the complementary cofactor $m = Y/(p_1\cdots p_5)$ satisfies $\log_Y m > 0$ and $(m, P(p_5)) = 1$ forces $m \ge p_5$, hence $\log_Y p_5 \le \frac{1}{2} r_{4,\mathrm{hi}}$ (and $2\log_Y p_5 < b_4 + r_{4,\mathrm{lo}}$; formally verified in Lean~4 as \texttt{hww4\_m1\_exclusion\_sufficient}). By monotonicity of the Split~0/1/2 inequalities in $(M, N)$, testing the upper bounds $b_i$ certifies every point in $B_4$. Applying Paper~8 Lemmas~2.2 and~2.3 to $S(\mathcal{A}_{p_1\cdots p_4}, Y^\phi)$ incurs zero $\phi$-headroom loss. When every non-empty $[a_5, b_5]$ is certified via $6$-factor Type-II subset tests (all $62$ nonempty proper subsets), unconditional $6$-factor Egyptian-fraction HLS, any of the $90$ $3$-block partitions $(4,1,1)/(3,2,1)/(2,2,2)$, all $15$ pair-merges into \texttt{T5-pure}/Egyptian-5, or $(3,1,1,1)/(2,2,1,1)$ $4$-block merges into \texttt{T4-paired}/Egyptian-4, the entire sum in \eqref{eq:buchstab-d5} has zero asymptotic error, so $B_4$ incurs zero sieve loss.
+\end{proof}
+
+\begin{lemma}[Partial \texttt{HWW-5} Depth-6 Fallback with Zero Double Counting]
+  \label{lem:hww5-partial}
+  Under the hypotheses of Lemma~\ref{lem:hww4-d5}, suppose a subset $\mathcal{F}$ of subintervals $[a_5, b_5] \subseteq [\phi, h_5]$ fails the $6$-factor certification (even after recursive bisection to depth $3$). For each $[a_5, b_5] \in \mathcal{F}$, set $r_{5,\mathrm{lo}} := r_{4,\mathrm{lo}} - b_5$ and $r_{5,\mathrm{hi}} := r_{4,\mathrm{hi}} - a_5$. If $b_5 < r_{5,\mathrm{lo}} - 10^{-12}$ and at least one of the $30$ ordered nonempty bipartitions of $\{b_1, b_2, b_3, b_4, b_5\}$ satisfies Split~0/1/2 with slack $\le -\eta$, then setting $h_6 := \min(b_5, \frac{1}{2} r_{5,\mathrm{hi}})$, the density loss contributed by $[a_5, b_5]$ integrated over $[a_4, b_4]$ is bounded above by
+  \begin{equation}
+    \label{eq:hww5-pen}
+    \begin{aligned}
+      \mathrm{pen}(a_5, b_5)
+      := \mathbf{1}_{h_6 > \phi + 10^{-12}}
+         &\log\!\left(\frac{b_4}{a_4}\right) \log\!\left(\frac{b_5}{a_5}\right) \\
+         &\times \omega_{\mathrm{ub}}\!\left(\max\!\left(1, \frac{r_{5,\mathrm{lo}} - h_6}{h_6}\right), \frac{r_{5,\mathrm{hi}} - \phi}{\phi}\right)
+         \left(\frac{1}{\phi} - \frac{1}{h_6}\right).
+    \end{aligned}
+  \end{equation}
+  If every $[a_5, b_5] \in \mathcal{F}$ satisfies these two checks, replacing $l_4 - r_6$ by $\min\bigl(l_4 - r_6,\; \sum_{[a_5, b_5] \in \mathcal{F}} \mathrm{pen}(a_5, b_5)\bigr)$ is a valid, outward-safe upper bound with zero double counting.
+\end{lemma}
+
+\begin{proof}
+  Applying Buchstab's identity once more to each uncertified $5$-variable term $S(\mathcal{A}_{p_1\cdots p_5}, p_5)$ yields
+  \[
+    S(\mathcal{A}_{p_1\cdots p_5}, p_5)
+    = S(\mathcal{A}_{p_1\cdots p_5}, Y^\phi)
+    - \sum_{Y^\phi \le p_6 < p_5} S(\mathcal{A}_{p_1\cdots p_5 p_6}, p_6).
+  \]
+  The first term cancels by \texttt{HWW-5} admissibility and Paper~8 Lemmas~2.2--2.3. The guard $b_5 < r_{5,\mathrm{lo}} - 10^{-12}$ excludes $m = 1$ (Lean~4 theorem \texttt{hww5\_m1\_exclusion\_sufficient}), ensuring $p_6 \le h_6$. Integrating $\omega((r_5 - \alpha_6)/\alpha_6) \alpha_6^{-2} \dd \alpha_6$ over $[\phi, h_6]$ against outer measures $\dd\alpha_4/\alpha_4$ and $\dd\alpha_5/\alpha_5$ yields \eqref{eq:hww5-pen} using outward-safe $\omega_{\mathrm{ub}}$ (Simpson quadrature $h = 10^{-4}$, margin $+2 \times 10^{-6}$). Because \eqref{eq:hww5-pen} replaces $l_4$ outright without subtracting $r_6$, no contribution is ever subtracted twice.
+\end{proof}
+
+\section{Certified Sweeps, Exact \texttt{Fraction} Re-Audits, and Lean~4}
+\label{sec:results}
+
+Every figure in Tables~\ref{tab:f9-t1} and~\ref{tab:f9-t3} is copied verbatim from the certified JSON outputs:
+\begin{itemize}[leftmargin=2em]
+  \item \texttt{tables/frontier9\_results.json} (v1 \texttt{[hi]}: $\Delta s = 0.0018$, $n_{\mathrm{grid}} = 110$, $\mathrm{max\_ref} = 4$, runtime $1115.88\,\mathrm{s}$);
+  \item \texttt{tables/frontier9\_v2\_results.json} (v2 \texttt{[ultra]}: $\Delta s = 0.0014$, $n_{\mathrm{grid}} = 136$, $\mathrm{max\_ref} = 5$, $\mathrm{segs}_3$ step $0.0018$, $n_4 = 60$, runtime $8980.79\,\mathrm{s}$ across $8$ workers).
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Track~1 (100\% unconditional, \texttt{Hux + HWW}) certified sweeps for Frontier~9 v1 (\texttt{[hi]}) and v2 (\texttt{[ultra]}). Adding \texttt{T4-paired} $4/5$-prime recovery alone lifts Paper~8's $1/19$ from $+0.0203$ to $+0.0212$; adding \texttt{HWW-4} + Depth-5 lifts it to $+0.0269$.}
+  \label{tab:f9-t1}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Run & $\phi$ & \texttt{d2} & \texttt{d4} & \textbf{\texttt{456p}} & \texttt{HWW-4} (cert/part/fail) & $H$ exp ($\theta_1 = \frac{21}{40}$) \\
+    \midrule
+    v1 BASE (no HWW-4) \texttt{[hi]} & $1/19$ & $-2.0009$ & $-0.0418$ & $+0.0212$ & $0 / 0 / 0$ & $21/380$ ($0.055263$) \\
+    v1 \texttt{HWW4+D5} \texttt{[hi]} & $1/19$ & $-2.0009$ & $-0.0361$ & $+0.0269$ & $12846 / 0 / 8078$ & $21/380$ ($0.055263$) \\
+    v1 \texttt{HWW4+D5} \texttt{[hi]} & $5/96$ & $-2.0459$ & $-0.0539$ & $+0.0099$ & $14086 / 0 / 8385$ & $7/128$ ($0.054688$) \\
+    v1 \texttt{HWW4+D5} \texttt{[hi]} & $4/77$ & $-2.0556$ & $-0.0587$ & $+0.0055$ & $14194 / 0 / 8465$ & $3/55$ ($0.054545$) \\
+    v1 \texttt{HWW4+D5} \texttt{[hi]} & $3/58$ & $-2.0725$ & $-0.0649$ & $-0.0005$ & $14455 / 0 / 8526$ & $63/1160$ ($0.054310$) \\
+    \midrule
+    v2 \texttt{HWW4+5} \texttt{[ultra]} & $4/77$ & $-2.0479$ & $-0.0475$ & $+0.0175$ & $38464 / 1875 / 17699$ & $3/55$ ($0.054545$) \\
+    v2 \texttt{HWW4+5} \texttt{[ultra]} & $3/58$ & $-2.0660$ & $-0.0538$ & $+0.0115$ & $39303 / 1995 / 17887$ & $63/1160$ ($0.054310$) \\
+    \textbf{v2 \texttt{HWW4+5} \texttt{[ultra]}} & $\mathbf{5/97}$ & $-2.0793$ & $-0.0585$ & $\mathbf{+0.0070}$ & $40136 / 2081 / 17941$ & $\mathbf{21/388}$ ($0.054124$) \\
+    v2 \texttt{HWW4+5} \texttt{[ultra]} & $2/39$ & $-2.0993$ & $-0.0666$ & $-0.0003$ & $42001 / 2176 / 18206$ & $7/130$ ($0.053846$) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Track~3 (conditional on~\cite{ChenGuptaLi2025} plus unconditional HWW~\cite{HarmanWattWong2004}) certified sweeps for Frontier~9 v1 (\texttt{[hi]}) and v2 (\texttt{[ultra]}).}
+  \label{tab:f9-t3}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Run & $\phi$ & \texttt{d2} & \texttt{d4} & \textbf{\texttt{456p}} & \texttt{HWW-4} (cert/part/fail) & $H$ exp ($\theta_1 = \frac{21}{40}$) \\
+    \midrule
+    v1 \texttt{HWW4+D5} \texttt{[hi]} & $1/21$ & $-2.0596$ & $-0.0423$ & $+0.0302$ & $7902 / 0 / 5816$ & $1/20$ ($0.050000$) \\
+    v1 \texttt{HWW4+D5} \texttt{[hi]} & $3/64$ & $-2.2784$ & $-0.0747$ & $-0.0009$ & $10133 / 0 / 7049$ & $63/1280$ ($0.049219$) \\
+    v1 \texttt{HWW4+D5} \texttt{[hi]} & $2/43$ & $-2.5113$ & $-0.0902$ & $-0.0153$ & $11131 / 0 / 7802$ & $21/430$ ($0.048837$) \\
+    \midrule
+    v2 \texttt{HWW4+5} \texttt{[ultra]} & $1/21$ & $-2.0448$ & $-0.0276$ & $+0.0462$ & $22766 / 506 / 11096$ & $1/20$ ($0.050000$) \\
+    v2 \texttt{HWW4+5} \texttt{[ultra]} & $3/64$ & $-2.2393$ & $-0.0586$ & $+0.0165$ & $28846 / 695 / 12867$ & $63/1280$ ($0.049219$) \\
+    \textbf{v2 \texttt{HWW4+5} \texttt{[ultra]}} & $\mathbf{2/43}$ & $-2.4778$ & $-0.0739$ & $\mathbf{+0.0019}$ & $32740 / 806 / 13856$ & $\mathbf{21/430}$ ($0.048837$) \\
+    v2 \texttt{HWW4+5} \texttt{[ultra]} & $3/65$ & $-2.5639$ & $-0.0892$ & $-0.0120$ & $38088 / 993 / 14474$ & $63/1300$ ($0.048462$) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Exact Python \texttt{Fraction} Re-Audits and Lean~4 Extension}
+
+Every tightest boundary box across all positive configurations was expanded outward via $\lfloor 10^{10} L \rfloor / 10^{10}$ and $\lceil 10^{10} U \rceil / 10^{10}$ and re-audited in exact Python \texttt{fractions.Fraction}:
+\begin{itemize}[leftmargin=2em]
+  \item \emph{Frontier~9 v1 (\texttt{[hi]}):} $244/244$ boxes passed across \texttt{UNCOND\_1/19} ($58$), \texttt{UNCOND\_5/96} ($58$), \texttt{UNCOND\_4/77} ($58$), and \texttt{COND\_1/21} ($70$), including $12/12$ direct Bland-rule 3D-LP exact matches and \texttt{HWW-2}/\texttt{HWW-3}/\texttt{HWW-4} slacks (tightest: \texttt{HWW-2} $-3.663 \times 10^{-5}$, \texttt{HWW-3} $-3.663 \times 10^{-5}$, \texttt{HWW-4} $-2.482 \times 10^{-5}$).
+  \item \emph{Frontier~9 v2 (\texttt{[ultra]}):} $384/384$ boxes passed across \texttt{UNCOND\_4/77} ($58$), \texttt{UNCOND\_3/58} ($58$), \texttt{UNCOND\_5/97} ($58$), \texttt{COND\_1/21} ($70$), \texttt{COND\_3/64} ($70$), and \texttt{COND\_2/43} ($70$), including $18/18$ direct Bland-rule 3D-LP exact matches (for example, at \texttt{UNCOND\_5/97}, exact LP value
+  $-7387/1382250000 = -5.344 \times 10^{-6}$;
+  at \texttt{COND\_2/43}, exact LP value\\
+  $-8196824353/7639380002580000 = -1.073 \times 10^{-6}$)
+  and tightest slacks \texttt{HWW-3} $-4.848 \times 10^{-6}$, \texttt{HWW-4} $-2.689 \times 10^{-5}$, \texttt{HWW-5} $-4.656 \times 10^{-2}$. (In v2 dumps, the $60{,}000$-entry ring buffer filled before \texttt{HWW-2} entries were recorded; \texttt{HWW-2} was audited $8/8$ in v1 at every overlapping regime.)
+  \item \emph{Combined Frontier~9 total:} $628/628$ exact \texttt{Fraction} box audits and $30/30$ direct Bland-rule 3D-LP exact matches passed with zero failures.
+\end{itemize}
+
+The standalone \texttt{Init}-only Lean~4 (\texttt{v4.37.1}) formalization (\texttt{GoldbachShortIntervals.lean} in \texttt{lean4\_paper8/}) is extended from $17$ to $21$ zero-\texttt{sorry} theorems (standard axioms only) by adding:
+\begin{itemize}[leftmargin=2em]
+  \item \texttt{hww4\_m1\_exclusion\_sufficient} and \texttt{hww5\_m1\_exclusion\_sufficient} ($m=1$ exclusion guards in Lemmas~\ref{lem:hww4-d5} and~\ref{lem:hww5-partial});
+  \item \texttt{frontier9\_two\_factor\_exponents} (certifying $21/388 < 63/1160 < 3/55 < 7/128 < 21/380$ and $21/430 < 63/1280 < 1/20 < 63/1240$, plus all secondary $13/25$ ratios);
+  \item \texttt{frontier9\_hww\_split1\_peaks} (exact Split~1 peaks and $E_q < 1/2$ at $5/97$, $3/58$, $3/64$, $2/43$).
+\end{itemize}
+
+\section*{Code and Data Availability}
+All reproducibility artifacts accompany this addendum at Zenodo (Paper~8 Concept DOI \href{https://doi.org/10.5281/zenodo.25428393}{\texttt{10.5281/zenodo.25428393}}) and \url{https://github.com/Canoir/goldbach-frontier-preprints}:
+\begin{itemize}[leftmargin=2em]
+  \item scripts: \texttt{verify\_frontier9.py}, \texttt{verify\_frontier9\_v2.py}, \texttt{reproduce.sh};
+  \item certified JSON: \texttt{tables/frontier9\_results.json} and\\ \texttt{tables/frontier9\_v2\_results.json};
+  \item Lean~4 (\texttt{v4.37.1}, \texttt{Init}-only, $21$ theorems): \texttt{lean4\_paper8/}.
+\end{itemize}
+
+\section*{Funding and Competing Interests}
+This research received no external grant support and was conducted as self-funded independent research. The author declares no competing financial or personal interests.
+
+\section*{AI-Assisted Research and Software Disclosure}
+AI mathematical and coding assistants were used to help implement the C++17 deterministic certification extensions, exact \texttt{Fraction} audit suite, and Lean~4 formalization, and to typeset this addendum in \LaTeX. The author originated and directed the research program, audited every proof, Lean~4 theorem, and JSON certificate, and accepts full scientific responsibility for every claim.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

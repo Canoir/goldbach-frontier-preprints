@@ -17,3 +17,7 @@ import GoldbachShortIntervals
 #print axioms GoldbachShortIntervals.hww_three_regime_eq_lt_half
 #print axioms GoldbachShortIntervals.egyptian_hls_margin_positive
 #print axioms GoldbachShortIntervals.goldbach_two_factor_exponents
+#print axioms GoldbachShortIntervals.hww4_m1_exclusion_sufficient
+#print axioms GoldbachShortIntervals.hww5_m1_exclusion_sufficient
+#print axioms GoldbachShortIntervals.frontier9_two_factor_exponents
+#print axioms GoldbachShortIntervals.frontier9_hww_split1_peaks
