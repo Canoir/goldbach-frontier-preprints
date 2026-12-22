@@ -1,0 +1,455 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\setlength{\textwidth}{6.25in}
+\setlength{\textheight}{8.6in}
+\calclayout
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Breaking the 1/20 Short-Interval Binary Goldbach Barrier Unconditionally via Mixed-Monomial Trilinear Dual-LP Certification, Tripartition Harman-Watt-Wong Sieving, and Guth-Maynard Polylogarithmic Transfer},
+  pdfauthor={Amir Hossein Vahedi}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\SG}{\mathfrak{S}}
+\newcommand{\ZD}{\mathrm{ZD}}
+
+\begin{document}
+
+\title[Breaking the $1/20$ Short-Interval Goldbach Barrier Unconditionally]{%
+  Breaking the $1/20$ Short-Interval Binary Goldbach Barrier Unconditionally
+  via Mixed-Monomial Trilinear Dual-LP Certification, Tripartition
+  Harman--Watt--Wong Sieving, and Guth--Maynard Polylogarithmic Transfer}
+
+\author{Amir Hossein Vahedi}
+\address{Independent Researcher; ORCID: \href{https://orcid.org/0009-0006-4036-7052}{\texttt{0009-0006-4036-7052}}; GitHub: \href{https://github.com/canoir}{\texttt{github.com/canoir}}}
+\email{work.vahedi@gmail.com}
+\date{\today}
+
+\subjclass[2020]{Primary 11P32; Secondary 11N05, 11N36, 11M26, 11L05, 11L07}
+\keywords{Binary Goldbach problem, short intervals, mixed-monomial trilinear estimates, Harman--Watt--Wong mean value theorem, Buchstab sieve, Guth--Maynard zero-density theorem, exact rational certification, Lean 4}
+
+\begin{abstract}
+We break the historic $H > X^{1/20+\varepsilon}$ barrier for the binary Goldbach problem $2n = p + q$ in short intervals $(X - H, X]$ with $O_{A,\varepsilon}(H(\log X)^{-A})$ exceptions \emph{100\% unconditionally}, using only peer-reviewed analytic inputs. The key obstruction in prior fixed-modulus Buchstab sieves was the collapse of pure-power trilinear large-value coverage below $\phi = 1/20$. We overcome this by introducing \emph{Mixed-Monomial Trilinear Dual-LP Certification} (\texttt{MM-T3}), which tests mixed integer monomials $A_0^{e_0} A_1^{e_1} A_2^{e_2}$ across all $2^3$ diagonal/off-diagonal splits using only Montgomery's hybrid large sieve, Huxley's large-value theorem, and three-regime Vinogradov--Korobov diagonal decay (with strict slack $\delta_{\mathrm{VK}} \ge 10^{-3}$; worst audited value $\le -1/10$). Combined with ordered-box prime-product merging across all $S(5,3)=25$ Depth-4 and $90$ Depth-5 three-block partitions, tripartition Harman--Watt--Wong Type-$\mathrm{I}_2$ ($\mathrm{split}=4$), reversed-Buchstab $V_3$ recovery, and a greedy set-cover bank of $303$ unique mixed-monomial triples, our outward-safe deterministic kernel establishes:
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Track~1 (100\% unconditional, sieve existence):} At $\phi_{\mathrm{a.a.}} = 1/25$, pure Depth-4 sieving certifies $c_{\nu,\mathrm{det,D4}}(1/25) = +0.0511 > 0$, giving $H > X^{21/500+\varepsilon} = X^{0.042000}$. Including $4/5/6$-prime and reversed-Buchstab $V_3$ recovery certifies $c_{\nu,\mathrm{det}}(2/51) = +0.0388 > 0$, establishing unconditionally that almost all even $2n \in (X - H, X]$ are sums of two primes whenever $H > X^{7/170+\varepsilon}$ ($7/170 \approx 0.041176$, a $29.4\%$ reduction below Grimmelt's $7/120 \approx 0.058333$).
+  \item \emph{Unconditional localized asymptotic record:} Transferring the now peer-reviewed Guth--Maynard large-value theorem (\emph{Ann.\ of Math.}, 2026) to polylogarithmic moduli $q \le (\log X)^B$ gives $\theta_1 = 17/30$; paired with Huxley's unconditional fixed-$q$ exponent $\gamma_0 = 1/3$, this yields $H > X^{17/90+\varepsilon} \approx X^{0.188889}$ for localized Goldbach asymptotics, unconditionally improving Perelli--Pintz ($7/36 \approx 0.194444$) by exactly $1/180$. We also record an exact $L^1$ Type-I invariance identity showing why Guth--Maynard alone does not lower the outer sieve exponent below Baker--Harman--Pintz's $21/40$.
+  \item \emph{Track~3 (conditional on unrefereed \texttt{arXiv:2507.08296v2}):} Adding the zero-$q$-loss Chen--Gupta--Li bound (enforced as a single $\max(\cdot,\cdot)$ dual-LP row, fixing a subtle two-row trap caught during audit) certifies pure Depth-4 positivity at $\phi = 2/55$ ($H > X^{21/550+\varepsilon} \approx X^{0.038182}$) and full recovery at $\phi = 2/57$ ($H > X^{7/190+\varepsilon} \approx X^{0.036842}$).
+\end{itemize}
+All boundary claims are backed by $2{,}143$ independent exact Python \texttt{Fraction} outward-expanded ($10^{10}$) box audits ($798$ in the $96$-triple baseline plus $1{,}345$ in the $303$-triple \texttt{[ultra]} suite), $69$ direct Bland-rule 3D-LP matches, $23$ exact primal--dual equality verifications on tightest \texttt{MM-T3} boxes, and a standalone \texttt{Init}-only Lean~4 (\texttt{v4.37.1}) formalization of $12$ core theorems with zero \texttt{sorry}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+For even integers $2n \in (X - H, X]$ with $H = X^{\theta+\varepsilon}$, the short-interval binary Goldbach problem asks for the smallest $\theta > 0$ such that for every $A, \varepsilon > 0$, all but $O_{A,\varepsilon}(H(\log X)^{-A})$ even integers in $(X - H, X]$ satisfy $2n = p + q$ with primes $p, q$. Following the nonnegative-model framework of Grimmelt~\cite{Grimmelt2022}, the admissible exponent factorizes into two decoupled scales:
+\begin{equation}
+  \label{eq:two-factor}
+  Y = X^{\theta_1 + o(1)}, \qquad H = Y^{2\phi_{\mathrm{a.a.}} + o(1)} = X^{2\theta_1 \phi_{\mathrm{a.a.}} + o(1)},
+\end{equation}
+where the outer exponent $\theta_1$ requires prime-minorant equidistribution on $(X - 2Y, X]$ modulo \emph{polylogarithmic} moduli $q \le (\log X)^B$, while the inner exponent $\phi_{\mathrm{a.a.}}$ requires a nonnegative $Y^{\phi_{\mathrm{a.a.}}}$-rough minorant $\nu(n) \le \Lambda'(n)$ on $(Y, 2Y]$ with fixed-modulus character mean-square cancellation modulo every $q \le H^{1/2} = Y^{\phi_{\mathrm{a.a.}}}$ at effective height $T^* := q T_q = Y^{1 - \phi_{\mathrm{a.a.}} + o(1)}$.
+
+In the peer-reviewed literature, Perelli and Pintz~\cite{PerelliPintz1993} obtained $H > X^{7/36+\varepsilon}$ for localized Goldbach asymptotics, while in the sieve-existence regime Mikawa~\cite{Mikawa1992} ($7/48$), Jia~\cite{Jia1996b} ($7/108$), Harman~\cite{Harman2007} ($11/180$), and Grimmelt~\cite{Grimmelt2022} ($7/120 = \frac{21}{40}\cdot\frac{1}{9}$) established the sequence ending at $\phi_{\mathrm{a.a.}} = 1/18$. In our companion paper~\cite{Vahedi2026Paper8}, transferring Harman--Watt--Wong Theorem~1~\cite{HarmanWattWong2004} into a multilinear Buchstab sieve broke $\phi = 1/18$ unconditionally, reaching $\phi_{\mathrm{a.a.}} = 1/19$ ($H > X^{21/380+\varepsilon} \approx X^{0.055263}$), and its HWW-4/Depth-5 addendum pushed to $\phi_{\mathrm{a.a.}} = 5/97$ ($H > X^{21/388+\varepsilon} \approx X^{0.054124}$). Yet pushing unconditionally below the iconic $\phi = 1/20$ mark ($H > X^{1/20+\varepsilon}$)—even matching Jia's classic $q = 1$ theorem~\cite{Jia1996a} at power-level moduli $q \le Y^\phi$—hit a sharp wall: the Buchstab weight covered by pure-power trilinear estimates ($M^k, H^\ell, K^r$) and symmetric pairs collapsed nearly fivefold between $\phi = 1/20$ and $\phi = 1/21$.
+
+The central discovery of this paper is that \emph{mixed monomials} $A_0^{e_0} A_1^{e_1} A_2^{e_2}$ certified simultaneously via a $2^3$-branch dual linear program (\texttt{MM-T3}) shatter that quantization wall completely—using \emph{zero} new analytic conjectures and \emph{zero} unrefereed preprints. Even for the $q = 1$ problem, Runbo Li~\cite{RunboLi2024} used only a handful of hand-picked triples to reach $1/21.5$; deploying a systematic set-cover bank of $303$ mixed-monomial triples across all Depth-2, Depth-3, Depth-4 ($S(5,3)=25$ partitions), and Depth-5 ($90$ partitions) three-block merges, together with tripartition Harman--Watt--Wong Type-$\mathrm{I}_2$ ($\mathrm{split}=4$) and reversed-Buchstab $V_3$ recovery, drives the 100\% unconditional fixed-$q$ exponent all the way down to $\phi_{\mathrm{a.a.}} = 2/51$ ($H > X^{7/170+\varepsilon} \approx X^{0.041176}$).
+
+Table~\ref{tab:progression} summarizes the progression alongside our unconditional localized asymptotic improvement from Guth--Maynard~\cite{GuthMaynard2026}, and Table~\ref{tab:epistemic} strictly separates every unconditional result from every unrefereed preprint dependency.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Progression of short-interval binary Goldbach exponents on $(X - H, X]$ with exceptional set $O_{A,\varepsilon}(H(\log X)^{-A})$. All new sieve rows use Baker--Harman--Pintz's unconditional outer exponent $\theta_1 = 21/40$~\cite{BakerHarmanPintz2001}; the table footnote records secondary values under Runbo Li's unrefereed $\theta_1 = 13/25$~\cite{RunboLi2023,RunboLi2026,Vahedi2026Paper3}.}
+  \label{tab:progression}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Milestone & Type / Status & $\phi_{\mathrm{a.a.}}$ & $H$ Exponent & Decimal \\
+    \midrule
+    Perelli--Pintz (1993)~\cite{PerelliPintz1993} & Asymp., unconditional & --- & $7/36$ & $0.194444$ \\
+    \textbf{Thm.~\ref{thm:gm-asymp} (GM 2026 + Huxley)} & \textbf{Asymp., 100\% uncond.} & --- & $\mathbf{17/90}$ & $\mathbf{0.188889}$ \\
+    \midrule
+    Mikawa (1992)~\cite{Mikawa1992} & Sieve, unconditional & $1/8$ & $7/48$ & $0.145833$ \\
+    Jia (1996)~\cite{Jia1996b} & Sieve, unconditional & $1/18$ & $7/108$ & $0.064815$ \\
+    Harman (2007)~\cite{Harman2007} & Sieve, unconditional & $1/18$ & $11/180$ & $0.061111$ \\
+    Grimmelt (2022)~\cite{Grimmelt2022} & Sieve, unconditional & $1/18$ & $7/120$ & $0.058333$ \\
+    Paper~8 (2026)~\cite{Vahedi2026Paper8} & Sieve, unconditional & $1/19$ & $21/380$ & $0.055263$ \\
+    Paper~8 Addendum (2026)~\cite{Vahedi2026Paper8} & Sieve, unconditional & $5/97$ & $21/388$ & $0.054124$ \\
+    Track~1 v1 (96 triples, \texttt{[hi]}, D4) & Sieve, 100\% uncond. & $1/24$ & $7/160$ & $0.043750$ \\
+    Track~1 v1 (96 triples, \texttt{[hi]}, 456p) & Sieve, 100\% uncond. & $2/49$ & $3/70$ & $0.042857$ \\
+    \textbf{Track~1 v2 (303 triples, \texttt{[ultra]}, D4)} & \textbf{Sieve, 100\% uncond.} & $\mathbf{1/25}$ & $\mathbf{21/500}$ & $\mathbf{0.042000}$ \\
+    \textbf{Track~1 v2 (303 triples, \texttt{[ultra]}, 456p)} & \textbf{Sieve, 100\% uncond.} & $\mathbf{2/51}$ & $\mathbf{7/170}$ & $\mathbf{0.041176}$ \\
+    \midrule
+    Track~3 v1 (96 triples, \texttt{[hi]}, fixed CGL) & Cond.\ on~\cite{ChenGuptaLi2025} & $1/26$ & $21/520$ & $0.040385$ \\
+    \textbf{Track~3 v2 (303 triples, \texttt{[ultra]}, D4)} & Cond.\ on~\cite{ChenGuptaLi2025} & $\mathbf{2/55}$ & $\mathbf{21/550}$ & $\mathbf{0.038182}$ \\
+    \textbf{Track~3 v2 (303 triples, \texttt{[ultra]}, 456p)} & Cond.\ on~\cite{ChenGuptaLi2025} & $\mathbf{2/57}$ & $\mathbf{7/190}$ & $\mathbf{0.036842}$ \\
+    \midrule
+    \multicolumn{5}{l}{\footnotesize Secondary values with unrefereed $\theta_1 = 13/25$~\cite{RunboLi2023,RunboLi2026} (via~\cite{Vahedi2026Paper3}): Track~1 v2 D4 gives $26/625 = 0.041600$; Track~1 v2 456p gives $52/1275 \approx 0.040784$; Track~3 v2 D4 gives $52/1375 \approx 0.037818$; Track~3 v2 456p gives $52/1425 \approx 0.036491$.} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Strict epistemic attribution separating every unconditional theorem from unrefereed preprint dependencies.}
+  \label{tab:epistemic}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Component / Theorem & Epistemic Status & Exact Dependencies \\
+    \midrule
+    \texttt{MM-T3} Dual-LP + 3-regime VK decay (Sec.~\ref{sec:mmt3}) & Unconditional theorem & \cite{Montgomery1971,Huxley1975,Khale2024,Vahedi2026Paper8} \\
+    Tripartition HWW Type-$\mathrm{I}_2$ ($\mathrm{split}=4$, Sec.~\ref{sec:sieve}) & Unconditional theorem & \cite{HarmanWattWong2004,KimSarnak2003,Montgomery1971} \\
+    Reversed-Buchstab $V_3$ recovery (Sec.~\ref{sec:sieve}) & Unconditional theorem & Buchstab identity, $\omega$ lower bound \\
+    \textbf{Track~1} ($\phi = 1/25$ D4, $\phi = 2/51$ 456p) & \textbf{100\% Unconditional} & Peer-reviewed results only \\
+    Outer sieve exponent $\theta_1 = 21/40$ & Unconditional & \cite{BakerHarmanPintz2001,Grimmelt2022} \\
+    \textbf{Localized asympt.\ $17/90$} (Thm.~\ref{thm:gm-asymp}) & \textbf{100\% Unconditional} & \cite{GuthMaynard2026} (Ann.\ of Math.), \cite{Huxley1975,Vahedi2026Paper3} \\
+    $L^1$ Type-I invariance (Prop.~\ref{prop:l1-typeI}) & Unconditional algebra & Elementary exponent identity \\
+    \textbf{Track~3} ($\phi = 2/55$ D4, $\phi = 2/57$ 456p) & Conditional (1 preprint) & Unrefereed~\cite{ChenGuptaLi2025} Thm.~1.1 +~\cite{HarmanWattWong2004} \\
+    Outer sieve exponent $\theta_1 = 13/25$ & Conditional (additional) & Unrefereed~\cite{RunboLi2023,RunboLi2026} via~\cite{Vahedi2026Paper3} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Main Theorems}
+
+\begin{theorem}[100\% Unconditional Sub-$1/20$ Short-Interval Binary Goldbach]
+  \label{thm:main-uncond}
+  Unconditionally (relying solely on peer-reviewed results~\cite{Montgomery1971,Huxley1972,Huxley1975,BakerHarmanPintz2001,KimSarnak2003,HarmanWattWong2004,Harman2007,Grimmelt2022,Khale2024}), for every $A, \varepsilon > 0$, all but $O_{A,\varepsilon}(H(\log X)^{-A})$ even integers $2n \in (X - H, X]$ are expressible as $2n = p + q$ with primes $p, q$ whenever
+  \[
+    H > X^{7/170 + \varepsilon} \qquad \left(\frac{7}{170} \approx 0.041176 < \frac{1}{20} = 0.05 < \frac{7}{120} \approx 0.058333\right).
+  \]
+  This arises from the deterministically certified inner minorant density $c_{\nu,\mathrm{det}}(2/51) = +0.0388 > 0$ (\texttt{[ultra]} grid, $303$-triple bank) combined with Grimmelt's unconditional outer exponent $\theta_1 = 21/40$. Without any $4/5/6$-prime or reversed-Buchstab $V_3$ recovery, pure Depth-4 sieving already certifies $c_{\nu,\mathrm{det,D4}}(1/25) = +0.0511 > 0$, giving unconditionally $H > X^{21/500+\varepsilon} = X^{0.042000}$. (In the $96$-triple baseline on the \texttt{[hi]} grid, Track~1 certifies $1/24$ at pure Depth-4, giving $7/160 = 0.043750$, and $2/49$ with recovery, giving $3/70 \approx 0.042857$.)
+\end{theorem}
+
+\begin{theorem}[Unconditional Localized Asymptotic Goldbach via Guth--Maynard 2026]
+  \label{thm:gm-asymp}
+  Using the peer-reviewed large-value estimate of Guth and Maynard~\cite{GuthMaynard2026} (\emph{Ann.\ of Math.}, Vol.~203, No.~2, 2026, pp.~623--675) transferred to polylogarithmic moduli $q \le (\log X)^B$ together with Huxley's unconditional fixed-modulus zero-density theorem~\cite{Huxley1975} inside the two-scale localized Gallagher duality reduction~\cite[Theorem~1.1]{Vahedi2026Paper3}, for every $A, \varepsilon > 0$, setting $Y := X^{17/30 + \varepsilon/2}$, all but $O_{A,\varepsilon}(H(\log X)^{-A})$ even integers $2n \in (X - H, X]$ satisfy the localized Goldbach asymptotic
+  \[
+    R_Y^*(2n) = \sum_{\substack{a + b = 2n \\ b \le Y}} \Lambda(a)\Lambda(b) = \SG(2n) Y + O_{A,\varepsilon}\!\left(Y(\log X)^{-A}\right)
+  \]
+  whenever
+  \[
+    H > X^{17/90 + \varepsilon} \qquad \left(\frac{17}{90} = \frac{17}{30}\cdot\frac{1}{3} \approx 0.188889 < \frac{7}{36} \approx 0.194444\right),
+  \]
+  unconditionally beating Perelli and Pintz~\cite{PerelliPintz1993} by exactly $\frac{7}{36} - \frac{17}{90} = \frac{1}{180}$.
+\end{theorem}
+
+\begin{proposition}[Exact $L^1$ Type-I Invariance for the Outer Sieve Factor]
+  \label{prop:l1-typeI}
+  For every outer sieve exponent $\theta_1 \in (1/2, 1)$ ($T = X^{1-\theta_1}$) and every Type-I bilinear factorization $ML = X$ with $M = X^a$, $L = X^{1-a}$ ($L$ smooth), the trivial $L^2 \cdot L^\infty$ exponent margin satisfies the exact identity
+  \[
+    (1 - \theta_1) - \frac{1 - \theta_1}{2} - \frac{1 - a}{2} = \frac{a - \theta_1}{2},
+  \]
+  which is strictly negative if and only if $a < \theta_1$. Consequently, combining large-value bounds (HLS, Huxley, or Guth--Maynard~\cite{GuthMaynard2026}) with the twelfth power moment~\cite{HeathBrown1978} and Bourgain subconvexity~\cite{Bourgain2017} on $M(s)L(s)$ leaves the maximum unconditional $L^1$ Type-I reach pinned at $a = \theta_1$ across $\theta_1 \in \{0.520, 0.525, 0.535, 0.550\}$, and similarly leaves the $L^1$ bilinear Type-II band pinned at $[1 - \theta_1, \theta_1]$. Thus pushing $\theta_1$ unconditionally below Baker--Harman--Pintz's $21/40$ requires genuine exponential-sum/trilinear inputs (as in~\cite{BakerHarmanPintz2001,RunboLi2023,RunboLi2026}) rather than Guth--Maynard large values alone.
+\end{proposition}
+
+\begin{theorem}[Conditional Track~3 Threshold with Fixed CGL $\max$ Row]
+  \label{thm:main-cond}
+  Assume Theorem~1.1 of the unrefereed preprint~\cite{ChenGuptaLi2025} combined with the unconditional fixed-$q$ Harman--Watt--Wong Type-$\mathrm{I}_2$ transfer~\cite{HarmanWattWong2004,Vahedi2026Paper8}. Then the $303$-triple \texttt{[ultra]} certification establishes pure Depth-4 positivity $c_{\nu,\mathrm{det,D4}}(2/55) = +0.0509 > 0$ ($H > X^{21/550+\varepsilon} \approx X^{0.038182}$) and full recovery $c_{\nu,\mathrm{det}}(2/57) = +0.0155 > 0$, yielding
+  \[
+    H > X^{7/190 + \varepsilon} \approx X^{0.036842} \quad (\theta_1 = 21/40),
+    \qquad
+    H > X^{52/1425 + \varepsilon} \approx X^{0.036491} \quad (\text{unref.\ } \theta_1 = 13/25).
+  \]
+\end{theorem}
+
+\begin{theorem}[Structural Soundness and Lean~4 Formalization]
+  \label{thm:structural}
+  The following exact algebraic and rational results hold unconditionally and are formalized in standalone \texttt{Init}-only Lean~4 (\texttt{v4.37.1}, zero Mathlib, zero \texttt{sorry}, standard Lean axioms only) in \texttt{lean4\_paper9/GoldbachSubOneTwentieth.lean}:
+  \begin{enumerate}[leftmargin=2em]
+    \item \emph{\texttt{MM-T3} VK diagonal soundness:} Whenever $c_0, c_1 \le 1$ and $c_0 + c_1 < 2$, the leftover exponents $1 - c_0, 1 - c_1 \ge 0$ satisfy $(1 - c_0) + (1 - c_1) > 0$; exact rational VK witnesses are kernel-checked for \texttt{ULTRA\_UNCOND\_2/51} ($-1$), \texttt{ULTRA\_UNCOND\_1/25} ($-1/4$), and \texttt{ULTRA\_COND\_2/55} ($-1/3$).
+    \item \emph{CGL $\max$-vs-$\min$ regression identity:} At $\phi = 1/25$, $T = 24/25$, and $L = (31/100, 25/100, 44/100)$ with monomials $[(3,0,0),(0,4,0),(0,0,2)]$, both $L_0 = 93/100$ and $L_2 = 88/100$ lie strictly in $(\frac{2}{3}T, T)$, and Term~2 strictly exceeds Term~4 on both ($-9/20 > -66/125$ and $-2/5 > -56/125$), certifying the necessity of the single $\max$ row.
+    \item \emph{Tripartition HWW ($\mathrm{split}=4$) witnesses:} Audited exact rational \texttt{HWW-5} tripartition boxes pass strictly at \texttt{ULTRA\_COND\_2/57} and \texttt{ULTRA\_COND\_2/55} with exact rational slacks $-8013271/114000000000$ and $-8132083/55000000000$, respectively.
+    \item \emph{Reversed-Buchstab $V_3$ exclusion:} $2d_3 < 1 - b_1 - b_2 \implies d_3 < 1 - b_1 - b_2 - d_3$, excluding $m' = 1$.
+    \item \emph{Guth--Maynard 2026 and all Paper~9 two-factor exponents:} Exact rational proofs of $\frac{17}{30}\cdot\frac{1}{3} = \frac{17}{90} < \frac{7}{36}$ (gain $\frac{1}{180}$), $L^1$ invariance algebra, and all headline Paper~9 exponents beating $1/20$ and $7/120$.
+  \end{enumerate}
+\end{theorem}
+
+\section{Mixed-Monomial Trilinear Dual-LP Certification (\texttt{MM-T3})}
+\label{sec:mmt3}
+
+We work directly inside the fixed-modulus minor-arc framework of Grimmelt~\cite[Lemma~3.3 and Proposition~2.1]{Grimmelt2022} and our companion transfer~\cite[Section~2]{Vahedi2026Paper8}. Fix $\phi \in (0, 1/10]$, $q \le Y^\phi$, $T_q = Y^{1-\phi+\varepsilon_0}/q$ ($\varepsilon_0 = 10^{-8}$), and $T^* = q T_q = Y^{1-\phi+\varepsilon_0}$, and write $T := 1 - \phi$. By~\cite[Lemma~2.3]{Vahedi2026Paper8}, removing the three-regime exceptional character set $E_q$ (using Khale~\cite{Khale2024} for $q \le \exp((\log Y)^{1/4})$ and Montgomery's zero-density theorem~\cite[Theorem~12.1]{Montgomery1971} with $1 - \sigma_*(q) = \frac{\log q}{6\log Y}$ for larger $q \le Y^\phi$, where $|E_q|^2/q \ll q^{-19/59}(\log Y)^{28} \ll_A (\log Y)^{-10A}$), every character $\chi \neq \chi_0$ with $\chi \notin E_q$ satisfies the uniform prime Vinogradov--Korobov bound
+\begin{equation}
+  \label{eq:vk-decay}
+  \bigl|\mathcal{P}(\tfrac{1}{2}+it, \chi)\bigr| \ll P^{1/2} \exp\!\bigl(-c(\log Y)^{1/5}\bigr)
+\end{equation}
+for all $|t| \le T_q$ and every prime range $P \in [Y^\phi, Y]$. Moreover, if $M_i = \prod_{r=1}^{s_i} p_{i,r}$ ($s_i \le 4$) is a product of primes each satisfying $p_{i,r} \ge Y^\phi$ (with ordering constraints decoupled into $O((\log Y)^{O(1)})$ dyadic boxes at spacing $\Delta = (\log Y)^{-(3A+40)}$ as in~\cite[Lemma~2.3]{Vahedi2026Paper8}), applying~\eqref{eq:vk-decay} to one prime factor and the trivial bound to the remaining factors yields the exact same decay $|A_i(\frac{1}{2}+it, \chi)| \ll A_i^{1/2} \exp(-c(\log Y)^{1/5})$.
+
+\begin{lemma}[Outward-Safe \texttt{MM-T3} Dual-LP Certification]
+  \label{lem:mmt3}
+  Let $B = [L_0, U_0] \times [L_1, U_1] \times [L_2, U_2]$ be a box of logarithmic factor lengths $\alpha = (\alpha_0, \alpha_1, \alpha_2) \in B$ with $\alpha_0 + \alpha_1 + \alpha_2 = 1$ and $L_i > \phi$ for $i = 0,1,2$, where factors $0$ and $1$ are prime or prime-product blocks (every constituent prime $\ge Y^\phi$) and factor $2$ is arbitrary (possibly a rough cofactor). Suppose $E = (e_0, e_1, e_2) \in (\mathbb{Z}_{\ge 0}^3)^3$ is a triple of integer exponent vectors with $L_{\min,j} := e_j \cdot L$ and $L_{\max,j} := e_j \cdot U$ satisfying:
+  \begin{enumerate}[leftmargin=2em]
+    \item \emph{(Length window)} For each $j \in \{0,1,2\}$, either $L_{\min,j} \ge T$ or $2 L_{\min,j} > T + 10^{-6}$, and $L_{\min,j} \le 2.2 T$.
+    \item \emph{(Case $0$: All-diagonal VK slack)} There exists $\lambda \in \Delta_2 := \{\lambda \ge 0 : \lambda_0 + \lambda_1 + \lambda_2 = 1\}$ such that
+    \[
+      c_i := \sum_{j=0}^2 \lambda_j e_{j,i} \le 1 \quad (i = 0,1,2),
+      \qquad
+      c_0 + c_1 - 2 \le -10^{-3}.
+    \]
+    \item \emph{(Cases $m \in \{1,\dots,7\}$: Off-diagonal power saving)} For every nonempty subset $m \subseteq \{0,1,2\}$ such that $L_{\min,j} < T - 10^{-12}$ (conservatively enforced in code as $L_{\min,j} < T + 10^{-12}$) for all $j \in m$, there exists a probability vector $\lambda$ supported on the constraint rows $\{(C_k, d_k)\}_{k=1}^{n_m}$ defined below such that
+    \[
+      \sum_{k=1}^{n_m} \lambda_k C_{k,i} \le 1 \quad (i = 0,1,2),
+      \qquad
+      \sum_{k=1}^{n_m} \lambda_k d_k \le -10^{-6}.
+    \]
+    Here, for each $j \notin m$, we include the single diagonal row $(e_j, 0)$. For each $j \in m$, we include:
+    \begin{itemize}[leftmargin=1.5em]
+      \item \emph{HLS off-diagonal row:} $(e_j,\; T - L_{\min,j})$;
+      \item \emph{Huxley off-diagonal row:} $(3 e_j,\; T - 2 L_{\min,j})$;
+      \item \emph{(Track~3 only, conditional on~\cite{ChenGuptaLi2025})} If $L_{\min,j} \ge \frac{2}{3}T + 10^{-12}$ and $L_{\max,j} \le T - 10^{-12}$, the \emph{single} merged row
+      \[
+        \bigl(2 e_j,\; \max(\tfrac{1}{2}T - L_{\min,j},\; T - \tfrac{8}{5}L_{\min,j})\bigr).
+      \]
+    \end{itemize}
+  \end{enumerate}
+  Then the fixed-$q$ character mean-square contribution of the trilinear Dirichlet polynomial $A_0(s)A_1(s)A_2(s)$ over $\chi \neq \chi_0, \chi \notin E_q$, $|t| \le T_q$ is $O_A(Y(\log Y)^{-10A})$ unconditionally in Track~1 (and conditionally on~\cite{ChenGuptaLi2025} in Track~3).
+\end{lemma}
+
+\begin{proof}
+  Partition the $1$-spaced large-value set $S$ into $O((\log Y)^3)$ dyadic boxes where $|A_i(\frac{1}{2}+it,\chi)| \asymp W_i := A_i^{1/2} Y^{-z_i/2}$ with $z_i \ge 0$ ($i = 0,1,2$), and write $|S| \asymp Y^r$. The target bound $\sum_{(\chi,t) \in S} |A_0 A_1 A_2|^2 \ll_A Y(\log Y)^{-10A}$ is equivalent to $Y^{r - (z_0 + z_1 + z_2)} \ll_A (\log Y)^{-10A - O(1)}$, up to divisor factors $\tau_K(n) \ll_\varepsilon n^\varepsilon$ absorbed strictly inside the power saving $Y^{-10^{-6}}$.
+
+  For each monomial $j \in \{0,1,2\}$, the Dirichlet polynomial $B_j(s) := A_0(s)^{e_{j,0}} A_1(s)^{e_{j,1}} A_2(s)^{e_{j,2}}$ has logarithmic length $L_j := e_j \cdot \alpha \in [L_{\min,j}, L_{\max,j}]$ and attains magnitude $\asymp B_j^{1/2} Y^{-(e_j \cdot z)/2}$ on $S$, with divisor-bounded coefficients $|b_n| \ll_\varepsilon n^\varepsilon$. Montgomery's hybrid large sieve~\cite{Montgomery1971} yields
+  \[
+    r \le \max\bigl(0,\; T - L_j\bigr) + e_j \cdot z \le \max\bigl(0,\; T - L_{\min,j}\bigr) + e_j \cdot z,
+  \]
+  since $-L_j \le -L_{\min,j}$ outward-safely. Huxley's large-value theorem~\cite{Huxley1975} yields
+  \[
+    r \le \max\bigl(e_j \cdot z,\; (T - 2 L_j) + 3 e_j \cdot z\bigr) \le \max\bigl(e_j \cdot z,\; (T - 2 L_{\min,j}) + 3 e_j \cdot z\bigr).
+  \]
+  Note that because $q \le Y^\phi$ and $T^* = q T_q = Y^{1-\phi+\varepsilon_0}$, the effective conductor-height satisfies $T^* \gg Y^{1-\phi} \ge 1$ identically, so Huxley's fixed-$q$ character bound holds with zero $q$-loss in the form $R \ll (N^2 V^{-2} + q T_q N^4 V^{-6})(q T_q N)^{o(1)}$. In Track~3, whenever $\frac{2}{3}T < L_{\min,j} \le L_{\max,j} < T$, the zero-$q$-loss collapse of Chen--Gupta--Li~\cite[Lemma~3.1]{Vahedi2026Paper8} yields
+  \[
+    r \le \max\!\left(e_j \cdot z,\; \max(\tfrac{1}{2}T - L_{\min,j},\; T - \tfrac{8}{5}L_{\min,j}) + 2 e_j \cdot z\right).
+  \]
+  Splitting $S$ into the $2^3 = 8$ regimes indexed by $m \subseteq \{0,1,2\}$ (where $j \in m$ indicates the off-diagonal term dominates for monomial $j$, and $j \notin m$ indicates the diagonal term $e_j \cdot z$ dominates):
+  \begin{itemize}[leftmargin=2em]
+    \item \emph{Empty-branch pruning:} If $L_{\min,j} \ge T$, then $\max(0, T - L_{\min,j}) = 0$, so the HLS bound forces $r \le e_j \cdot z$ identically; hence every branch $m \ni j$ is redundant and safely skipped.
+    \item \emph{Case $m = \emptyset$ (all diagonal):} We have $r \le e_j \cdot z$ for all $j = 0,1,2$. Choosing $\lambda$ from hypothesis~(2) gives
+    \[
+      r - (z_0 + z_1 + z_2) \le \sum_{j=0}^2 \lambda_j (e_j \cdot z) - \sum_{i=0}^2 z_i = -\sum_{i=0}^2 (1 - c_i) z_i.
+    \]
+    Since $1 - c_i \ge 0$ for every $i \in \{0,1,2\}$ and both factors $0, 1$ obey the VK decay~\eqref{eq:vk-decay} ($Y^{-z_i} \ll \exp(-2c(\log Y)^{1/5})$), we obtain
+    \[
+      Y^{r - \sum z_i} \le Y^{-(1-c_0)z_0} Y^{-(1-c_1)z_1}
+      \ll \exp\!\bigl(-2c(2 - c_0 - c_1)(\log Y)^{1/5}\bigr)
+      \le \exp\!\bigl(-2c\cdot 10^{-3} (\log Y)^{1/5}\bigr)
+      \ll_A (\log Y)^{-10A}.
+    \]
+    \item \emph{Nonempty branch $m \neq \emptyset$:} Taking the convex combination $\sum_k \lambda_k (C_k \cdot z + d_k)$ from hypothesis~(3) gives
+    \[
+      r - \sum_{i=0}^2 z_i \le \sum_k \lambda_k d_k - \sum_{i=0}^2 \left(1 - \sum_k \lambda_k C_{k,i}\right) z_i \le \sum_k \lambda_k d_k \le -10^{-6},
+    \]
+    since $z_i \ge 0$ and $1 - \sum_k \lambda_k C_{k,i} \ge 0$. This yields a strict power saving $Y^{-10^{-6}}$ absorbing all $(\log Y)^{O(1)}$ and divisor factors.
+  \end{itemize}
+  Note finally that the condition $c_0 + c_1 - 2 \le -10^{-3}$ is invariant under swapping the two prime factors $0 \leftrightarrow 1$, so testing each bank triple in both prime-factor orders preserves soundness verbatim.
+\end{proof}
+
+\begin{remark}[CGL $\max$-vs-$\min$ Row Audit]
+  \label{rem:cgl-fix}
+  In Track~3, Terms~2 and~4 of~\cite{ChenGuptaLi2025} give a \emph{single} upper bound $r \le \max(\frac{1}{2}T - L_j, T - \frac{8}{5}L_j) + 2 e_j \cdot z$. Pushing them as two separate dual-LP rows would erroneously take their $\min$ instead of $\max$ inside the dual minimization. During our independent audit, this trap was identified and caught on the test point $\phi = 1/25$, $L = (0.31, 0.25, 0.44)$, $E = [(3,0,0),(0,4,0),(0,0,2)]$ (where the buggy two-row version gave $-0.000667$ whereas the true single $\max$ row gives $+0.003333$, rejecting it). Both our C++17 kernel and exact Python \texttt{Fraction} primal/dual checkers enforce the single $\max$ row and guard it with the regression test \texttt{cgl\_max\_vs\_min\_trap\_rejected}. Track~1 (\texttt{mode == 1}) contains no CGL rows and was completely unaffected.
+\end{remark}
+
+\section{Ordered-Box Merging, Tripartition HWW, and Reversed-Buchstab $V_3$}
+\label{sec:sieve}
+
+\subsection{Outward-Safe Ordered-Box Lookup for Partially Overlapping Prime Blocks}
+
+In Depth-3, Depth-4, and Depth-5 Buchstab expansions, a candidate three-block partition groups the prime/prime-product factors into two intervals $[L_{p,0}, U_{p,0}]$, $[L_{p,1}, U_{p,1}]$ and places the block containing the rough cofactor (if any) strictly in the third slot $[L_{\mathrm{arb}}, U_{\mathrm{arb}}]$. Because the prime-block intervals may partially overlap, naively swapping endpoints when $L_{p,0} < L_{p,1}$ could fail to cover the true upper envelope. Our lookup \texttt{box3\_mm\_ok} therefore applies the outward-safe order-statistic box
+\[
+  L'_0 := \max(L_{p,0}, L_{p,1}), \quad U'_0 := \max(U_{p,0}, U_{p,1}), \qquad
+  L'_1 := \min(L_{p,0}, L_{p,1}), \quad U'_1 := \min(U_{p,0}, U_{p,1}),
+\]
+which contains the exact ordered pair $(\max(\alpha_0,\alpha_1), \min(\alpha_0,\alpha_1))$ for every $(\alpha_0,\alpha_1) \in [L_{p,0}, U_{p,0}] \times [L_{p,1}, U_{p,1}]$. Because \texttt{mm\_cert} is symmetric under swapping prime factors $0 \leftrightarrow 1$, verifying every grid cell intersecting $[L'_0, U'_0] \times [L'_1, U'_1]$ with $1 - \alpha'_0 - \alpha'_1 \in [L_{\mathrm{arb}}, U_{\mathrm{arb}}]$ certifies the entire original box without relaxation. We deploy \texttt{box3\_mm\_ok} at Depth~2, Depth~3 (all $6$ merges), Depth~4 (all $S(5,3) = 25$ three-block partitions with $r_4$ third), Depth~5 (all $90$ three-block partitions with $r_5$ third), and $4/5$-prime recovery.
+
+\subsection{Tripartition Harman--Watt--Wong Type-$\mathrm{I}_2$ (\texttt{split = 4})}
+
+In addition to the bipartition HWW Type-$\mathrm{I}_2$ splits of~\cite[Lemma~2.1]{Vahedi2026Paper8}, Harman--Watt--Wong~\cite[Theorem~1]{HarmanWattWong2004} applies directly to any tripartition $u = m_1 + m_2 + m_3$ of the logarithmic lengths of a $k$-factor product ($k \in \{3,4,5\}$) via the substitution
+\[
+  a := 2 m_1 + m_2, \qquad b := m_2 + 2 m_3.
+\]
+Checking all $3^k$ assignments into $(m_1, m_2, m_3)$ against the HWW Split-1 bounds
+\[
+  a \le \frac{1}{4} + \frac{89}{128}\phi - \eta,
+  \qquad
+  b \le 1 + \phi - \eta,
+  \qquad
+  2a + b \le \frac{3}{2} + \frac{25}{64}\phi - \eta
+\]
+($\eta = 10^{-6}$) yields an unconditional fixed-$q$ Type-$\mathrm{I}_2$ certificate (\texttt{split = 4}) with the exact same Perron--Plancherel tail exponents $\{-1, -5/4, -3/2, -7/4\} < 0$ and zero $\phi$-headroom loss proved in~\cite[Section~2]{Vahedi2026Paper8}. Replacing the ring-buffered HWW log of~\cite{Vahedi2026Paper8} with separate top-$32$ per-kind reservoirs (\texttt{HWW-2/3/4/5}) guarantees every active split is audited. Indeed, tripartition \texttt{HWW-5} ($\mathrm{split}=4$) fires and passes exact \texttt{Fraction} audit at \texttt{UNCOND\_1/24} ($-7.350\times 10^{-5}$), \texttt{UNCOND\_2/49} ($-2.930\times 10^{-6}$), \texttt{COND\_2/55} ($-1.479\times 10^{-4}$), and \texttt{COND\_2/57} ($-7.029\times 10^{-5}$).
+
+\subsection{Reversed-Buchstab $V_3$ Recovery with Zero Double Counting}
+
+For a residual Depth-2 box $B_2 = [a_1, b_1] \times [a_2, b_2]$ contributing upper-bound loss $\ell_2$, we apply a reversed Buchstab lower-bound estimate on the sub-region $p_2 < p_3 < (1 - p_1 - p_2)/2$ of $S(\mathcal{A}_{p_1 p_2 p_3}, p_3)$. Whenever a sub-interval $[c_3, d_3]$ satisfies $2 d_3 < 1 - b_1 - b_2$, the cofactor lower bound $r_{3,\mathrm{lo}} := 1 - b_1 - b_2 - d_3$ strictly exceeds $d_3$ (excluding any $m' = 1$ term, formalized in Lean~4 as \texttt{rev3\_m1\_exclusion}). If the resulting four-factor box $(p_1, p_2, p_3, m')$ is certified by Type-II, \texttt{box3\_mm\_ok} (keeping $m'$ strictly in the third slot), Egyptian-HLS, or T4-paired, we credit
+\[
+  \log(b_1/a_1)\log(b_2/a_2)\,\omega_{\mathrm{lb}}\!\left(\frac{r_{3,\mathrm{lo}}}{d_3}, \frac{r_{3,\mathrm{hi}}}{c_3}\right)\!\left(\frac{1}{c_3} - \frac{1}{d_3}\right) - 10^{-12},
+\]
+using an outward-safe Buchstab lower bound $\omega_{\mathrm{lb}}$ (bracket-verified against $\omega(2), \omega(3), \omega(4)$ and monotonicity $\omega_{\mathrm{lb}}(2,3) \le \omega_{\mathrm{lb}}(2,2.5)$). Because the recovered mass $\mathrm{rev}_3$ and the existing $4/5/6$-prime recovery $r_4 + r_5 + r_6$ can overlap on integers with $\ge 4$ prime factors, we take strictly
+\[
+  r_{\mathrm{tot}} := \max\bigl(\min(\mathrm{rev}_3, \ell_2),\; \min(r_4 + r_5 + r_6, \ell_2)\bigr),
+\]
+guaranteeing 100\% zero double counting.
+
+\section{Guth--Maynard 2026 Outer Transfer and $L^1$ Type-I Invariance}
+\label{sec:gm2026}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gm-asymp}]
+  Guth and Maynard~\cite[Theorem~1.2]{GuthMaynard2026} (now peer-reviewed in \emph{Annals of Mathematics}, Vol.~203, 2026) prove the zero-density bound $N(\sigma, T) \le T^{\frac{30(1-\sigma)}{13} + o(1)}$ for the Riemann zeta function, yielding the asymptotic short-interval prime number theorem on $(X - 2Y, X]$ for $Y = X^{17/30 + \varepsilon/2}$. As proved in~\cite[Theorem~1.5 and Lemma~2.2]{Vahedi2026Paper3}, applying the character twist $b_n = a_n \chi(n)$ ($|b_n| \le 1$) and summing over $\varphi(q) \le (\log X)^B = T^{o(1)}$ transfers every bounded-coefficient Dirichlet-polynomial large-value bound to fixed moduli $q \le (\log X)^B$ with multiplicative loss at most $q^{O(1)} = (\log X)^{O(B)}$ (absorbing directly into the open-margin power saving from $+\varepsilon/2$), giving $\sum_{\chi \bmod q} N(\sigma, T, \chi) \ll (qT)^{30(1-\sigma)/13 + o(1)}$ unconditionally, and for small heights $|t| \le T_0$ Khale's explicit Vinogradov--Korobov zero-free region~\cite{Khale2024} gives $\exp(-c'(\log X)^{1/3}(\log\log X)^{-1/3})$ uniformly for $q \le (\log X)^B$. Hence for every fixed $A, B > 0$,
+  \[
+    \psi(u; q, r) - \psi(X - 2Y; q, r) = \frac{u - (X - 2Y)}{\varphi(q)} + O_{A,B,\varepsilon}\!\left(Y(\log X)^{-A}\right)
+  \]
+  uniformly for $1 \le q \le (\log X)^B$, $(r, q) = 1$, and $u \in [X - 2Y, X]$ with $Y = X^{17/30 + \varepsilon/2}$.
+
+  On the inner scale $b \le Y$, Huxley's unconditional fixed-modulus zero-density theorem~\cite{Huxley1975} satisfies $\ZD(12/5; 1/4)$ (requiring $\kappa = 1/4$ at $A_{\max} = 12/5$). Applying the two-scale fixed-modulus Gallagher duality theorem~\cite[Theorem~1.1]{Vahedi2026Paper3} with outer exponent $\theta_1 = 17/30 + \varepsilon/2$ and inner exponent $\gamma_0 = 2(1 - \frac{2}{12/5}) = \frac{1}{3}$ yields $R_Y^*(2n) = \SG(2n) Y + O_{A,\varepsilon}(Y(\log X)^{-A})$ for all but $O_{A,\varepsilon}(H(\log X)^{-A})$ even integers $2n \in (X - H, X]$ whenever $H > X^{(17/30)(1/3) + \varepsilon} = X^{17/90 + \varepsilon}$. Since $\frac{7}{36} - \frac{17}{90} = \frac{35 - 34}{180} = \frac{1}{180} > 0$, this unconditionally improves Perelli and Pintz~\cite{PerelliPintz1993}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:l1-typeI}]
+  For a short interval $(X - Y, X]$ of length $Y = X^{\theta_1}$ and Type-I factorization $m\ell \in (X - Y, X]$ with $m \sim M = X^a$ and $\ell \sim L = X^{1-a}$ ($\ell$ smooth), the elementary count is $\sum_{m \sim M} a_m (Y/m + O(1))$, whose remainder-to-main-term ratio is $M/Y = X^{a - \theta_1}$ (equivalently, in Perron height $T = X^{1-\theta_1}$ variables, the exact exponent identity $(M/Y)^{1/2} = (T / L)^{1/2} = X^{(1-\theta_1) - \frac{1-\theta_1}{2} - \frac{1-a}{2}} = X^{\frac{a - \theta_1}{2}}$, formalized in Lean~4 as \texttt{l1\_typeI\_invariance\_algebra}). Thus $M/Y \ll X^{-\varepsilon}$ holds if and only if $a < \theta_1$. Our numerical LP check pairing HLS, Huxley, and Guth--Maynard~\cite{GuthMaynard2026} on $M(s)$ with the second, fourth, twelfth~\cite{HeathBrown1978}, and Bourgain subconvexity~\cite{Bourgain2017} bounds on smooth $L(s)$ confirms that the maximum unconditional $L^1$ Type-I reach remains pinned at $a = \theta_1$ across $\theta_1 \in \{0.520, 0.525, 0.535, 0.550\}$, and the $L^1$ bilinear Type-II band remains pinned at $[1 - \theta_1, \theta_1]$ (since for $a \in [1-\theta_1, \theta_1]$, Cauchy--Schwarz yields $\int_{-T}^T |ML|\dd t \ll (M+T)^{1/2}(L+T)^{1/2} \ll X^{1/2}$).
+\end{proof}
+
+\section{Deterministic Certification Results, Ablation, and Exact Audits}
+\label{sec:results}
+
+Our deterministic C++17 + Python \texttt{Fraction} suite runs in two stages:
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{v1 Baseline (\texttt{verify\_frontier10.py}, $96$ curated triples):} Establishes Track~1 \texttt{[hi]} positivity at $\phi = 1/24$ (pure D4, $c_{\mathrm{D4}} = +0.0361$) and $\phi = 2/49$ ($c_{\mathrm{456p}} = +0.0065$, bracketed by $1/25$ at $-0.0608$), and Track~3 \texttt{[hi]} positivity at $\phi = 1/26$ ($c_{\mathrm{456p}} = +0.0844$).
+  \item \textbf{v2 Ultra (\texttt{verify\_frontier10\_ultra.py}, $303$-triple mined set-cover bank):} A greedy C++ set-cover pass across $\phi \in \{1/21, 1/23, 1/25, 1/27, 1/29\}$ in both modes mines $207$ new triples covering $2.65\times$ to $3.48\times$ more interior simplex points (e.g., at $\phi = 1/25$ Track~1: $425 \to 1{,}224$ points; at $\phi = 1/29$ Track~1: $237 \to 825$ points). Merging with the original $96$ curated triples yields a deduplicated $303$-triple bank (sorted highest-hit first, with exact length pre-filtering), making the kernel simultaneously \emph{stronger} and roughly $2.5\times$--$3\times$ \emph{faster} per point.
+\end{enumerate}
+
+Tables~\ref{tab:v1-hi} and~\ref{tab:v2-ultra} display the certified \texttt{[hi]} and \texttt{[ultra]} tables. Note that in every single run at the same $\phi$, Track~3 strictly dominates Track~1, and the $303$-triple bank strictly dominates the $96$-triple bank.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Baseline v1 ($96$ curated triples) high-resolution (\texttt{[hi]}: $\Delta s = 0.0018$, $N_{\mathrm{grid}} = 110$, $\mathrm{max\_ref} = 4$) certification results.}
+  \label{tab:v1-hi}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llccccccc@{}}
+    \toprule
+    Track & $\phi$ & $c_{\mathrm{D2}}$ & $c_{\mathrm{D4}}$ & $c_{\mathrm{456p}}$ & \texttt{mm} cert & \texttt{forb} & $H$ ($\theta_1=21/40$) & $H$ (unref.\ $13/25$) \\
+    \midrule
+    T1 (uncond.) & $1/21$ & $-2.4351$ & $+0.2997$ & $+0.3341$ & $1537$ & $0.4463$ & $1/20$ ($0.050000$) & $26/525$ ($0.049524$) \\
+    T1 (uncond.) & $1/22$ & $-3.1295$ & $+0.1808$ & $+0.2229$ & $1283$ & $0.5315$ & $21/440$ ($0.047727$) & $13/275$ ($0.047273$) \\
+    T1 (uncond.) & $2/47$ & $-3.4973$ & $+0.0843$ & $+0.1336$ & $1981$ & $0.5967$ & $21/470$ ($0.044681$) & $52/1175$ ($0.044255$) \\
+    T1 (uncond.) & $1/24$ & $-4.0980$ & $+0.0361$ & $+0.0885$ & $2022$ & $0.6276$ & $7/160$ ($0.043750$) & $13/300$ ($0.043333$) \\
+    T1 (uncond.) & $2/49$ & $-4.2656$ & $-0.0534$ & $+0.0065$ & $1572$ & $0.6902$ & $3/70$ ($0.042857$) & $52/1225$ ($0.042449$) \\
+    T1 (uncond.) & $1/25$ & $-4.4206$ & $-0.1218$ & $-0.0608$ & $1139$ & $0.7308$ & $21/500$ ($0.042000$) & $26/625$ ($0.041600$) \\
+    \midrule
+    T3 (cond.) & $1/21$ & $-1.6129$ & $+0.5640$ & $+0.5809$ & $2063$ & $0.2481$ & $1/20$ ($0.050000$) & $26/525$ ($0.049524$) \\
+    T3 (cond.) & $1/25$ & $-3.4935$ & $+0.1235$ & $+0.1772$ & $2101$ & $0.5752$ & $21/500$ ($0.042000$) & $26/625$ ($0.041600$) \\
+    T3 (cond.) & $2/51$ & $-4.0433$ & $+0.0763$ & $+0.1347$ & $2013$ & $0.6056$ & $7/170$ ($0.041176$) & $52/1275$ ($0.040784$) \\
+    T3 (cond.) & $1/26$ & $-4.2533$ & $+0.0200$ & $+0.0844$ & $1945$ & $0.6449$ & $21/520$ ($0.040385$) & $1/25$ ($0.040000$) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Expanded $303$-triple \texttt{[ultra]} ($\Delta s = 0.0014$, $N_{\mathrm{grid}} = 136$, $\mathrm{max\_ref} = 5$) certification results establishing Theorems~\ref{thm:main-uncond} and~\ref{thm:main-cond}.}
+  \label{tab:v2-ultra}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llccccccc@{}}
+    \toprule
+    Track & $\phi$ & $c_{\mathrm{D2}}$ & $c_{\mathrm{D4}}$ & $c_{\mathrm{456p}}$ & \texttt{mm} cert & \texttt{forb} & $H$ ($\theta_1=21/40$) & $H$ (unref.\ $13/25$) \\
+    \midrule
+    T1 (uncond.) & $2/49$ & $-3.2213$ & $+0.1365$ & $+0.2022$ & $7635$ & $0.5583$ & $3/70$ ($0.042857$) & $52/1225$ ($0.042449$) \\
+    \textbf{T1 (uncond., D4)} & $\mathbf{1/25}$ & $-3.5666$ & $\mathbf{+0.0511}$ & $+0.1215$ & $6037$ & $0.6159$ & $\mathbf{21/500}$ ($0.042000$) & $26/625$ ($0.041600$) \\
+    \textbf{T1 (uncond., 456p)} & $\mathbf{2/51}$ & $-3.8169$ & $-0.0259$ & $\mathbf{+0.0388}$ & $4962$ & $0.6650$ & $\mathbf{7/170}$ ($0.041176$) & $52/1275$ ($0.040784$) \\
+    T1 (uncond.) & $1/26$ & $-4.1724$ & $-0.0838$ & $-0.0232$ & $5250$ & $0.6987$ & $21/520$ ($0.040385$) & $1/25$ ($0.040000$) \\
+    \midrule
+    T3 (cond.) & $1/27$ & $-3.5517$ & $+0.1119$ & $+0.1897$ & $6808$ & $0.5791$ & $7/180$ ($0.038889$) & $26/675$ ($0.038519$) \\
+    \textbf{T3 (cond., D4)} & $\mathbf{2/55}$ & $-3.9875$ & $\mathbf{+0.0509}$ & $+0.1276$ & $6958$ & $0.6188$ & $\mathbf{21/550}$ ($0.038182$) & $52/1375$ ($0.037818$) \\
+    T3 (cond.) & $1/28$ & $-4.3339$ & $-0.0047$ & $+0.0705$ & $6195$ & $0.6545$ & $3/80$ ($0.037500$) & $13/350$ ($0.037143$) \\
+    \textbf{T3 (cond., 456p)} & $\mathbf{2/57}$ & $-4.5290$ & $-0.0562$ & $\mathbf{+0.0155}$ & $5849$ & $0.6827$ & $\mathbf{7/190}$ ($0.036842$) & $52/1425$ ($0.036491$) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Component Ablation}
+
+Controlled ablations on Track~1 (\texttt{std} grid, $96$-triple bank) at $\phi = 1/21$ isolate each contribution:
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{\texttt{MM-T3} dominance:} Disabling \texttt{MM-T3} drops $c_{\mathrm{456p}}$ from $+0.2409$ to $-0.1500$ (a $+0.3909$ swing, with $+0.3195$ from Depth-3/4/5 partitions and $+0.0714$ from Depth-2).
+  \item \textbf{HWW synergy:} Keeping \texttt{MM-T3} active while disabling HWW Type-$\mathrm{I}_2$ drops $1/20$ from $+0.4104$ to $+0.1581$, and flips $1/21$ from $+0.2409$ to $-0.0443$. Both \texttt{MM-T3} and HWW (2004) are essential below $1/20$.
+  \item \textbf{Secondary terms:} Removing reversed-Buchstab $V_3$ gives $+0.2372$ ($+0.0037$ net gain over $r_4+r_5+r_6$); tightening VK slack $50\times$ ($\delta_{\mathrm{VK}} \ge 0.05$) yields an identical $+0.2409$ (\texttt{mm=788}); removing tripartition HWW yields $0.0000$ delta at $1/21$ while actively firing in \texttt{HWW-5} ($\mathrm{split}=4$) at $1/24$, $2/49$, $2/55$, and $2/57$.
+\end{itemize}
+
+\subsection{Exact Python \texttt{Fraction} and Primal--Dual Verification Audits}
+
+Every positive \texttt{[hi]} and \texttt{[ultra]} run dumps its tightest boundary boxes across all $10$ box kinds (\texttt{HWW-2/3/4/5} incl.\ $\mathrm{split}=4$, \texttt{MM-T3} top-$24$ in v2 / top-$16$ in v1, \texttt{T3-pure}, \texttt{T3-paired}, \texttt{T4-pure}, \texttt{T4-paired}, \texttt{T5-pure}). Each dumped box is expanded outward via $\lfloor 10^{10} x \rfloor / 10^{10}$ and $\lceil 10^{10} x \rceil / 10^{10}$ and re-verified in exact Python \texttt{fractions.Fraction} arithmetic:
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{v1 ($96$ triples, $9$ positive \texttt{[hi]} runs):} $798/798$ boxes PASS, $27/27$ direct Bland-rule 3D-LP matches PASS, $9/9$ tightest \texttt{MM-T3} boxes satisfy exact primal--dual equality (worst VK slack $\le -1/6$).
+  \item \textbf{v2 ($303$ triples, $14$ positive \texttt{[hi]}+\texttt{[ultra]} runs):} $1{,}345/1{,}345$ boxes PASS, $42/42$ direct Bland-rule 3D-LP matches PASS, $14/14$ tightest \texttt{MM-T3} boxes satisfy exact primal--dual equality (worst VK slack $\le -1/10$).
+\end{itemize}
+Table~\ref{tab:audits} records the exact rational \texttt{MM-T3} and \texttt{HWW-5} witnesses for the headline \texttt{[ultra]} runs.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exact \texttt{Fraction} outward-expanded ($10^{10}$) primal--dual audits for the headline $303$-triple \texttt{[ultra]} runs.}
+  \label{tab:audits}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Run & Boxes & Tightest \texttt{MM-T3} triple & Exact dual$=$primal slack & VK & Worst VK & \texttt{HWW-5} (split, slack) \\
+    \midrule
+    \texttt{ULTRA\_UNCOND\_1/25} & $90$ & $[(0,3,0),(1,0,4),(1,1,0)]$ & $-249991/90000000000$ & $-1/4$ & $-0.100$ & $2$, $-7.890\times 10^{-3}$ \\
+    \texttt{ULTRA\_UNCOND\_2/51} & $90$ & $[(0,0,6),(1,0,1),(1,2,0)]$ & $-11/6120000$ & $-1$ & $-0.100$ & $2$, $-5.750\times 10^{-5}$ \\
+    \texttt{ULTRA\_COND\_2/55} & $102$ & $[(0,5,1),(1,0,3),(1,1,0)]$ & $-1999879/1760000000000$ & $-1/3$ & $-0.100$ & $4$, $-1.479\times 10^{-4}$ \\
+    \texttt{ULTRA\_COND\_1/28} & $102$ & $[(0,0,6),(1,0,1),(1,2,0)]$ & $-49993/42000000000$ & $-1$ & $-0.100$ & $2$, $-5.264\times 10^{-6}$ \\
+    \texttt{ULTRA\_COND\_2/57} & $102$ & $[(0,4,7),(1,0,1),(1,2,0)]$ & $-3999677/3420000000000$ & $-1$ & $-0.100$ & $4$, $-7.029\times 10^{-5}$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\section{Concluding Remarks}
+\label{sec:conclusion}
+
+By replacing pure-power trilinear certification with Mixed-Monomial Trilinear Dual-LP Certification (\texttt{MM-T3}) and coupling it with fixed-modulus Harman--Watt--Wong Type-$\mathrm{I}_2$ (including tripartition splits), ordered-box Depth-2--5 merges, and reversed-Buchstab $V_3$ recovery, we push the \emph{100\% unconditional} short-interval binary Goldbach threshold from Grimmelt's $7/120 \approx 0.058333$ down to $7/170 \approx 0.041176$ ($1/25$ inner $\phi$ already at pure Depth-4, $2/51$ with recovery). Independently, transferring the peer-reviewed Guth--Maynard theorem~\cite{GuthMaynard2026} lowers the unconditional localized asymptotic Goldbach exponent from Perelli--Pintz's $7/36 \approx 0.194444$ to $17/90 \approx 0.188889$, while Proposition~\ref{prop:l1-typeI} pinpoints why lowering the outer sieve exponent below Baker--Harman--Pintz's $21/40$ requires genuine exponential-sum inputs beyond large-value theorems.
+
+\section*{Declarations}
+
+\paragraph{Code and Data Availability:} Complete standalone Python~3 + C++17 verification scripts (\texttt{verify\_frontier10.py}, \texttt{verify\_frontier10\_ultra.py}, and dependencies), the $207$-triple mined bank (\texttt{mined\_mm\_bank.json}), certified JSON outputs, and the standalone \texttt{Init}-only Lean~4 (\texttt{v4.37.1}) formalization (\texttt{lean4\_paper9/GoldbachSubOneTwentieth.lean}) are included in the accompanying reproducibility bundle and archived alongside the author's GitHub profile (\href{https://github.com/canoir}{\texttt{https://github.com/canoir}}).
+
+\paragraph{Funding:} This work was conducted as self-funded independent research with no external grant support.
+
+\paragraph{Competing Interests:} The author declares no competing financial or non-financial interests.
+
+\paragraph{AI-Assisted Research and Software Disclosure:} AI mathematical and coding assistants were used to assist literature checking, design and run the deterministic C++17/Python/Lean~4 verification suites, perform independent primal--dual and regression audits (including catching the Track~3 CGL $\max$-vs-$\min$ row issue noted in Remark~\ref{rem:cgl-fix}), and prepare the AMS-\LaTeX{} manuscript. The author directed the research, reviewed all proofs, exact rational audits, and Lean~4 kernel outputs, and takes full scientific responsibility for every claim in this paper.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

@@ -9,9 +9,10 @@
 [![Paper 6 DOI](https://img.shields.io/badge/Paper_6_DOI-10.5281%2Fzenodo.25407368-blue)](https://doi.org/10.5281/zenodo.25407368)
 [![Paper 7 DOI](https://img.shields.io/badge/Paper_7_DOI-10.5281%2Fzenodo.25407445-blue)](https://doi.org/10.5281/zenodo.25407445)
 [![Paper 8 v2 DOI](https://img.shields.io/badge/Paper_8_v2_DOI-10.5281%2Fzenodo.25442569-blue)](https://doi.org/10.5281/zenodo.25442569)
+[![Paper 9 DOI](https://img.shields.io/badge/Paper_9_DOI-10.5281%2Fzenodo.25519892-blue)](https://doi.org/10.5281/zenodo.25519892)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-green)](LICENSE)
 
-Eight self-contained open-access preprints and three certified v2 follow-up addenda—together with their compiled PDFs, LaTeX sources, **four standalone Lean 4 (`v4.37.1`, `Init`-only, `0`-`sorry`) formalizations**, and standalone C++17 / Python verification suites—studying the active algebraic, sieve-theoretic, and short-interval frontiers surrounding the Binary Goldbach Problem.
+Nine self-contained open-access preprints and three certified v2 follow-up addenda—together with their compiled PDFs, LaTeX sources, **five standalone Lean 4 (`v4.37.1`, `Init`-only, `0`-`sorry`) formalizations**, and standalone C++17 / Python verification suites—studying the active algebraic, sieve-theoretic, and short-interval frontiers surrounding the Binary Goldbach Problem.
 
 > **Epistemic Clarity:** None of these papers claims a proof of the Binary Goldbach Conjecture. Each paper establishes rigorous unconditional theorems, explicit conditional improvements (with every unrefereed preprint or conjectural hypothesis isolated transparently), and exact mathematical obstruction proofs explaining where current methods stop.
 
@@ -29,6 +30,7 @@ Eight self-contained open-access preprints and three certified v2 follow-up adde
 | **Paper 6** | *Higher $p$-adic Frobenius Slopes, the Half-Slope Theorem, and Sharp Unit-Root Thresholds for Higher Teichmüller Twists on $\mathbb{F}_{p^r}[T^p]$-Cosets* | [`paper6/paper.pdf`](paper6/paper.pdf) (`9 pp.`) · [`paper.tex`](paper6/paper.tex) | [10.5281/zenodo.25407368](https://doi.org/10.5281/zenodo.25407368) / [`25407367`](https://doi.org/10.5281/zenodo.25407367) | [OpenAIRE](https://explore.openaire.eu/search/result?pid=10.5281/zenodo.25407368) | **100% Unconditional** | `cd paper6 && bash reproduce.sh` |
 | **Paper 7** | *Beyond Fixed-Modulus Bilinear Type-II Limits: Unified $q$-Averaged Guth–Maynard Cusp Cascades and Fixed-Modulus Trilinear Shattering of the $[1/16, 7/92)$ Dead Zone* | [`paper7/paper.pdf`](paper7/paper.pdf) (`6 pp.`) · [`paper.tex`](paper7/paper.tex) | [10.5281/zenodo.25407445](https://doi.org/10.5281/zenodo.25407445) / [`25407444`](https://doi.org/10.5281/zenodo.25407444) | [OpenAIRE](https://explore.openaire.eu/search/result?pid=10.5281/zenodo.25407445) | Unconditional trilinear + explicit $q$-averaged conditionals | `cd paper7 && bash reproduce.sh` |
 | **Paper 8 (v2)** | *Breaking Grimmelt's $7/120$ Short-Interval Binary Goldbach Threshold via Fixed-Modulus Harman–Watt–Wong Type-$\mathrm{I}_2$, Zero-$q$-Loss Chen–Gupta–Li Collapse, and Multilinear Buchstab Sieving* (+ `HWW-4`/`HWW-5` Depth-5 Addendum) | [`paper8/paper.pdf`](paper8/paper.pdf) (`15 pp.`) + [`addendum.pdf`](followups/paper8_hww4_depth5_addendum/addendum.pdf) (`6 pp.`) | v2: [10.5281/zenodo.25442569](https://doi.org/10.5281/zenodo.25442569) / [`25428393`](https://doi.org/10.5281/zenodo.25428393) (v1: [`25428394`](https://doi.org/10.5281/zenodo.25428394)) | [OpenAIRE](https://explore.openaire.eu/search/result?pid=10.5281/zenodo.25442569) | **Track 1: 100% Unconditional** (`21/388` in v2; `21/380` in v1) + Track 2 (CGL only) & Track 3 (CGL+HWW: `21/430 < 1/20` in v2) conditionals | `cd paper8 && bash reproduce.sh` |
+| **Paper 9** | *Breaking the $1/20$ Short-Interval Binary Goldbach Barrier Unconditionally via Mixed-Monomial Trilinear Dual-LP Certification, Tripartition Harman–Watt–Wong Sieving, and Guth–Maynard Polylogarithmic Transfer* | [`paper9/paper.pdf`](paper9/paper.pdf) (`12 pp.`) · [`paper.tex`](paper9/paper.tex) | [10.5281/zenodo.25519892](https://doi.org/10.5281/zenodo.25519892) / [`25519891`](https://doi.org/10.5281/zenodo.25519891) | [OpenAIRE](https://explore.openaire.eu/search/result?pid=10.5281/zenodo.25519892) | **Track 1: 100% Unconditional** (`7/170` sieve, `21/500` pure D4, **`17/90` Guth–Maynard asympt.**) + Track 3 (cond. on `arXiv:2507.08296v2`: `7/190`) | `cd paper9 && bash reproduce.sh` |
 
 ---
 
@@ -80,6 +82,12 @@ Eight self-contained open-access preprints and three certified v2 follow-up adde
 - **Track 3 (Conditional Combined — CGL + Unconditional HWW):** Certifies pure Depth-4 positivity at $\phi = 1/20$ (`+0.0900`, `d4 = +0.0226`, $H > X^{21/400 + \varepsilon} = X^{0.0525}$ / $X^{13/250 + \varepsilon}$) and reaches $\phi_{\mathrm{a.a.}} = 3/62$ (`+0.0266`, giving **$H > X^{63/1240 + \varepsilon} \approx X^{0.050806}$**, or $X^{39/775 + \varepsilon} \approx X^{0.050323}$ with unrefereed $\theta_1 = 13/25$).
 - **Exact Re-Audit & Machine-Verified Lean 4 Formalization ([`paper8/lean4/`](paper8/lean4/)):** Paper 8 v1 passed `384/384` outward-expanded exact Python `fractions.Fraction` boundary-box audits (including `30/30` direct Bland-rule 3D-LP exact matches) with `17` `Init`-only Lean 4 theorems; the v2 Certified Addendum extends verification with `628/628` Frontier 9 exact `Fraction` boundary-box audits (`244` in v1, `384` in v2), `30/30` direct Bland-rule 3D-LP matches (`0` failures), and **21 zero-`sorry` theorems** (standard axioms only) in [`paper8/lean4/GoldbachShortIntervals.lean`](paper8/lean4/GoldbachShortIntervals.lean) (`v4.37.1`, zero Mathlib).
 
+### Paper 9 — Breaking the $1/20$ Short-Interval Binary Goldbach Barrier Unconditionally ([`paper9/`](paper9/))
+- **Track 1 (100% Unconditional — Peer-Reviewed Theorems Only, $\theta_1 = 21/40$):** Introduces *Mixed-Monomial Trilinear Dual-LP Certification* (`MM-T3`) with a greedy set-cover bank of `303` unique mixed-monomial triples, ordered-box prime-product merging across Depth-2 through Depth-5 three-block partitions, tripartition Harman–Watt–Wong Type-$\mathrm{I}_2$ (`split = 4`), and reversed-Buchstab $V_3$ recovery. Pure Depth-4 sieving certifies $\phi_{\mathrm{a.a.}} = 1/25$ ($c_{\nu,\mathrm{det,D4}} = +0.0511 > 0$, **$H > X^{21/500 + \varepsilon} = X^{0.042000}$**); full recovery certifies $\phi_{\mathrm{a.a.}} = 2/51$ ($c_{\nu,\mathrm{det}} = +0.0388 > 0$), establishing unconditionally **$H > X^{7/170 + \varepsilon} \approx X^{0.041176}$** (**−29.4%** below Grimmelt's $7/120$).
+- **Unconditional Localized Asymptotic Goldbach Record (Guth–Maynard 2026):** Transfers the peer-reviewed Guth–Maynard large-value theorem (*Ann. of Math.*, Vol. 203, No. 2, 2026, pp. 623–675) to polylogarithmic moduli $q \le (\log X)^B$ ($\theta_1 = 17/30$) and pairs it with Huxley's unconditional fixed-$q$ exponent $\gamma_0 = 1/3$ to prove **$H > X^{17/90 + \varepsilon} \approx X^{0.188889}$**, unconditionally beating Perelli–Pintz ($7/36 \approx 0.194444$) by exactly $1/180$. Also proves an exact $L^1$ Type-I invariance identity showing why Guth–Maynard large values alone do not lower the outer sieve exponent below Baker–Harman–Pintz's $21/40$.
+- **Track 3 (Conditional on unrefereed `arXiv:2507.08296v2`):** Enforcing Chen–Gupta–Li as a single `max` dual-LP row (fixing a subtle two-row trap caught during audit) alongside unconditional HWW certifies pure Depth-4 positivity at $\phi = 2/55$ ($H > X^{21/550 + \varepsilon} \approx X^{0.038182}$) and full recovery at $\phi = 2/57$ ($H > X^{7/190 + \varepsilon} \approx X^{0.036842}$). Secondary values under Runbo Li's unrefereed $\theta_1 = 13/25$ are also reported (`26/625`, `52/1275`, `52/1375`, `52/1425`).
+- **Exact Re-Audit & Machine-Verified Lean 4 Formalization ([`paper9/lean4/`](paper9/lean4/)):** Backed by **`2,143/2,143`** outward-expanded ($10^{10}$) exact Python `fractions.Fraction` box audits (`798` v1 + `1,345` v2 `[ultra]`), `69/69` direct Bland-rule 3D-LP matches, `23/23` exact primal–dual equalities, and **12 zero-`sorry` theorems** (standard axioms only) in [`paper9/lean4/GoldbachSubOneTwentieth.lean`](paper9/lean4/GoldbachSubOneTwentieth.lean) (`v4.37.1`, `Init`-only, zero Mathlib).
+
 ---
 
 ## Certified Follow-Up Addenda (v2 Supplements)
@@ -126,6 +134,9 @@ cd ../paper7 && bash reproduce.sh
 # Paper 8 (requires g++ with C++17 and python3)
 cd ../paper8 && bash reproduce.sh
 
+# Paper 9 (requires g++ with C++17 and python3)
+cd ../paper9 && bash reproduce.sh
+
 # Paper 2 v2 Weighted Mobius Addendum (requires python3)
 cd ../followups/paper2_weighted_mobius_existence && bash reproduce.sh
 
@@ -135,11 +146,12 @@ cd ../followups/paper3_exact_critical_threshold && bash reproduce.sh
 # Paper 8 v2 HWW-4/HWW-5 Depth-5 Addendum (requires python3)
 cd ../paper8_hww4_depth5_addendum && bash reproduce.sh
 
-# Standalone Init-only Lean 4 (v4.37.1) formalizations (Papers 4, 5, 6, and 8)
+# Standalone Init-only Lean 4 (v4.37.1) formalizations (Papers 4, 5, 6, 8, and 9)
 (cd paper4/lean4 && lake build && lake env lean VerifyAxioms.lean)
 (cd paper5/lean4 && lake build && lake env lean VerifyAxioms.lean)
 (cd paper6/lean4 && lake build && lake env lean VerifyAxioms.lean)
 (cd paper8/lean4 && lake build && lake env lean VerifyAxioms.lean)
+(cd paper9/lean4 && lake build && lake env lean VerifyAxioms.lean)
 ```
 
 Each folder includes documentation (`README.md` or `ADDENDUM.md`), machine-verified JSON summary tables under `tables/`, and standalone Python verification checks matching every numerical claim in the manuscripts.
@@ -232,5 +244,16 @@ Use GitHub's **"Cite this repository"** button (backed by [`CITATION.cff`](CITAT
   note         = {v2 includes the HWW-4/HWW-5 Depth-5 Certified Addendum (21/388 unconditional, 21/430 conditional)},
   doi          = {10.5281/zenodo.25442569},
   url          = {https://doi.org/10.5281/zenodo.25442569}
+}
+
+@misc{vahedi2026_unconditional_7_170,
+  author       = {Vahedi, Amir Hossein},
+  title        = {Breaking the $1/20$ Short-Interval Binary Goldbach Barrier Unconditionally via Mixed-Monomial Trilinear Dual-LP Certification, Tripartition Harman--Watt--Wong Sieving, and Guth--Maynard Polylogarithmic Transfer},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  version      = {v1},
+  doi          = {10.5281/zenodo.25519892},
+  url          = {https://doi.org/10.5281/zenodo.25519892}
 }
 ```

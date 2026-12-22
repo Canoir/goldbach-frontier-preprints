@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "Goldbach Frontier Preprints: Algebraic, Sieve, and Short-Interval Obstructions and Reproducibility Suites"
-message: "If you use any of these eight preprints, certified v2 addenda, Lean 4 proofs, or verification suites, please cite the corresponding Zenodo preprint DOI below."
+message: "If you use any of these nine preprints, certified v2 addenda, Lean 4 proofs, or verification suites, please cite the corresponding Zenodo preprint DOI below."
 type: software
 authors:
   - family-names: Vahedi
@@ -8,8 +8,8 @@ authors:
     orcid: "https://orcid.org/0009-0006-4036-7052"
     affiliation: "Independent Researcher"
     email: "work.vahedi@gmail.com"
-date-released: "2026-12-20"
-version: "4.1.0"
+date-released: "2026-12-22"
+version: "5.0.0"
 doi: "10.5281/zenodo.25382725"
 identifiers:
   - type: doi
@@ -69,6 +69,12 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25428393"
     description: "Paper 8 Concept DOI on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.25519892"
+    description: "Paper 9 v1 DOI on Zenodo (Unconditional Sub-1/20 Short-Interval Goldbach 7/170 & Guth-Maynard 17/90 Asymptotic)"
+  - type: doi
+    value: "10.5281/zenodo.25519891"
+    description: "Paper 9 Concept DOI on Zenodo"
 url: "https://orcid.org/0009-0006-4036-7052"
 repository-code: "https://github.com/Canoir/goldbach-frontier-preprints"
 license: "MIT"
@@ -156,3 +162,12 @@ references:
     year: 2026
     doi: "10.5281/zenodo.25442569"
     url: "https://zenodo.org/records/25442569"
+  - type: article
+    title: "Breaking the 1/20 Short-Interval Binary Goldbach Barrier Unconditionally via Mixed-Monomial Trilinear Dual-LP Certification, Tripartition Harman-Watt-Wong Sieving, and Guth-Maynard Polylogarithmic Transfer"
+    authors:
+      - family-names: Vahedi
+        given-names: Amir Hossein
+        orcid: "https://orcid.org/0009-0006-4036-7052"
+    year: 2026
+    doi: "10.5281/zenodo.25519892"
+    url: "https://zenodo.org/records/25519892"

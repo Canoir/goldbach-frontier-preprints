@@ -1,0 +1,14 @@
+import GoldbachSubOneTwentieth
+
+#print axioms GoldbachSubOneTwentieth.mm_t3_vk_slack_sound
+#print axioms GoldbachSubOneTwentieth.mm_t3_vk_witness_uncond_2_51
+#print axioms GoldbachSubOneTwentieth.mm_t3_vk_witness_uncond_1_25
+#print axioms GoldbachSubOneTwentieth.mm_t3_vk_witness_cond_2_55
+#print axioms GoldbachSubOneTwentieth.cgl_max_vs_min_trap_exact
+#print axioms GoldbachSubOneTwentieth.hww5_tripartition_witness_cond_2_57
+#print axioms GoldbachSubOneTwentieth.hww5_tripartition_witness_cond_2_55
+#print axioms GoldbachSubOneTwentieth.hww_tripartition_algebra
+#print axioms GoldbachSubOneTwentieth.rev3_m1_exclusion
+#print axioms GoldbachSubOneTwentieth.gm2026_localized_asymptotic_beats_perelli_pintz
+#print axioms GoldbachSubOneTwentieth.l1_typeI_invariance_algebra
+#print axioms GoldbachSubOneTwentieth.paper9_two_factor_exponents

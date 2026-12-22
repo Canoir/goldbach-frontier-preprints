@@ -1,0 +1,6 @@
+name = "goldbach_sub_one_twentieth"
+version = "0.1.0"
+defaultTargets = ["GoldbachSubOneTwentieth"]
+
+[[lean_lib]]
+name = "GoldbachSubOneTwentieth"
