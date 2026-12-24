@@ -1,0 +1,6 @@
+name = "goldbach_sub_zero_point_zero_three_five"
+version = "0.1.0"
+defaultTargets = ["GoldbachSubZeroPointZeroThreeFive"]
+
+[[lean_lib]]
+name = "GoldbachSubZeroPointZeroThreeFive"

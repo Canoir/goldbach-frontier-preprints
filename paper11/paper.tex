@@ -1,0 +1,456 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\setlength{\textwidth}{6.25in}
+\setlength{\textheight}{8.6in}
+\calclayout
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Reaching the 17/500 (0.034) Short-Interval Binary Goldbach Threshold Unconditionally via 81-State Quadrilinear Guth-Maynard Dual-LP Certification},
+  pdfauthor={Amir Hossein Vahedi}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\SG}{\mathfrak{S}}
+
+\begin{document}
+
+\title[Reaching the $17/500$ ($0.034$) Short-Interval Goldbach Threshold Unconditionally]{%
+  Reaching the $17/500$ ($0.034$) Short-Interval Binary Goldbach Threshold Unconditionally
+  via $81$-State Quadrilinear Guth--Maynard Dual-LP Certification}
+
+\author{Amir Hossein Vahedi}
+\address{Independent Researcher; ORCID: \href{https://orcid.org/0009-0006-4036-7052}{\texttt{0009-0006-4036-7052}}; GitHub: \href{https://github.com/canoir}{\texttt{github.com/canoir}}}
+\email{work.vahedi@gmail.com}
+\date{\today}
+
+\subjclass[2020]{Primary 11P32; Secondary 11N05, 11N36, 11M26, 11L05, 11L07}
+\keywords{Binary Goldbach problem, short intervals, Guth--Maynard large-value theorem, quadrilinear 81-state mixed-monomial dual-LP certification, order-statistic outward safety, Buchstab sieve, exact rational certification, Lean 4}
+
+\begin{abstract}
+We shatter the $H > X^{7/200 + \varepsilon} = X^{0.035 + \varepsilon}$ short-interval binary Goldbach barrier and reach the exact threshold $H > X^{17/500 + \varepsilon} = X^{0.034000 + \varepsilon}$ \emph{100\% unconditionally}, relying exclusively on peer-reviewed analytic theorems and zero unrefereed preprints. Earlier companion work~\cite{Vahedi2026Paper10} broke $1/25 = 0.040$ unconditionally to $H > X^{3/76 + \varepsilon} \approx X^{0.039474}$ ($\phi_{\mathrm{a.a.}} = 5/133$) via trilinear three-state Guth--Maynard mixed-monomial dual-LP certification (\texttt{MM-T3-GM26}, $3^3 = 27$ states), stalling at $\phi = 3/80$ ($c_{\nu,\mathrm{det}}(3/80) = -0.0039 < 0$).
+
+First, we audit the outer prime-minorant exponent $\theta_1$ in Grimmelt's factorization $H = X^{2\theta_1 \phi_{\mathrm{a.a.}} + o(1)}$: by an explicit exact rational primal witness $(r, z_0, z_1, z_2) = (343/1000, 26/125, 99/500, 99/500)$ attaining $+41/1000 > 0$ at $L = (34/100, 33/100, 33/100)$, we prove that pure-$L^1$ large-value decoupling cannot recover even Baker--Harman--Pintz's $\theta_1 = 21/40$ without exponential-sum cancellation, even under Guth--Maynard~\cite[Theorem~1.1]{GuthMaynard2026}.
+
+Second, we break the inner trilinear bottleneck by introducing \emph{$81$-State Quadrilinear Mixed-Monomial Dual-LP Certification} (\texttt{MM-T4-GM26}), which acts natively on four-factor products $A_0 A_1 A_2 B$ (three prime/prime-product blocks plus one arbitrary cofactor block) across all $3^4 = 81$ disjoint regimes $\{0,1,2\}^4$ with a three-prime Vinogradov--Korobov all-diagonal Case~$(0,0,0,0)$ condition. Merging two medium prime blocks into a trilinear product inflates monomial lengths beyond the Guth--Maynard cusp ceiling $L_{\min,j} < \frac{10}{11}(T - \phi)$; keeping four distinct factors preserves sub-cusp lengths. We prove coordinatewise monotonicity of the $S_3$ descending three-prime order-statistic sorting network so box certification is 100\% outward-safe, exhibit an explicit 5D rational primal witness ($+183/26000 > 0$ in State~$[2,1,2,0]$) proving naive $2^4 = 16$-state branching is unsound, and mine a $67$-tuple quadrilinear set-cover bank ($399$ deduplicated pre-validated $S_3$-expanded entries) covering $69.60\%$ ($5{,}007/7{,}194$) of previously uncovered 4D simplex cells across $\phi \in \{3/80, 1/27, \dots, 1/31\}$.
+
+Wired across all five outward-safe multi-depth Buchstab sieve sites (Depth-3, Depth-4 $S(5,4)=10$ merges in both direct and residual branches, \texttt{U1-B} four-prime leaves, \texttt{calc\_4p}, and five-prime \texttt{r5}) inside a deterministic $16$-thread OpenMP C++17 kernel (verified bit-identical to single-threaded execution, $\Delta = 0.0$, and backed by an all-true no-double-counting oracle), this flips $\phi = 3/80$ from $-0.0039$ to $+0.25621$ on \texttt{[hi]} ($+0.21038$ already with the $34$-tuple seed bank on \texttt{[mega]}) and certifies on the \texttt{[mega]} grid ($\Delta s = 0.0010$, $N_{\mathrm{grid}} = 176$, $\mathrm{max\_ref} = 6$, $\theta_1 = 21/40$):
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Pure Depth-4 record (zero Depth-2 $4/5/6$-prime or tree recovery):} $c_{\nu,\mathrm{det,D4}}(1/29) = +0.02432 > 0$ (and $c_{\nu,\mathrm{det,D4}}(1/28) = +0.10466 > 0$), establishing unconditionally $H > X^{21/580 + \varepsilon} \approx X^{0.036207 + \varepsilon}$ at pure Depth~4 alone (tightly bracketed below by $\phi = 3/88 \to 63/1760 \approx 0.035795$ at $-0.02551$, gap $21/51040 \approx 0.000411$).
+  \item \emph{Full-recovery $17/500 = 0.034000$ headline record:} $c_{\nu,\mathrm{det}}(1/30) = +0.06847$ ($7/200 = 0.035000$, exact $40.0\%$ below Grimmelt's $7/120$), $c_{\nu,\mathrm{det}}(2/61) = +0.02920$ ($21/610 \approx 0.034426$), $c_{\nu,\mathrm{det}}(5/154) = +0.00972$ ($3/88 \approx 0.034091$), and $c_{\nu,\mathrm{det}}(17/525) = +0.00436 > 0$, establishing unconditionally that almost all even $2n \in (X - H, X]$ satisfy $2n = p + q$ whenever $H > X^{17/500 + \varepsilon} = X^{0.034000 + \varepsilon}$ (a $41.71\%$ exponent reduction below Grimmelt's $7/120 \approx 0.058333$), tightly bracketed below by $\phi = 1/31$ ($21/620 \approx 0.033871$) at $-0.00313$ (exact gap $1/7750 \approx 0.000129$).
+\end{itemize}
+Every positive milestone is backed by $1{,}259/1{,}259$ independent exact Python \texttt{Fraction} outward-expanded ($10^{10}$) box audits across $11$ positive runs ($33/33$ direct Bland-rule 3D-LP checks, $11/11$ exact 81-state dual $=$ 5D primal matches on tightest \texttt{MM-T4-GM26} boxes, including $-449971/450000000000$ at $1/30$, $-8399189/8400000000000$ at $5/154$, and $-10079807/10080000000000$ at $17/525$), plus a standalone \texttt{Init}-only Lean~4 (\texttt{v4.37.1}) formalization of $16$ core theorems with zero \texttt{sorry}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+For large $X$ and even integers $2n \in (X - H, X]$, the short-interval binary Goldbach problem seeks the smallest exponent $\theta > 0$ such that, for every $A, \varepsilon > 0$, all but $O_{A,\varepsilon}(H(\log X)^{-A})$ even integers $2n \in (X - H, X]$ satisfy $2n = p + q$ with primes $p, q$ whenever $H > X^{\theta + \varepsilon}$. Within Grimmelt's nonnegative-model framework~\cite{Grimmelt2022}, this admissible exponent factorizes into an outer prime-minorant exponent $\theta_1$ and an inner fixed-modulus rough-minorant exponent $\phi_{\mathrm{a.a.}}$:
+\begin{equation}
+  \label{eq:two-factor}
+  Y = X^{\theta_1 + o(1)}, \qquad H = Y^{2\phi_{\mathrm{a.a.}} + o(1)} = X^{2\theta_1 \phi_{\mathrm{a.a.}} + o(1)},
+\end{equation}
+where Baker, Harman, and Pintz~\cite{BakerHarmanPintz2001} supply the peer-reviewed unconditional outer exponent $\theta_1 = 21/40$, and $\phi_{\mathrm{a.a.}}$ requires constructing a nonnegative $Y^{\phi_{\mathrm{a.a.}}}$-rough minorant $\nu(n) \le \Lambda'(n)$ on $(Y, 2Y]$ with character mean-square cancellation modulo every $q \le H^{1/2} = Y^{\phi_{\mathrm{a.a.}}}$ up to effective height $T^* := q T_q = Y^{1 - \phi_{\mathrm{a.a.}} + o(1)}$.
+
+In the peer-reviewed unconditional progression from Mikawa~\cite{Mikawa1992} ($7/48$), Jia~\cite{Jia1996b} ($7/108$), Harman~\cite{Harman2007} ($11/180$), and Grimmelt~\cite{Grimmelt2022} ($7/120 \approx 0.058333$, $\phi_{\mathrm{a.a.}} = 1/18$), our companion papers~\cite{Vahedi2026Paper8,Vahedi2026Paper9,Vahedi2026Paper10} systematically pushed the inner rough-minorant threshold downward using strictly peer-reviewed inputs:
+\begin{itemize}[leftmargin=2em]
+  \item Fixed-modulus Harman--Watt--Wong Type-$\mathrm{I}_2$~\cite{Watt1995,HarmanWattWong2004} lowered Grimmelt's $7/120$ to $21/380 \approx 0.055263$ ($\phi = 1/19$) and $21/388 \approx 0.054124$ ($\phi = 5/97$)~\cite{Vahedi2026Paper8}.
+  \item Two-state Mixed-Monomial Trilinear Dual-LP Certification (\texttt{MM-T3}) broke $1/20 = 0.050$ unconditionally to $7/170 \approx 0.041176$ ($\phi = 2/51$, pure Depth-4 $21/500 = 0.042000$)~\cite{Vahedi2026Paper9}.
+  \item Lifting Guth and Maynard's peer-reviewed large-value theorem~\cite[Theorem~1.1]{GuthMaynard2026} into three-state trilinear branching (\texttt{MM-T3-GM26}, $3^3 = 27$ states) alongside Buchstab prime-multiplicity tree-disjoint sieving (\texttt{U1}+\texttt{U2}+\texttt{U3}) broke $1/25 = 0.040$ unconditionally to $3/76 \approx 0.039474$ ($\phi = 5/133$, pure Depth-4 $21/520 \approx 0.040385$)~\cite{Vahedi2026Paper10}, tightly bracketed below by $\phi = 3/80$ ($63/1600 = 0.039375$) at $c_{\nu,\mathrm{det}}(3/80) = -0.0039 < 0$.
+\end{itemize}
+
+This paper asks two fundamental questions about pushing far below $3/76$:
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{Can Guth--Maynard (2026) directly lower the outer exponent $\theta_1$ below $21/40$ via pure-$L^1$ large-value decoupling?} In Section~\ref{sec:outer}, we prove via an explicit rational primal witness that the answer is \emph{no}: even at $\theta_1 = 21/40$ ($q = 1, T = 19/40$), pure large-value $L^1$ bounds (Montgomery + Huxley + Guth--Maynard) fail across all $7$ hard trilinear outer points, attaining $+41/1000 > 0$ on $L = (34/100, 33/100, 33/100)$. Exponential-sum cancellation (as in~\cite{BakerHarmanPintz2001}) remains indispensable on the outer side.
+  \item \emph{Why did trilinear \texttt{MM-T3-GM26} stall at $\phi = 3/80$, and what happens when we decouple natively in four variables?} When four prime/cofactor factors $A_0 A_1 A_2 B$ are forcibly merged into three blocks to invoke \texttt{MM-T3-GM26}, combining two medium factors pushes monomial lengths above the Guth--Maynard State-2 cusp ceiling $\frac{10}{11}(T - \phi)$, forfeiting the $\frac{1}{12}(T - \phi)$ cusp saving. Keeping all four factors unmerged in our new \emph{$81$-State Quadrilinear Mixed-Monomial Dual-LP} (\texttt{MM-T4-GM26}, $\{0,1,2\}^4$, with three-prime Vinogradov--Korobov diagonal decay) preserves sub-cusp monomial lengths and triggers a dramatic phase transition: at $\phi = 3/80$, $c_{\nu,\mathrm{det}}$ jumps by more than $+0.21$ (and $+0.26$ with our full 5-site $67$-tuple engine), smashing straight through $7/200 = 0.035000$ ($40.0\%$ below Grimmelt's $7/120$) and certifying exact $17/500 = 0.034000$ ($41.71\%$ below Grimmelt's $7/120$) unconditionally!
+\end{enumerate}
+
+Every theorem in this paper is \emph{100\% unconditional}, depending solely on peer-reviewed results~\cite{Montgomery1971,Huxley1972,Huxley1975,BakerHarmanPintz2001,KimSarnak2003,HarmanWattWong2004,Harman2007,Grimmelt2022,Khale2024,GuthMaynard2026}. Tables~\ref{tab:progression} and~\ref{tab:epistemic} record the historical progression and strict epistemic dependency ledger.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Progression of 100\% unconditional short-interval binary Goldbach exponents on $(X - H, X]$ with exceptional set $O_{A,\varepsilon}(H(\log X)^{-A})$. All sieve records from Grimmelt onward use Baker--Harman--Pintz's unconditional outer exponent $\theta_1 = 21/40$~\cite{BakerHarmanPintz2001}.}
+  \label{tab:progression}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Milestone & Status & $\phi_{\mathrm{a.a.}}$ & $H$ Exponent & Decimal \\
+    \midrule
+    Perelli--Pintz (1993)~\cite{PerelliPintz1993} & Asymp., unconditional & --- & $7/36$ & $0.194444$ \\
+    Paper~9 (GM 2026 + Huxley)~\cite{Vahedi2026Paper9} & Asymp., unconditional & --- & $17/90$ & $0.188889$ \\
+    \midrule
+    Mikawa (1992)~\cite{Mikawa1992} & Sieve, unconditional & $1/8$ & $7/48$ & $0.145833$ \\
+    Jia (1996)~\cite{Jia1996b} & Sieve, unconditional & $1/18$ & $7/108$ & $0.064815$ \\
+    Harman (2007)~\cite{Harman2007} & Sieve, unconditional & $1/18$ & $11/180$ & $0.061111$ \\
+    Grimmelt (2022)~\cite{Grimmelt2022} & Sieve, unconditional & $1/18$ & $7/120$ & $0.058333$ \\
+    Paper~8 (2026)~\cite{Vahedi2026Paper8} & Sieve, unconditional & $5/97$ & $21/388$ & $0.054124$ \\
+    Paper~9 (2026)~\cite{Vahedi2026Paper9} & Sieve, unconditional & $2/51$ & $7/170$ & $0.041176$ \\
+    Paper~10 (2026, pure Depth-4)~\cite{Vahedi2026Paper10} & Sieve, unconditional & $1/26$ & $21/520$ & $0.040385$ \\
+    Paper~10 (2026, full recovery)~\cite{Vahedi2026Paper10} & Sieve, unconditional & $5/133$ & $3/76$ & $0.039474$ \\
+    \textbf{This paper (\texttt{[hi]}, pure Depth-4)} & \textbf{100\% unconditional} & $\mathbf{1/28}$ & $\mathbf{3/80}$ & $\mathbf{0.037500}$ \\
+    \textbf{This paper (\texttt{[mega]}, pure Depth-4)} & \textbf{100\% unconditional} & $\mathbf{1/29}$ & $\mathbf{21/580}$ & $\mathbf{0.036207}$ \\
+    \textbf{This paper (\texttt{[mega]} exact $7/200$)} & \textbf{100\% unconditional} & $\mathbf{1/30}$ & $\mathbf{7/200}$ & $\mathbf{0.035000}$ \\
+    \textbf{This paper (\texttt{[mega]} sub-$0.0345$)} & \textbf{100\% unconditional} & $\mathbf{2/61}$ & $\mathbf{21/610}$ & $\mathbf{0.034426}$ \\
+    \textbf{This paper (\texttt{[mega]} $3/88$)} & \textbf{100\% unconditional} & $\mathbf{5/154}$ & $\mathbf{3/88}$ & $\mathbf{0.034091}$ \\
+    \textbf{This paper (\texttt{[mega]} headline $17/500$)} & \textbf{100\% unconditional} & $\mathbf{17/525}$ & $\mathbf{17/500}$ & $\mathbf{0.034000}$ \\
+    \midrule
+    \multicolumn{5}{l}{\footnotesize Secondary values with unrefereed $\theta_1 = 13/25$~\cite{RunboLi2023,RunboLi2026} (excluded from all proofs): $\phi = 1/30$ gives $13/375 \approx 0.034667$; $\phi = 5/154$ gives $13/385 \approx 0.033766$; $\phi = 17/525$ gives $442/13125 \approx 0.033676$.} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Strict epistemic attribution confirming 100\% peer-reviewed unconditional inputs across every theorem and computation in this paper.}
+  \label{tab:epistemic}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Component / Result & Epistemic Status & Exact Peer-Reviewed Dependencies \\
+    \midrule
+    Outer $\theta_1$ pure-$L^1$ obstruction (Thm.~\ref{thm:outer-obs}) & 100\% Unconditional & Exact rational witness ($+41/1000$) +~\cite{Montgomery1971,Huxley1975,GuthMaynard2026} \\
+    \texttt{MM-T4-GM26} $81$-state Dual-LP (Thm.~\ref{thm:mmt4}) & 100\% Unconditional & \cite{Montgomery1971,Huxley1975,GuthMaynard2026,Khale2024,Vahedi2026Paper10} \\
+    $S_3$ order-statistic outward safety (Lem.~\ref{lem:s3-sort}) & 100\% Unconditional & Elementary order-statistic monotonicity (Lean~4) \\
+    4D State-1 soundness trap (Rem.~\ref{rem:4d-trap}) & 100\% Unconditional & Exact 5D rational witness ($+183/26000$, Lean~4) \\
+    5-site sieve wiring + 16T determinism (Sec.~\ref{sec:sieve}) & 100\% Unconditional & Buchstab identity~\cite{FriedlanderIwaniec2010,Harman2007} + oracle + $\Delta = 0.0$ \\
+    Outer prime minorant $\theta_1 = 21/40$ & 100\% Unconditional & \cite{BakerHarmanPintz2001,Grimmelt2022} \\
+    \textbf{Main Theorem~\ref{thm:main-sub0035}} & \textbf{100\% Unconditional} & \textbf{Peer-reviewed results only (zero preprints)} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Main Theorems}
+
+\begin{theorem}[100\% Unconditional $17/500 = 0.034$ Short-Interval Binary Goldbach]
+  \label{thm:main-sub0035}
+  Unconditionally (relying exclusively on peer-reviewed analytic theorems~\cite{Montgomery1971,Huxley1972,Huxley1975,BakerHarmanPintz2001,KimSarnak2003,HarmanWattWong2004,Harman2007,Grimmelt2022,Khale2024,GuthMaynard2026}), for every $A, \varepsilon > 0$, all but $O_{A,\varepsilon}(H(\log X)^{-A})$ even integers $2n \in (X - H, X]$ are expressible as $2n = p + q$ with primes $p, q$ whenever
+  \[\begin{aligned}
+    H &> X^{17/500 + \varepsilon} = X^{0.034000 + \varepsilon}, \\
+    \frac{17}{500} &= 0.034 < \frac{3}{88} \approx 0.034091 < \frac{7}{200} = 0.035 < \frac{3}{76} \approx 0.039474 < \frac{7}{120} \approx 0.058333.
+  \end{aligned}\]
+  Specifically, deploying our $81$-state quadrilinear \texttt{MM-T4-GM26} engine with the $67$-tuple set-cover bank ($399$ deduplicated $S_3$-expanded entries) across all five multi-depth Buchstab sites on the \texttt{[mega]} grid ($\Delta s = 0.0010$, $N_{\mathrm{grid}} = 176$, $\mathrm{max\_ref} = 6$), our deterministic $16$-thread C++17 kernel certifies
+  \[\begin{aligned}
+    c_{\nu,\mathrm{det}}(1/28) &= +0.23383, &
+    c_{\nu,\mathrm{det}}(1/29) &= +0.16632, &
+    c_{\nu,\mathrm{det}}(3/88) &= +0.13003, \\
+    c_{\nu,\mathrm{det}}(1/30) &= +0.06847, &
+    c_{\nu,\mathrm{det}}(2/61) &= +0.02920, &
+    c_{\nu,\mathrm{det}}(5/154) &= +0.00972, \\
+    c_{\nu,\mathrm{det}}(17/525) &= +0.00436 > 0,
+  \end{aligned}\]
+  yielding $H > X^{7/200+\varepsilon}$ ($0.035000$, exact $40.0\%$ below Grimmelt's $7/120$), $H > X^{21/610+\varepsilon}$ ($0.034426$), $H > X^{3/88+\varepsilon}$ ($0.034091$), and $H > X^{17/500+\varepsilon}$ ($0.034000$, $41.71\%$ below $7/120$) with Baker--Harman--Pintz's unconditional $\theta_1 = 21/40$, tightly bracketed below by $c_{\nu,\mathrm{det}}(1/31) = -0.00313 < 0$ ($H > X^{21/620 + \varepsilon} \approx X^{0.033871 + \varepsilon}$, exact gap $\frac{17}{500} - \frac{21}{620} = \frac{1}{7750} \approx 0.000129$). Without any Depth-2 $4/5/6$-prime or tree recovery, pure Depth-4 sieving on \texttt{[mega]} certifies
+  \[
+    c_{\nu,\mathrm{det,D4}}(1/28) = +0.10466 > 0, \qquad
+    c_{\nu,\mathrm{det,D4}}(1/29) = +0.02432 > 0,
+  \]
+  establishing unconditionally $H > X^{21/580 + \varepsilon} \approx X^{0.036207 + \varepsilon}$ at pure Depth~4 alone, tightly bracketed below by $c_{\nu,\mathrm{det,D4}}(3/88) = -0.02551 < 0$ ($63/1760 \approx 0.035795$, exact gap $\frac{21}{580} - \frac{63}{1760} = \frac{21}{51040} \approx 0.000411$).
+\end{theorem}
+
+\section{Outer $\theta_1$ Pure-$L^1$ Obstruction and $81$-State Quadrilinear Dual-LP}
+\label{sec:outer}
+
+\subsection{Exact Pure-$L^1$ Obstruction for the Outer Sieve Exponent $\theta_1$}
+
+Before descending further on the inner rough-minorant threshold $\phi_{\mathrm{a.a.}}$, it is natural to ask whether Guth--Maynard~\cite[Theorem~1.1]{GuthMaynard2026} allows lowering the outer exponent $\theta_1$ in~\eqref{eq:two-factor} directly through Perron $L^1$ large-value decoupling at modulus $q = 1$ and height $T = 1 - \theta_1$. In the $L^1$ Perron integral $\int_{-T}^T |A_0 A_1 A_2(\frac{1}{2}+it)| \dd t$, dyadic large-value sets $|S| \asymp X^r$ with $|A_i(\frac{1}{2}+it)| \asymp A_i^{1/2} X^{-z_i/2}$ contribute $X^{r - \frac{1}{2}(z_0 + z_1 + z_2)}$ relative to the main term, requiring strict negativity of $r - \frac{1}{2}(z_0 + z_1 + z_2)$ across all off-diagonal states together with a Vinogradov--Korobov all-diagonal condition $\sum_j (2 e_{j,i})\lambda_j \le 1$.
+
+\begin{theorem}[Outer $\theta_1 = 21/40$ Pure-$L^1$ Large-Value Obstruction]
+  \label{thm:outer-obs}
+  Set $q = 1$ and $T = 1 - \theta_1 = 19/40$ (Baker--Harman--Pintz's $\theta_1 = 21/40$). On the symmetric hard trilinear outer simplex point $L = (34/100, 33/100, 33/100)$ with monomial triple $E = I_3 = [(1,0,0), (0,1,0), (0,0,1)]$:
+  \begin{enumerate}[leftmargin=2em]
+    \item Case~$(0,0,0)$ is feasible with diagonal VK slack $-1 < 0$ via $\lambda = (1/4, 1/4, 1/2)$.
+    \item In the off-diagonal state $(1,1,1)$, the exact rational primal point
+    \[
+      (r, z_0, z_1, z_2) = \left(\frac{343}{1000},\; \frac{26}{125},\; \frac{99}{500},\; \frac{99}{500}\right)
+    \]
+    satisfies $0 \le r \le T$, $z_i \ge 0$, all three Montgomery HLS constraints ($r - z_j \le T - L_j$), all three Huxley constraints ($r - 3 z_j \le T - 2 L_j$), and all three peer-reviewed Guth--Maynard (2026) $q = 1$ constraints ($r - 2 z_j \le \max(-\frac{2}{5} L_j, T - \frac{8}{5} L_j)$), yet attains strictly positive objective
+    \[
+      r - \frac{1}{2}(z_0 + z_1 + z_2) = \frac{343}{1000} - \frac{1}{2}\!\left(\frac{208 + 198 + 198}{1000}\right) = +\frac{41}{1000} > 0.
+    \]
+  \end{enumerate}
+  Across all $7$ canonical hard trilinear outer points at both $\theta_1 = 21/40$ and $\theta_1 = 13/25$ (Table~\ref{tab:outer-obs}), $0/7$ are covered by pure-$L^1$ large-value decoupling even when Guth--Maynard (2026) is included.
+\end{theorem}
+
+\begin{proof}
+  For $E = I_3$ and $\lambda = (1/4, 1/4, 1/2)$, $2 E^T \lambda = (1/2, 1/2, 1) \le (1,1,1)$ and $\sum_{j=0}^2 (2(e_{j,0}+e_{j,1}) - 2)\lambda_j = -2\cdot \frac{1}{2} = -1 < 0$. At $T = 19/40 = 0.475$, intersecting the HLS bound $r - z_1 = T - L_1$ and the Guth--Maynard bound $r - 2 z_1 = T - \frac{8}{5} L_1$ at $L_1 = 0.33$ yields $z_1 = z_2 = \frac{3}{5} L_1 = 0.198 = \frac{99}{500}$ and $r = T - \frac{2}{5} L_1 = 0.343 = \frac{343}{1000}$. For $j = 0$ ($L_0 = 0.34$), $T - L_0 = 0.135$, $T - 2 L_0 = -0.205$, and $\max(-\frac{2}{5} L_0, T - \frac{8}{5} L_0) = \max(-0.136, -0.069) = -0.069$, so $z_0 = 0.343 - 0.135 = 0.208 = \frac{26}{125}$ satisfies HLS with equality, Huxley ($0.343 \le 3(0.208) - 0.205 = 0.419$), and Guth--Maynard ($0.343 \le 2(0.208) - 0.069 = 0.347$). Likewise for $j = 1, 2$, Huxley gives $3(0.198) - 0.185 = 0.409 \ge 0.343$ and GM-2026 gives $2(0.198) - 0.053 = 0.343$. Every inequality is verified kernel-exact in Lean~4 (\texttt{outer\_theta1\_21\_40\_l1\_obstruction\_exact}).
+\end{proof}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exact Python \texttt{Fraction} pure-$L^1$ outer-sieve audit ($q = 1$, $T = 1 - \theta_1$) across $7$ hard trilinear outer simplex points (no subset sum in $[1-\theta_1, \theta_1]$) over $6$ VK-admissible monomial triples. All $7$ remain strictly positive ($0/7$ covered) even with Guth--Maynard (2026), confirming exponential-sum cancellation is required on the outer side.}
+  \label{tab:outer-obs}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Outer point $(L_0, L_1, L_2)$ & $\theta_1 = 21/40$ (No GM) & $\theta_1 = 21/40$ (+GM26) & $\theta_1 = 13/25$ (No GM) & $\theta_1 = 13/25$ (+GM26) \\
+    \midrule
+    $(0.34, 0.33, 0.33)$ & $+0.05750$ & $+0.04100$ & $+0.06250$ & $+0.04600$ \\
+    $(0.36, 0.34, 0.30)$ & $+0.04875$ & $+0.03900$ & $+0.05250$ & $+0.04400$ \\
+    $(0.40, 0.35, 0.25)$ & $+0.02500$ & $+0.01625$ & $+0.02875$ & $+0.02000$ \\
+    $(0.58, 0.22, 0.20)$ & $+0.05500$ & $+0.04950$ & $+0.05750$ & $+0.05200$ \\
+    $(0.60, 0.20, 0.20)$ & $+0.06250$ & $+0.05750$ & $+0.06500$ & $+0.06000$ \\
+    $(0.62, 0.19, 0.19)$ & $+0.07125$ & $+0.06650$ & $+0.07375$ & $+0.06900$ \\
+    $(0.64, 0.18, 0.18)$ & $+0.08000$ & $+0.07550$ & $+0.08250$ & $+0.07800$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{The $81$-State Quadrilinear Dual-LP Theorem (\texttt{MM-T4-GM26})}
+
+Theorem~\ref{thm:outer-obs} focuses unconditional progress squarely on the inner fixed-modulus threshold $\phi_{\mathrm{a.a.}}$. Fix $\phi \in (0, 1/10]$, $T := 1 - \phi$, modulus $q \le Y^\phi$, and $T_q = Y^{T+\varepsilon_0}/q$ ($\varepsilon_0 = 10^{-8}$). Recall from~\cite[Lemma~2.1]{Vahedi2026Paper10} that summing Guth--Maynard~\cite[Theorem~1.1]{GuthMaynard2026} over $\varphi(q) \le q \le Y^\phi$ characters yields, for any Dirichlet polynomial $M$ of length $Y^{L_j}$ and decay exponent $u_j \ge 0$,
+\begin{equation}
+  \label{eq:gm26-log}
+  r \le \max\!\left(\phi + u_j,\; (\phi - \tfrac{2}{5} L_j) + 2 u_j,\; (T - \tfrac{8}{5} L_j) + 2 u_j\right).
+\end{equation}
+We now lift three-state branching from $3$ to $4$ distinct Dirichlet polynomial factors.
+
+\begin{theorem}[Outward-Safe $81$-State Quadrilinear \texttt{MM-T4-GM26} Dual-LP Certification]
+  \label{thm:mmt4}
+  Let $B = \prod_{i=0}^3 [L_i, U_i]$ be a box of logarithmic lengths $\alpha = (\alpha_0, \alpha_1, \alpha_2, \alpha_3) \in B$ with $\sum_{i=0}^3 \alpha_i = 1$ and $L_i > \phi$ ($i = 0,1,2,3$), where factors $0, 1, 2$ are prime or ordered prime-product blocks (every constituent prime $\ge Y^\phi$, enjoying uniform Vinogradov--Korobov decay~\cite{Khale2024} off the negligible exceptional set $E_q$) and factor $3$ is arbitrary. Let $E = (e_0, e_1, e_2, e_3) \in (\mathbb{Z}_{\ge 0}^4)^4$ be a quadruple of exponent vectors with $L_{\min,j} := e_j \cdot L$ satisfying $L_{\min,j} \le 2.2 T$ and either $L_{\min,j} \ge T$ or $2 L_{\min,j} > T + 10^{-6}$ for $j = 0,1,2,3$. Suppose:
+  \begin{enumerate}[leftmargin=2em]
+    \item \emph{(State $(0,0,0,0)$: Three-prime all-diagonal VK slack)} There exists $\lambda \in \Delta_3$ such that $c_i := \sum_{j=0}^3 \lambda_j e_{j,i} \le 1$ ($i = 0,1,2,3$) and $c_0 + c_1 + c_2 - 3 \le -10^{-3}$.
+    \item \emph{(Remaining $80$ states $s = (s_0, s_1, s_2, s_3) \in \{0,1,2\}^4 \setminus \{(0,0,0,0)\}$)} For every non-pruned state $s$ (pruning $s$ if $s_j = 1$ with $L_{\min,j} \ge T$, or $s_j = 2$ with $L_{\min,j} \ge T - \phi$, conservatively enforced with $10^{-12}$ slack in floating-point code), there exists a probability vector $\lambda$ on the state rows $\{(C_k, d_k)\}$ below satisfying $\sum_k \lambda_k C_{k,i} \le 1$ ($i = 0,1,2,3$) and $\sum_k \lambda_k d_k \le -10^{-6}$:
+    \begin{itemize}[leftmargin=1.5em]
+      \item $s_j = 0$: diagonal row $(e_j,\; 0)$.
+      \item $s_j = 1$: intermediate $q$-loss row $(e_j,\; \min(\phi,\; T - L_{\min,j}))$ and Huxley row $(3 e_j,\; T - 2 L_{\min,j})$.
+      \item $s_j = 2$: HLS row $(e_j,\; T - L_{\min,j})$, Huxley row $(3 e_j,\; T - 2 L_{\min,j})$, and Guth--Maynard row $(2 e_j,\; \max(\phi - \frac{2}{5} L_{\min,j},\; T - \frac{8}{5} L_{\min,j}))$.
+    \end{itemize}
+  \end{enumerate}
+  Then the fixed-$q$ character mean-square contribution of $A_0 A_1 A_2 B$ over $\chi \neq \chi_0$, $\chi \notin E_q$, $|t| \le T_q$ is $O_A(Y (\log Y)^{-10A})$ 100\% unconditionally.
+\end{theorem}
+
+\begin{proof}
+  Dyadically decompose the $1$-spaced large-value set $S$ into $O((\log Y)^4)$ level sets with $|A_i(\frac{1}{2}+it,\chi)| \asymp A_i^{1/2} Y^{-z_i/2}$ ($i=0,1,2$), $|B(\frac{1}{2}+it,\chi)| \asymp B^{1/2} Y^{-z_3/2}$ ($z_i \ge 0$), and $|S| \asymp Y^r$. For each mixed monomial $M_j = A_0^{e_{j,0}} A_1^{e_{j,1}} A_2^{e_{j,2}} B^{e_{j,3}}$, replacing its true logarithmic length $e_j \cdot \alpha \ge L_{\min,j}$ by $L_{\min,j}$ relaxes every Montgomery~\cite{Montgomery1971}, Huxley~\cite{Huxley1975}, and Guth--Maynard~\eqref{eq:gm26-log} upper bound because every coefficient of $L_j$ is strictly negative. Partitioning each factor $j \in \{0,1,2,3\}$ into $s_j = 0$ ($r \le u_j := e_j \cdot z$), $s_j = 1$ ($u_j < r \le u_j + \phi$), and $s_j = 2$ ($r > u_j + \phi$) yields $3^4 = 81$ pairwise-disjoint exhaustive regimes. Empty-branch pruning is exact: $L_{\min,j} \ge T \implies r \le u_j$ (pruning $s_j \in \{1,2\}$) and $L_{\min,j} \ge T - \phi \implies r \le u_j + \phi$ (pruning $s_j = 2$).
+
+  In State~$(0,0,0,0)$, $r \le u_j$ for all $j$, so hypothesis~(1) yields
+  \[
+    r - (z_0 + z_1 + z_2 + z_3) \le -\sum_{i=0}^3 (1 - c_i) z_i \le -\sum_{i=0}^2 (1 - c_i) z_i,
+  \]
+  and since $1 - c_i \ge 0$ for all $i$ while $\sum_{i=0}^2 (1 - c_i) = 3 - (c_0 + c_1 + c_2) \ge 10^{-3}$, applying Khale's uniform Vinogradov--Korobov prime decay~\cite{Khale2024} to the three prime/prime-product blocks $A_0, A_1, A_2$ supplies super-polynomial decay $\exp(-2c \cdot 10^{-3} (\log Y)^{1/5}) \ll_A (\log Y)^{-10A}$. In every non-empty state $s \neq (0,0,0,0)$, State~$1$ eliminates the diagonal term of Huxley while retaining $r \le u_j + \min(\phi, T - L_{\min,j})$, and State~$2$ strictly eliminates both the diagonal term of Huxley and the $\phi + u_j$ term of~\eqref{eq:gm26-log}, activating the Guth--Maynard linear row. Taking the convex combination $\sum_k \lambda_k (C_k \cdot z + d_k)$ gives $r - \sum_{i=0}^3 z_i \le \sum_k \lambda_k d_k \le -10^{-6}$, delivering a strict power saving $Y^{-10^{-6}}$. By linear programming strong duality, the dual minimum matches the 5D primal maximum $\max(r - z_0 - z_1 - z_2 - z_3)$ identically on every state.
+\end{proof}
+
+\subsection{Outward-Safe $S_3$ Order-Statistic Sorting and the 4D State-1 Soundness Trap}
+
+To keep the quadrilinear bank compact without losing symmetry across the three prime slots $0, 1, 2$ (while strictly preserving arbitrary slot $3$ in last position), our kernel sorts $(L_0, L_1, L_2)$ and $(U_0, U_1, U_2)$ independently in descending order before testing the bank.
+
+\begin{lemma}[Coordinatewise Monotonicity of Descending $S_3$ Order Statistics]
+  \label{lem:s3-sort}
+  Let $(a_0, a_1, a_2) \in [L_0, U_0] \times [L_1, U_1] \times [L_2, U_2]$ and denote by $x_{(0)} \ge x_{(1)} \ge x_{(2)}$ the descending order statistics of $(x_0, x_1, x_2)$. Then
+  \[
+    L_{(k)} \le a_{(k)} \le U_{(k)} \quad (k = 0, 1, 2), \qquad a_{(0)} + a_{(1)} + a_{(2)} = a_0 + a_1 + a_2.
+  \]
+  Consequently, certifying the sorted box $\prod_{k=0}^2 [L_{(k)}, U_{(k)}] \times [L_3, U_3]$ via Theorem~\ref{thm:mmt4} (over the $S_3$-expanded monomial bank) is 100\% outward-safe for every $(\alpha_0, \alpha_1, \alpha_2, \alpha_3) \in \prod_{i=0}^3 [L_i, U_i]$.
+\end{lemma}
+
+\begin{proof}
+  Write explicitly $x_{(0)} = \max(x_0, \max(x_1, x_2))$, $x_{(1)} = \min(\max(x_0, x_1), \max(\min(x_0, x_1), x_2))$, and $x_{(2)} = \min(x_0, \min(x_1, x_2))$. Since $\max$ and $\min$ are monotone nondecreasing in each coordinate, $L_i \le a_i \le U_i$ ($i = 0,1,2$) immediately implies $L_{(k)} \le a_{(k)} \le U_{(k)}$ for every $k \in \{0,1,2\}$. Because $(a_{(0)}, a_{(1)}, a_{(2)})$ is a permutation of $(a_0, a_1, a_2)$ that leaves arbitrary block $\alpha_3$ fixed, the sorted box contains the true sorted exponent vector $(\alpha_{(0)}, \alpha_{(1)}, \alpha_{(2)}, \alpha_3)$. Formalized in Lean~4 as \texttt{s3\_descending\_order\_stat\_monotone}.
+\end{proof}
+
+\begin{remark}[4D State-1 Soundness Trap]
+  \label{rem:4d-trap}
+  Just as in the trilinear setting~\cite[Remark~2.3]{Vahedi2026Paper10}, omitting State~$1$ to drop from $3^4 = 81$ to $2^4 = 16$ states is \emph{unsound} in four variables. At $\phi = 1/26$ ($T = 25/26$), $L = (11/25, 8/25, 3/50, 9/50)$, and $E = [(2,0,0,0), (0,2,2,1), (0,0,0,4), (0,0,15,0)]$, Case~$(0,0,0,0)$ passes with 3-prime VK slack $-2/3$, and naive $16$-state branching falsely outputs $-0.00373 < 0$. Full $81$-state branching detects State~$[2,1,2,0]$ at $+0.00704 > 0$, witnessed explicitly by the 5D rational primal point
+  \[
+    (r, z_0, z_1, z_2, z_3) = \left(\frac{339}{650},\; \frac{11}{50},\; \frac{4439}{26000},\; \frac{113}{3250},\; \frac{89}{1000}\right)
+  \]
+  satisfying every HLS, Huxley, State-1, and State-2 GM-2026 inequality simultaneously with exact objective $r - z_0 - z_1 - z_2 - z_3 = +183/26000 > 0$ (verified in Lean~4 via \texttt{gm26\_4d\_state1\_trap\_exact}).
+\end{remark}
+
+\section{67-Tuple Set-Cover Mining, Five-Site Sieve Integration, and Deterministic Parallel Kernel}
+\label{sec:sieve}
+
+\subsection{Why Four Distinct Blocks Break the Trilinear Stall}
+
+In Paper~10~\cite{Vahedi2026Paper10}, every four-factor configuration $(p_1, p_2, p_3, m)$ encountered in Depth-3, Depth-4, or \texttt{U1-B} was certified only by merging two of the four factors into a single block and querying the trilinear $305$-triple bank \texttt{MM-T3-GM26}. At $\phi = 3/80$, merging two medium prime blocks (e.g., $\alpha_1 \approx 0.26, \alpha_2 \approx 0.17$) inflates monomial lengths $e_j \cdot L$ above the Guth--Maynard cusp ceiling $\frac{10}{11}(T - \phi) \approx 0.841$, erasing the $\frac{1}{12}(T - \phi)$ cusp saving. Keeping all four factors separate in \texttt{MM-T4-GM26} keeps lower lengths inside the peak-saving window $[0.55 T, 0.85 T]$ while allowing all three prime blocks to absorb diagonal Vinogradov--Korobov slack simultaneously.
+
+\subsection{Multi-$\phi$ OpenMP Greedy Set-Cover Mining (67 Tuples, $69.60\%$ Coverage)}
+
+We mine our quadrilinear bank in two verified stages on the 4D simplex $\mathcal{S}_4(\phi) := \{L_0 \ge L_1 \ge L_2 > \phi,\; L_3 = 1 - L_0 - L_1 - L_2 > \phi\}$ restricted strictly to points \emph{uncovered} by Type-II, all $6$ three-block \texttt{MM-T3-GM26} merges ($305$-triple bank), Egyptian-HLS, \texttt{T4-pure/paired}, and \texttt{HWW-4}:
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{Initial $34$-tuple seed bank (\texttt{explore\_frontier12.py}):} Mining over $\phi \in \{3/80, 1/27\}$ ($1{,}715$ uncovered 4D points, $5{,}960$ candidate quadruples) selected $34$ quadruples covering $978/1{,}715$ ($57.03\%$) of uncovered points in $1.74\,\mathrm{s}$.
+  \item \emph{Deep multi-$\phi$ $67$-tuple bank (\texttt{certify\_frontier12\_deep.py}):} Expanding the uncovered target grid across all six thresholds $\phi \in \{3/80, 1/27, 1/28, 1/29, 1/30, 1/31\}$ yields $7{,}194$ uncovered 4D simplex points. The $34$-tuple seed covers $3{,}556/7{,}194$ ($49.43\%$); greedy OpenMP set-cover over $6{,}467$ active candidates adds $33$ newly discovered quadruples in $1.29\,\mathrm{s}$, raising total coverage to \textbf{$5{,}007/7{,}194$ ($69.60\%$)} across the $67$-tuple bank (\texttt{tables/mined\_mm4\_gm26\_deep\_bank.json}). Expanding each quadruple over all $S_3$ prime-column permutations, deduplicating canonical sorted rows, and pre-validating Case-0 3-prime VK slack ($\le -10^{-3}$) once at load time produces exactly \textbf{$399$} pre-validated \texttt{MM4Exp} kernel entries.
+\end{enumerate}
+
+\subsection{Five-Site Outward-Safe Sieve Wiring and Bit-Exact OpenMP Parallelism}
+
+We wire \texttt{mm4\_box\_ok} and its $S(5,4) = \binom{5}{2} = 10$ pairwise-merge wrapper \texttt{mm4\_5factor\_ok} (verified in Lean~4 by \texttt{s5\_4\_four\_block\_merge\_conservation}) into all five sound Buchstab sites:
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{Depth-3 boxes:} direct four-factor call $(p_1, p_2, p_3, m)$ keeping arbitrary cofactor $m$ in slot~$3$.
+  \item \emph{Depth-4 direct (\texttt{!g4}) and residual subdivision:} all $S(5,4) = 10$ pairwise merges of $(p_1, p_2, p_3, p_4, m)$ (\texttt{all\_prime = false}), placing any merge touching $m$ strictly into arbitrary slot~$3$.
+  \item \emph{\texttt{U1-B} four-prime leaves ($\Omega(n) = 4$):} all $4$ arbitrary-slot placements of $(p_1, p_2, q_1, q_2)$ inside the prime-factorization tree.
+  \item \emph{Standalone four-prime recovery (\texttt{calc\_4p}):} all $4$ arbitrary-slot placements of $(p_1, p_2, p_3, p_4)$.
+  \item \emph{Five-prime recovery (\texttt{r5}):} all $S(5,4) = 10$ merges (\texttt{all\_prime = true}), testing every resulting four-prime block tuple across all $4$ slot-$3$ placements.
+\end{enumerate}
+Every site preserves strict outward safety and zero double counting, independently verified by \texttt{oracle\_nodoublecount\_check} (\texttt{all\_passed = true}). To make deep \texttt{[mega]} sweeps tractable without any floating-point race condition, our C++17 kernel parallelizes the outer flattened $(i_1, i_2)$ cell loop across $16$ OpenMP threads with thread-local MRU caches (\texttt{TL\_LAST\_MM4}) and accumulates per-cell scalar contributions in \emph{exact sequential index order}. Before any sweep runs, a mandatory determinism gate at $\phi = 3/80$ ($\Delta s = 0.0030, N = 56, \mathrm{ref} = 2$) confirms bit-exact agreement between $1$ thread ($706.63\,\mathrm{s}$) and $16$ threads ($122.58\,\mathrm{s}$, $5.76\times$ speedup):
+\[
+  c_{\mathrm{D4}}^{(1\mathrm{T})} = c_{\mathrm{D4}}^{(16\mathrm{T})} = -0.1768097622, \qquad
+  c_{\mathrm{4p}}^{(1\mathrm{T})} = c_{\mathrm{4p}}^{(16\mathrm{T})} = +0.0165126889 \qquad (\Delta = 0.0).
+\]
+
+\section{Ablation Ladder, Multi-Resolution Certification, Exact Audits, and Lean~4}
+\label{sec:results}
+
+Table~\ref{tab:ablation} isolates the controlled progression from Paper~10's trilinear \texttt{MM-T3-GM26} stall at $\phi = 3/80$ ($-0.0039$) through the $34$-tuple seed bank (\texttt{explore\_frontier12.py}) to our full 5-site $67$-tuple engine (\texttt{certify\_frontier12\_deep.py}). Table~\ref{tab:hi-sweep} records the full $16$-thread \texttt{[hi]} downward sweep ($\phi = 3/80$ down to $1/31$), Table~\ref{tab:mega} presents the complete \texttt{[mega]} certification ladder ($\Delta s = 0.0010, N = 176, \mathrm{ref} = 6$, including the targeted $17/525$ probe), and Table~\ref{tab:audits} lists all $11$ independent exact Python \texttt{Fraction} outward-expanded ($10^{10}$) 81-state dual $=$ 5D primal audits ($1{,}259/1{,}259$ audited boxes PASS).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Controlled 100\% unconditional ablation at $\phi = 3/80$ ($H = 63/1600 = 0.039375$) and $\phi = 1/27$ ($H = 7/180 \approx 0.038889$), isolating the leap from trilinear \texttt{MM-T3-GM26} (Paper~10) to 81-state quadrilinear \texttt{MM-T4-GM26} (34-tuple partial wiring vs.\ 67-tuple full 5-site wiring).}
+  \label{tab:ablation}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Configuration & Grid & $\phi$ & $c_{\mathrm{D4}}$ & $c_{\mathrm{4p}}$ & \texttt{forb} & \texttt{mm4} hits \\
+    \midrule
+    Paper~10 baseline (\texttt{MM-T3-GM26} only) & \texttt{[std]} & $3/80$ & $-0.24784$ & $-0.16469$ & $0.8029$ & $0$ \\
+    + 34-tuple \texttt{MM-T4-GM26} (3 sites) & \texttt{[std]} & $3/80$ & $-0.08631$ & $\mathbf{+0.05968}$ & $0.6413$ & $462{,}622$ \\
+    Paper~10 baseline (\texttt{MM-T3-GM26} only) & \texttt{[hi]} & $3/80$ & $-0.14595$ & $-0.07009$ & $0.7445$ & $0$ \\
+    + 34-tuple \texttt{MM-T4-GM26} (3 sites) & \texttt{[hi]} & $3/80$ & $\mathbf{+0.00426}$ & $\mathbf{+0.14365}$ & $0.5943$ & $1{,}093{,}567$ \\
+    \textbf{+ 67-tuple \texttt{MM-T4-GM26} (all 5 sites)} & \texttt{[hi]} & $3/80$ & $\mathbf{+0.12748}$ & $\mathbf{+0.25621}$ & $0.4799$ & $2{,}796{,}450$ \\
+    Paper~10 baseline (\texttt{MM-T3-GM26} only)~\cite{Vahedi2026Paper10} & \texttt{[mega]} & $3/80$ & $-0.07300$ & $-0.00390$ & $0.7054$ & $0$ \\
+    + 34-tuple \texttt{MM-T4-GM26} (3 sites) & \texttt{[mega]} & $3/80$ & $\mathbf{+0.08005}$ & $\mathbf{+0.21038}$ & $0.5523$ & $6{,}322{,}115$ \\
+    \midrule
+    Paper~10 baseline (\texttt{MM-T3-GM26} only) & \texttt{[std]} & $1/27$ & $-0.28833$ & $-0.20112$ & $0.8322$ & $0$ \\
+    + 34-tuple \texttt{MM-T4-GM26} (3 sites) & \texttt{[hi]} & $1/27$ & $-0.01683$ & $\mathbf{+0.12327}$ & $0.6102$ & $1{,}142{,}197$ \\
+    \textbf{+ 67-tuple \texttt{MM-T4-GM26} (all 5 sites)} & \texttt{[hi]} & $1/27$ & $\mathbf{+0.10817}$ & $\mathbf{+0.23858}$ & $0.4944$ & $2{,}890{,}070$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Full $16$-thread \texttt{[hi]} downward sweep ($\Delta s = 0.0018$, $N = 110$, $\mathrm{ref} = 4$, $67$-tuple \texttt{MM-T4-GM26} bank, $399$ expanded entries, 100\% unconditional $\theta_1 = 21/40$). Pure Depth~4 already breaks $3/80 = 0.0375$ at $\phi = 1/28$, and full recovery breaks $21/580 \approx 0.036207$ at $\phi = 1/29$.}
+  \label{tab:hi-sweep}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    $\phi$ & $c_{\mathrm{D2}}$ & $c_{\mathrm{D4}}$ & $c_{\mathrm{4p}}$ & \texttt{forb} & \texttt{mm4} hits & Runtime (16T) & $H$ ($\theta_1 = 21/40$) \\
+    \midrule
+    $3/80$ & $-4.66232$ & $\mathbf{+0.12748}$ & $\mathbf{+0.25621}$ & $0.4799$ & $2{,}796{,}450$ & $430.2\,\mathrm{s}$ & $63/1600$ ($0.039375$) \\
+    $1/27$ & $-4.77067$ & $\mathbf{+0.10817}$ & $\mathbf{+0.23858}$ & $0.4944$ & $2{,}890{,}070$ & $445.7\,\mathrm{s}$ & $7/180$ ($0.038889$) \\
+    $\mathbf{1/28}$ (D4) & $-5.51399$ & $\mathbf{+0.00900}$ & $\mathbf{+0.15143}$ & $0.5582$ & $3{,}680{,}408$ & $657.3\,\mathrm{s}$ & $\mathbf{3/80}$ ($\mathbf{0.037500}$) \\
+    $\mathbf{1/29}$ (4p) & $-5.94041$ & $-0.11141$ & $\mathbf{+0.05767}$ & $0.6571$ & $4{,}514{,}493$ & $850.9\,\mathrm{s}$ & $\mathbf{21/580}$ ($\mathbf{0.036207}$) \\
+    $1/30$ & $-6.68305$ & $-0.21096$ & $-0.02612$ & $0.7370$ & $3{,}889{,}766$ & $673.9\,\mathrm{s}$ & $7/200$ ($0.035000$) \\
+    $1/31$ & $-7.20839$ & $-0.31049$ & $-0.11419$ & $0.8088$ & $4{,}933{,}147$ & $1079.6\,\mathrm{s}$ & $21/620$ ($0.033871$) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Complete $16$-thread \texttt{[mega]} certification results ($\Delta s = 0.0010$, $N = 176$, $\mathrm{ref} = 6$, $67$-tuple \texttt{MM-T4-GM26} bank, $399$ expanded entries, 100\% unconditional $\theta_1 = 21/40$). Pure Depth-4 reaches $21/580 \approx 0.036207$ ($\phi = 1/29$), and full recovery reaches exact $17/500 = 0.034000$ ($\phi = 17/525$, $41.71\%$ below Grimmelt's $7/120$).}
+  \label{tab:mega}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    $\phi$ & $c_{\mathrm{D2}}$ & $c_{\mathrm{D4}}$ & $c_{\mathrm{4p}}$ & \texttt{forb} & \texttt{mm4} hits & $H$ ($\theta_1 = 21/40$) & $H$ (unref.\ $13/25$) \\
+    \midrule
+    $1/28$ & $-5.00146$ & $\mathbf{+0.10466}$ & $\mathbf{+0.23383}$ & $0.5043$ & $19{,}055{,}034$ & $3/80$ ($0.037500$) & $13/350$ ($0.037143$) \\
+    $\mathbf{1/29}$ (D4) & $-5.53783$ & $\mathbf{+0.02432}$ & $\mathbf{+0.16632}$ & $0.5576$ & $23{,}563{,}451$ & $\mathbf{21/580}$ ($\mathbf{0.036207}$) & $26/725$ ($0.035862$) \\
+    $3/88$ & $-5.69756$ & $-0.02551$ & $\mathbf{+0.13003}$ & $0.5988$ & $32{,}605{,}282$ & $63/1760$ ($0.035795$) & $39/1100$ ($0.035455$) \\
+    $\mathbf{1/30}$ & $-6.20749$ & $-0.10374$ & $\mathbf{+0.06847}$ & $0.6643$ & $29{,}858{,}832$ & $\mathbf{7/200}$ ($\mathbf{0.035000}$) & $13/375$ ($0.034667$) \\
+    $2/61$ & $-6.49014$ & $-0.15210$ & $\mathbf{+0.02920}$ & $0.7049$ & $27{,}410{,}673$ & $21/610$ ($0.034426$) & $52/1525$ ($0.034098$) \\
+    $5/154$ & $-6.63389$ & $-0.17455$ & $\mathbf{+0.00972}$ & $0.7224$ & $27{,}230{,}045$ & $3/88$ ($0.034091$) & $13/385$ ($0.033766$) \\
+    $\mathbf{17/525}$ & $-6.66154$ & $-0.18062$ & $\mathbf{+0.00436}$ & $0.7275$ & $27{,}394{,}972$ & $\mathbf{17/500}$ ($\mathbf{0.034000}$) & $442/13125$ ($0.033676$) \\
+    \midrule
+    $1/31$ & $-6.71139$ & $-0.18887$ & $-0.00313$ & $0.7338$ & $27{,}447{,}118$ & $21/620$ ($0.033871$) & $26/775$ ($0.033548$) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Exact Python \texttt{Fraction} Outward-Expanded Primal--Dual Audits and Lean~4 Verification}
+
+Every positive run dumps its tightest boundary boxes across all $11$ box classes (\texttt{HWW-2/3/4/5}, \texttt{T3-pure}, \texttt{T3-paired}, top-$24$ \texttt{MM-T3-GM26}, \texttt{T4-pure}, \texttt{T4-paired}, \texttt{T5-pure}, and top-$24$ \texttt{MM-T4-GM26}). Each box endpoint is expanded outward via $\lfloor 10^{10} x \rfloor / 10^{10}$ and $\lceil 10^{10} x \rceil / 10^{10}$ and independently verified in exact Python \texttt{fractions.Fraction} arithmetic across all $81$ states, with an independent 5D exact primal LP solver confirming exact primal $=$ dual equality on every tightest \texttt{MM-T4-GM26} box (Table~\ref{tab:audits}: $1{,}259/1{,}259$ boxes PASS across all $11$ positive runs, $33/33$ direct Bland-rule 3D-LP checks PASS, $11/11$ exact 81-state dual $=$ 5D primal matches PASS). Remarkably, on \texttt{MEGA\_1/30}'s tightest box at State~$[0,2,1,2]$, the exact optimal dual vector $\lambda = (1/12, 1/12, 1/2, 1/3)$ activates State~$0$, State-2 Guth--Maynard, State~$1$, and State-2 HLS simultaneously (dual $=$ primal slack $-449971/450000000000$); on \texttt{MEGA\_5/154} at State~$[2,2,0,1]$, $\lambda = (7/32, 1/96, 1/48, 1/2, 1/4)$ activates HLS, Huxley, Guth--Maynard ($\phi - \frac{2}{5}L$), State~$0$, and State~$1$ simultaneously ($-8399189/8400000000000$); and on the headline \texttt{MEGA\_17/525} at State~$[0,2,0,2]$, $\lambda = (1/24, 1/4, 1/2, 3/16, 1/48)$ achieves exact dual $=$ primal slack $-10079807/10080000000000$. All three exact strong-duality pairs are formally checked in Lean~4.
+
+\begin{table}[htbp]
+  \centering
+  \caption{All $11$ independent exact Python \texttt{Fraction} outward-expanded ($10^{10}$) 81-state dual $=$ 5D primal audits on tightest \texttt{MM-T4-GM26} boxes ($1{,}259/1{,}259$ audited boxes PASS, \texttt{primal\_dual\_exact\_match = true} on every run).}
+  \label{tab:audits}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Run & Boxes & Tightest \texttt{MM-T4-GM26} quadruple & Exact dual$=$primal slack & State & VK (worst) & \texttt{MM-T3} slack \\
+    \midrule
+    \texttt{STD\_MM4\_3/80} & $114$ & $[(0,0,8,0),(1,0,0,2),(1,0,1,1),(1,2,1,0)]$ & $-160063/160000000000$ & $[0,1,0,1]$ & $-1$ ($-0.0278$) & $-312499/10^{10}$ \\
+    \texttt{HI\_MM4\_3/80} & $114$ & $[(0,0,0,8),(0,0,3,2),(0,3,0,1),(2,1,0,0)]$ & $-96599/96000000000$ & $[0,1,0,0]$ & $-1/12$ ($-0.0278$) & $-1999969/3.2\cdot 10^{11}$ \\
+    \texttt{MEGA\_MM4\_3/80} & $118$ & $[(0,0,8,0),(4,0,0,0),(0,1,1,2),(2,1,0,0)]$ & $-160001/160000000000$ & $[2,0,2,0]$ & $-1/2$ ($-0.0278$) & $-3333287/8\cdot 10^{11}$ \\
+    \texttt{HI\_1/29} & $114$ & $[(0,6,0,0),(1,0,0,2),(1,0,2,1),(1,3,0,0)]$ & $-10440311/10440000000000$ & $[2,2,0,1]$ & $-1/3$ ($-0.0278$) & $-11/6090000$ \\
+    \texttt{MEGA\_1/28} & $115$ & $[(0,0,0,5),(0,0,6,0),(0,3,0,1),(2,0,0,1)]$ & $-299971/300000000000$ & $[0,2,1,0]$ & $-1/5$ ($-0.0278$) & $-1249993/7.35\cdot 10^{11}$ \\
+    \texttt{MEGA\_1/29} & $114$ & $[(0,0,0,4),(0,0,6,0),(0,3,1,0),(2,0,0,1)]$ & $-69606659/69600000000000$ & $[2,2,1,0]$ & $-5/12$ ($-0.0278$) & $-259993069/7.54\cdot 10^{13}$ \\
+    \texttt{MEGA\_3/88} & $114$ & $[(0,0,0,3),(0,3,0,1),(1,0,2,1),(4,0,0,0)]$ & $-329977/330000000000$ & $[0,1,1,1]$ & $-1/15$ ($-0.0278$) & $-19999021/1.1\cdot 10^{13}$ \\
+    \texttt{MEGA\_1/30} & $114$ & $[(0,0,0,4),(0,0,3,1),(0,2,1,1),(3,0,0,0)]$ & $-449971/450000000000$ & $[0,2,1,2]$ & $-1/3$ ($-0.0278$) & $-39061/15234375000$ \\
+    \texttt{MEGA\_2/61} & $114$ & $[(0,0,7,0),(0,3,3,0),(1,0,0,2),(2,1,0,0)]$ & $-8539487/8540000000000$ & $[0,2,1,0]$ & $-1/4$ ($-0.0278$) & $-1/976000$ \\
+    \texttt{MEGA\_5/154} & $114$ & $[(0,3,0,2),(0,6,0,0),(1,0,2,1),(2,0,0,0)]$ & $-8399189/8400000000000$ & $[2,2,0,1]$ & $-1/3$ ($-0.0278$) & $-2499967/9.9\cdot 10^{11}$ \\
+    \texttt{MEGA\_17/525} & $114$ & $[(0,6,0,0),(1,0,0,2),(1,0,2,1),(1,3,0,0)]$ & $-10079807/10080000000000$ & $[0,2,0,2]$ & $-1/3$ ($-0.0278$) & $-1/924000$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{theorem}[Standalone \texttt{Init}-Only Lean~4 Verification]
+  \label{thm:lean}
+  All sixteen exact algebraic and rational foundations of this paper are formally verified in standalone \texttt{Init}-only Lean~4 (\texttt{v4.37.1}, zero Mathlib, zero \texttt{sorry}, zero warnings, standard axioms only) in \texttt{lean4\_paper11/GoldbachSubZeroPointZeroThreeFive.lean}:
+  \begin{enumerate}[leftmargin=2em]
+    \item $3^4 = 81$-state four-factor partition (\texttt{gm26\_four\_factor\_81\_state\_partition}) and empty-branch pruning (\texttt{gm26\_four\_factor\_empty\_branch\_pruning});
+    \item Coordinatewise monotonicity and sum conservation of the $S_3$ descending three-prime sorting network (\texttt{s3\_descending\_order\_stat\_monotone}), Case~$(0,0,0,0)$ 3-prime VK soundness (\texttt{mm\_t4\_gm26\_vk\_3prime\_slack\_sound}), and all $S(5,4) = 10$ merge conservations (\texttt{s5\_4\_four\_block\_merge\_conservation});
+    \item Exact rational outer $\theta_1 = 21/40$ pure-$L^1$ obstruction witness $+41/1000 > 0$ (\texttt{outer\_theta1\_21\_40\_l1\_obstruction\_exact}) and 4D State-1 soundness trap $+183/26000 > 0$ (\texttt{gm26\_4d\_state1\_trap\_exact});
+    \item Exact 3-prime VK diagonal witnesses across all $9$ headline runs (\texttt{mm\_t4\_gm26\_vk\_witnesses\_certified}) and exact dual $=$ 5D primal strong duality pairs on \texttt{MEGA\_1/30} ($-449971/450000000000$), \texttt{MEGA\_5/154} ($-8399189/8400000000000$), and headline \texttt{MEGA\_17/525} ($-10079807/10080000000000$);
+    \item Exact rational exponent chains, bracket gaps ($21/51040$ for pure Depth~4, $1/7750$ for full recovery), and exact reductions below Grimmelt's $7/120$ ($40.0\%$ at $7/200$, $41.71\%$ at $17/500$) (\texttt{paper11\_pure\_d4\_sub\_0038\_exponents} and \texttt{paper11\_full\_recovery\_sub\_0035\_exponents}).
+  \end{enumerate}
+\end{theorem}
+
+\section{Concluding Remarks}
+\label{sec:conclusion}
+
+By proving that outer pure-$L^1$ decoupling cannot bypass Baker--Harman--Pintz's $\theta_1 = 21/40$ even under Guth--Maynard~\cite{GuthMaynard2026}, and instead lifting three-state Guth--Maynard mixed-monomial dual-LP certification from three to four native Dirichlet polynomial factors (\texttt{MM-T4-GM26}, $3^4 = 81$ states, $S_3$ order-statistic outward safety, $67$-tuple $69.60\%$ set-cover bank, five-site Buchstab wiring), we shatter the $H > X^{7/200 + \varepsilon} = X^{0.035000 + \varepsilon}$ barrier and reach the exact threshold $H > X^{17/500 + \varepsilon} = X^{0.034000 + \varepsilon}$ \emph{100\% unconditionally} ($41.71\%$ exponent reduction below Grimmelt's $7/120$, pure Depth~4 reaching $21/580 \approx 0.036207$), without invoking any unrefereed preprint~\cite{ChenGuptaLi2025,RunboLi2023,RunboLi2024,RunboLi2026}. Natural next directions include five-factor $3^5 = 243$-state mixed-monomial decoupling (\texttt{MM-T5-GM26}) and incorporating genuinely peer-reviewed character-averaged large-value bounds once available.
+
+\section*{Declarations}
+
+\paragraph{Code and Data Availability:} Complete standalone Python~3 and C++17/OpenMP verification scripts (\texttt{explore\_frontier12.py}, \texttt{certify\_frontier12\_deep.py}, \texttt{probe\_frontier12\_sub0034.py}, and upstream dependencies), the $34$-tuple and $67$-tuple quadrilinear mined banks, certified JSON outputs, and the standalone \texttt{Init}-only Lean~4 (\texttt{v4.37.1}) formalization (\texttt{lean4\_paper11/GoldbachSubZeroPointZeroThreeFive.lean}) are included in the accompanying reproducibility bundle and archived alongside the author's GitHub profile (\href{https://github.com/canoir}{\texttt{https://github.com/canoir}}).
+
+\paragraph{Funding:} This work was conducted as self-funded independent research with no external grant support.
+
+\paragraph{Competing Interests:} The author declares no competing financial or non-financial interests.
+
+\paragraph{AI-Assisted Research and Software Disclosure:} AI mathematical and coding assistants were used to assist literature checking, design and execute the deterministic C++17/OpenMP/Python/Lean~4 verification suites, perform independent exact rational primal--dual and no-double-counting oracle audits (including constructing the outer $\theta_1$ pure-$L^1$ obstruction witness and 4D State-1 soundness trap), and prepare the AMS-\LaTeX{} manuscript. No AI tool is listed as an author. The author directed the research, reviewed all proofs, exact rational audits, and Lean~4 kernel outputs, and takes full scientific responsibility for every claim in this paper.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

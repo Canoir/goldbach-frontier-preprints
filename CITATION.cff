@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "Goldbach Frontier Preprints: Algebraic, Sieve, and Short-Interval Obstructions and Reproducibility Suites"
-message: "If you use any of these ten preprints, certified v2 addenda, Lean 4 proofs, or verification suites, please cite the corresponding Zenodo preprint DOI below."
+message: "If you use any of these eleven preprints, certified v2 addenda, Lean 4 proofs, or verification suites, please cite the corresponding Zenodo preprint DOI below."
 type: software
 authors:
   - family-names: Vahedi
@@ -8,8 +8,8 @@ authors:
     orcid: "https://orcid.org/0009-0006-4036-7052"
     affiliation: "Independent Researcher"
     email: "work.vahedi@gmail.com"
-date-released: "2026-12-23"
-version: "6.0.0"
+date-released: "2026-12-24"
+version: "7.0.0"
 doi: "10.5281/zenodo.25382725"
 identifiers:
   - type: doi
@@ -81,6 +81,12 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25546738"
     description: "Paper 10 Concept DOI on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.25608634"
+    description: "Paper 11 v1 DOI on Zenodo (Unconditional 17/500 = 0.034 Short-Interval Goldbach & Pure Depth-4 21/580 via 81-State Quadrilinear Guth-Maynard Dual-LP Certification)"
+  - type: doi
+    value: "10.5281/zenodo.25608633"
+    description: "Paper 11 Concept DOI on Zenodo"
 url: "https://orcid.org/0009-0006-4036-7052"
 repository-code: "https://github.com/Canoir/goldbach-frontier-preprints"
 license: "MIT"
@@ -186,3 +192,12 @@ references:
     year: 2026
     doi: "10.5281/zenodo.25546739"
     url: "https://zenodo.org/records/25546739"
+  - type: article
+    title: "Reaching the 17/500 (0.034) Short-Interval Binary Goldbach Threshold Unconditionally via 81-State Quadrilinear Guth-Maynard Dual-LP Certification"
+    authors:
+      - family-names: Vahedi
+        given-names: Amir Hossein
+        orcid: "https://orcid.org/0009-0006-4036-7052"
+    year: 2026
+    doi: "10.5281/zenodo.25608634"
+    url: "https://zenodo.org/records/25608634"

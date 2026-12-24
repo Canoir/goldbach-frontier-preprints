@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "goldbach_sub_zero_point_zero_three_five",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
